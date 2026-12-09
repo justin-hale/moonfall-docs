@@ -1,4 +1,4 @@
 {
   "note": "Committing a change to this file on main re-runs the Generate Session Notes workflow for whatever transcript is still queued in transcripts_raw/. Change this note (for example to today's date and the reason) to retry a failed run.",
-  "requested": "2026-11-23: generate Session 69 (DnD_2026-11-20.srt). Its run 45260237803 was cancelled in the shared pages queue when two PRs merged seconds apart."
+  "requested": "2026-12-09: generate Session 70 (DnD_2026-12-04.srt). Its run 48212106474 was cancelled in the shared pages queue: the deploy for #76 displaced it while #75's deploy was still running."
 }
