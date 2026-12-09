@@ -350,5 +350,16 @@
       "update-feed": "https://github.com/topherhooper/omelas-stories/releases/download/v69/DnD_2026-11-20.mp3",
       "open-pr": "https://github.com/justin-hale/moonfall-docs/pull/67"
     }
+  },
+  "70": {
+    "drive_file_id": "1TbKu-BemH4F5VM5RtECqv9TpOkVADStV",
+    "session_date": "2026-12-04",
+    "stages": {
+      "download": "1TbKu-BemH4F5VM5RtECqv9TpOkVADStV",
+      "extract": "DnD_2026-12-04.mp3",
+      "release": "https://github.com/topherhooper/omelas-stories/releases/download/v70/DnD_2026-12-04.mp3",
+      "update-feed": "https://github.com/topherhooper/omelas-stories/releases/download/v70/DnD_2026-12-04.mp3",
+      "open-pr": "https://github.com/justin-hale/moonfall-docs/pull/76"
+    }
   }
 }
