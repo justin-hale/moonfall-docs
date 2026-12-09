@@ -9517,14 +9517,189 @@
           "Topher": "Tex"
         }
       }
+    },
+    {
+      "id": "session-70",
+      "type": "session",
+      "number": 70,
+      "title": "70: Whammed in Moon Tear",
+      "date": "2026-12-04",
+      "href": "/sessions/session-70/",
+      "has_transcript": true,
+      "transcript_format": "json",
+      "timing_quality": "exact",
+      "duration_seconds": 10248,
+      "block_count": 3221,
+      "word_count": 21766,
+      "speakers": [
+        {
+          "name": "Taylor",
+          "canonical": "Taylor Ramsey",
+          "role": "dm",
+          "player": "Taylor Ramsey",
+          "blocks": 1149,
+          "words": 11635,
+          "talk_seconds_est": 5324,
+          "word_share": 0.5345
+        },
+        {
+          "name": "Tex",
+          "canonical": "Tex",
+          "role": "pc",
+          "player": "Topher",
+          "blocks": 891,
+          "words": 5070,
+          "talk_seconds_est": 1096,
+          "word_share": 0.2329
+        },
+        {
+          "name": "Ward",
+          "canonical": "Ward",
+          "role": "pc",
+          "player": "Luke Neverisky",
+          "blocks": 625,
+          "words": 2713,
+          "talk_seconds_est": 976,
+          "word_share": 0.1246
+        },
+        {
+          "name": "Shade",
+          "canonical": "Shade",
+          "role": "pc",
+          "player": "Justin Hale",
+          "blocks": 556,
+          "words": 2348,
+          "talk_seconds_est": 2583,
+          "word_share": 0.1079
+        }
+      ],
+      "players_present": [
+        "Tex",
+        "Ward",
+        "Shade"
+      ],
+      "attendance_source": "transcript",
+      "mentions": {
+        "npcs": {
+          "Astro": 1
+        },
+        "locations": {
+          "Moon Tear": 1
+        },
+        "pcs": {
+          "Ward": 21,
+          "Shade": 18,
+          "Bru": 10,
+          "Tex": 1
+        }
+      },
+      "fun": {
+        "nat20_mentions": 0,
+        "nat1_mentions": 0
+      },
+      "personality": {
+        "scores": {
+          "Silas": {
+            "chaos": 8,
+            "heroism": 10,
+            "comedy": 14,
+            "immersion": 18,
+            "strategy": 16,
+            "curiosity": 15
+          },
+          "Bru": {
+            "chaos": 11,
+            "heroism": 14,
+            "comedy": 12,
+            "immersion": 13,
+            "strategy": 10,
+            "curiosity": 9
+          },
+          "Leliana": {
+            "chaos": 9,
+            "heroism": 16,
+            "comedy": 11,
+            "immersion": 14,
+            "strategy": 13,
+            "curiosity": 12
+          },
+          "Topher": {
+            "chaos": 13,
+            "heroism": 17,
+            "comedy": 16,
+            "immersion": 15,
+            "strategy": 14,
+            "curiosity": 11
+          }
+        },
+        "evidence": {
+          "Silas": {
+            "chaos": "She just kind of raises her eyebrow like she... her hand like is that really a prince?",
+            "heroism": "I'll say that you guys are uh still outside of uh of Rava's uh fence here. What would you guys like to do?",
+            "comedy": "Shade might be the world's third greatest detective.",
+            "immersion": "Um, I'm going to say that the the emblem on the window is of a golden tree with uh vines twining up its uh trunk with a blooming yellow flowers on the at the top.",
+            "strategy": "So, there's a small humble looking uh farm cottage and uh it's next to this massive fenced in enclosure that has a bunch of sheep inside.",
+            "curiosity": "Um, sorry. Say again. Okay. Um, what's the range on that? Yes."
+          },
+          "Bru": {
+            "chaos": "I'm gonna yell at her. Oh, lady, who are you looking for?",
+            "heroism": "I'm going to touch Ward on the arm and it's going to wrap a little vine around his arm.",
+            "comedy": "I'm going to roll a four. Hey, that's a four. So, 20. Four. D4s are like I feel like they roll fours more often than they",
+            "immersion": "I'm playing more into my eight intelligence a little bit.",
+            "strategy": "I could just build into the tree.",
+            "curiosity": "Do I see any more of my delicious dirt?"
+          },
+          "Leliana": {
+            "chaos": "Well, it's all about appearances, ain't it? You got to put up a strong face.",
+            "heroism": "I want to follow up behind I'm also pretty melee, so I want to sneak up behind him as well and hit the other one that he's not stunning.",
+            "comedy": "Listen, listen. my friend here, he, you know, he's a little rough around the ages, but he, you know, he made well because he's concerned, he is a sympathetic little There you go.",
+            "immersion": "I'm a prince after all.",
+            "strategy": "So, I'm going to use distance strike. So, I'm like kind of creeping up towards this thing. And once I get the distance, I f****** blink out and blink right up next to this f*****.",
+            "curiosity": "Um, is there any like um is there like any piles of like hay or like Cool. I'm going to jump into a bail of hay."
+          },
+          "Topher": {
+            "chaos": "When's the last time you spoke to her? Uh, you you said you left. Uh, when was that? Um, we had lunch and um I uh hopped on the train.",
+            "heroism": "I want to try to swoop in and swoop out type of thing. Um run in crazy fast because apparently that's what I do. um uh many times. Um so yeah, I'm going to I want to try to do some some um some stunning strike to one of them.",
+            "comedy": "Yeah. Okay. Well, all right. Either of you going to help me with this Elar here. Jesus Christ. All right.",
+            "immersion": "So, this is one of the reasons why I wanted to hide under the sheep because they're coming in the sheep and the sheep are like around them, right? So, I wanted to basically like pop out of the sheet. pop and then pop back into under another sheep like try to fully hidden.",
+            "strategy": "I want to check and like does he smell like he's like soiled himself or does he like smell awful?",
+            "curiosity": "Um, before We we run off this goose chase. Do you know who would try to poison you?"
+          }
+        },
+        "superlatives": {
+          "mvp": {
+            "player": "Topher",
+            "quote": "So, um you rush right up to this m***********. Um go ahead and give me that attack roll. Um okay. And I realized is stunning strike no longer a thing. Is that the deal?"
+          },
+          "best_joke": {
+            "player": "Silas",
+            "quote": "Shade might be the world's third greatest detective."
+          },
+          "most_chaotic": {
+            "player": "Topher",
+            "quote": "So, he's just kind of like looking around and like kind of casually waving at neighbors as you take him around."
+          },
+          "decision_driver": "Topher"
+        }
+      },
+      "side_arc": {
+        "id": "hide",
+        "name": "H.I.D.E.",
+        "labels": {
+          "Bru": "Shade",
+          "Leliana": "Ward",
+          "Silas": "Taylor",
+          "Topher": "Tex"
+        }
+      }
     }
   ],
   "aggregate": {
-    "total_sessions": 84,
-    "sessions_with_transcripts": 41,
-    "total_words": 1030338,
-    "total_blocks": 145949,
-    "total_duration_seconds": 411580,
+    "total_sessions": 85,
+    "sessions_with_transcripts": 42,
+    "total_words": 1052104,
+    "total_blocks": 149170,
+    "total_duration_seconds": 421828,
     "speaker_totals": [
       {
         "name": "Topher",
@@ -9597,6 +9772,16 @@
         "talk_seconds_est": 0
       },
       {
+        "name": "Taylor",
+        "canonical": "Taylor Ramsey",
+        "role": "dm",
+        "player": "Taylor Ramsey",
+        "sessions": 2,
+        "blocks": 1844,
+        "words": 20484,
+        "talk_seconds_est": 7908
+      },
+      {
         "name": "Justin",
         "canonical": "Justin Hale",
         "role": "dm",
@@ -9617,14 +9802,14 @@
         "talk_seconds_est": 3011
       },
       {
-        "name": "Taylor",
-        "canonical": "Taylor Ramsey",
-        "role": "dm",
-        "player": "Taylor Ramsey",
-        "sessions": 1,
-        "blocks": 695,
-        "words": 8849,
-        "talk_seconds_est": 2584
+        "name": "Tex",
+        "canonical": "Tex",
+        "role": "pc",
+        "player": "Topher",
+        "sessions": 2,
+        "blocks": 1435,
+        "words": 8269,
+        "talk_seconds_est": 3632
       },
       {
         "name": "Unidentified Speaker",
@@ -9637,6 +9822,26 @@
         "talk_seconds_est": 1140
       },
       {
+        "name": "Ward",
+        "canonical": "Ward",
+        "role": "pc",
+        "player": "Luke Neverisky",
+        "sessions": 2,
+        "blocks": 954,
+        "words": 4300,
+        "talk_seconds_est": 2683
+      },
+      {
+        "name": "Shade",
+        "canonical": "Shade",
+        "role": "pc",
+        "player": "Justin Hale",
+        "sessions": 2,
+        "blocks": 869,
+        "words": 4260,
+        "talk_seconds_est": 2967
+      },
+      {
         "name": "Helisanna",
         "canonical": "Helisanna Doomfall",
         "role": "pc",
@@ -9645,36 +9850,6 @@
         "blocks": 660,
         "words": 3889,
         "talk_seconds_est": 0
-      },
-      {
-        "name": "Tex",
-        "canonical": "Tex",
-        "role": "pc",
-        "player": "Topher",
-        "sessions": 1,
-        "blocks": 544,
-        "words": 3199,
-        "talk_seconds_est": 2536
-      },
-      {
-        "name": "Shade",
-        "canonical": "Shade",
-        "role": "pc",
-        "player": "Justin Hale",
-        "sessions": 1,
-        "blocks": 313,
-        "words": 1912,
-        "talk_seconds_est": 384
-      },
-      {
-        "name": "Ward",
-        "canonical": "Ward",
-        "role": "pc",
-        "player": "Luke Neverisky",
-        "sessions": 1,
-        "blocks": 329,
-        "words": 1587,
-        "talk_seconds_est": 1707
       },
       {
         "name": "01",
@@ -9746,7 +9921,7 @@
       "Gary": 128,
       "Lady Viper": 68,
       "Rivet": 66,
-      "Astro": 63,
+      "Astro": 64,
       "Naomi": 62,
       "Finnegan": 48,
       "Chalk Rock": 35,
@@ -9782,18 +9957,18 @@
       "Eldoran": 5,
       "Milstrom": 3,
       "Gold Road": 2,
-      "Grimvar's Spine": 1,
-      "Moon Tear": 1
+      "Moon Tear": 2,
+      "Grimvar's Spine": 1
     },
     "top_pcs_mentioned": {
-      "Bru": 1359,
+      "Bru": 1369,
       "Scarlet": 102,
+      "Shade": 33,
+      "Ward": 29,
       "Red": 24,
       "Olivia": 21,
-      "Shade": 15,
-      "Ward": 8,
       "Elspeth": 5,
-      "Tex": 4,
+      "Tex": 5,
       "Leliana": 1
     },
     "nat20_mentions": 18,
@@ -9996,13 +10171,13 @@
         }
       },
       "Bru": {
-        "sessions_scored": 32,
+        "sessions_scored": 33,
         "mean_scores": {
-          "chaos": 12.3,
-          "heroism": 10.1,
+          "chaos": 12.2,
+          "heroism": 10.2,
           "comedy": 11.9,
-          "immersion": 10.8,
-          "strategy": 11.9,
+          "immersion": 10.9,
+          "strategy": 11.8,
           "curiosity": 9.5
         },
         "signature_evidence": {
@@ -10143,14 +10318,14 @@
         }
       },
       "Leliana": {
-        "sessions_scored": 30,
+        "sessions_scored": 31,
         "mean_scores": {
           "chaos": 8.8,
-          "heroism": 12.0,
+          "heroism": 12.1,
           "comedy": 9.8,
           "immersion": 12.9,
-          "strategy": 10.6,
-          "curiosity": 10.2
+          "strategy": 10.7,
+          "curiosity": 10.3
         },
         "signature_evidence": {
           "chaos": {
@@ -10290,14 +10465,14 @@
         }
       },
       "Silas": {
-        "sessions_scored": 38,
+        "sessions_scored": 39,
         "mean_scores": {
-          "chaos": 10.9,
+          "chaos": 10.8,
           "heroism": 11.0,
-          "comedy": 12.6,
-          "immersion": 13.6,
+          "comedy": 12.7,
+          "immersion": 13.7,
           "strategy": 15.3,
-          "curiosity": 12.4
+          "curiosity": 12.5
         },
         "signature_evidence": {
           "chaos": {
@@ -10316,9 +10491,9 @@
             "score": 18
           },
           "immersion": {
-            "quote": "I'm going to turn around and throw Sander and be like, 'Not how I pictured our reunion going, but it's good to see you again.'",
-            "session": "session-39",
-            "score": 17
+            "quote": "Um, I'm going to say that the the emblem on the window is of a golden tree with uh vines twining up its uh trunk with a blooming yellow flowers on the at the top.",
+            "session": "session-70",
+            "score": 18
           },
           "strategy": {
             "quote": "I want to like reach to my pocket and turn on our uh our audio recorder that we have for the concerts.",
@@ -10333,20 +10508,20 @@
         },
         "superlative_counts": {
           "mvp": 15,
-          "best_joke": 15,
+          "best_joke": 16,
           "most_chaotic": 8,
           "decision_driver": 28
         }
       },
       "Topher": {
-        "sessions_scored": 38,
+        "sessions_scored": 39,
         "mean_scores": {
           "chaos": 12.5,
-          "heroism": 10.4,
-          "comedy": 13.5,
+          "heroism": 10.6,
+          "comedy": 13.6,
           "immersion": 14.9,
           "strategy": 12.7,
-          "curiosity": 11.9
+          "curiosity": 11.8
         },
         "signature_evidence": {
           "chaos": {
@@ -10355,9 +10530,9 @@
             "score": 18
           },
           "heroism": {
-            "quote": "I think we should prioritize the strangers cuz I feel like Bru is like fully capable, but every stranger we meet, they're pitiful.",
-            "session": "session-67",
-            "score": 15
+            "quote": "I want to try to swoop in and swoop out type of thing. Um run in crazy fast because apparently that's what I do. um uh many times. Um so yeah, I'm going to I want to try to do some some um some stunning strike to one of them.",
+            "session": "session-70",
+            "score": 17
           },
           "comedy": {
             "quote": "And she uh and then from her other hand, she she pulls out her taser and she tases you. Poor blime me. Why you t me like that? You said you were fine with it.",
@@ -10381,10 +10556,10 @@
           }
         },
         "superlative_counts": {
-          "mvp": 0,
+          "mvp": 1,
           "best_joke": 7,
-          "most_chaotic": 3,
-          "decision_driver": 0
+          "most_chaotic": 4,
+          "decision_driver": 1
         }
       },
       "Unidentified Speaker": {

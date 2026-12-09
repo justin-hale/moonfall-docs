@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-04",
+  "model": "claude-haiku-4-5",
+  "players": {
+    "Silas": {
+      "scores": {
+        "chaos": 8,
+        "heroism": 10,
+        "comedy": 14,
+        "immersion": 18,
+        "strategy": 16,
+        "curiosity": 15
+      },
+      "evidence": {
+        "chaos": "She just kind of raises her eyebrow like she... her hand like is that really a prince?",
+        "heroism": "I'll say that you guys are uh still outside of uh of Rava's uh fence here. What would you guys like to do?",
+        "comedy": "Shade might be the world's third greatest detective.",
+        "immersion": "Um, I'm going to say that the the emblem on the window is of a golden tree with uh vines twining up its uh trunk with a blooming yellow flowers on the at the top.",
+        "strategy": "So, there's a small humble looking uh farm cottage and uh it's next to this massive fenced in enclosure that has a bunch of sheep inside.",
+        "curiosity": "Um, sorry. Say again. Okay. Um, what's the range on that? Yes."
+      }
+    },
+    "Bru": {
+      "scores": {
+        "chaos": 11,
+        "heroism": 14,
+        "comedy": 12,
+        "immersion": 13,
+        "strategy": 10,
+        "curiosity": 9
+      },
+      "evidence": {
+        "chaos": "I'm gonna yell at her. Oh, lady, who are you looking for?",
+        "heroism": "I'm going to touch Ward on the arm and it's going to wrap a little vine around his arm.",
+        "comedy": "I'm going to roll a four. Hey, that's a four. So, 20. Four. D4s are like I feel like they roll fours more often than they",
+        "immersion": "I'm playing more into my eight intelligence a little bit.",
+        "strategy": "I could just build into the tree.",
+        "curiosity": "Do I see any more of my delicious dirt?"
+      }
+    },
+    "Leliana": {
+      "scores": {
+        "chaos": 9,
+        "heroism": 16,
+        "comedy": 11,
+        "immersion": 14,
+        "strategy": 13,
+        "curiosity": 12
+      },
+      "evidence": {
+        "chaos": "Well, it's all about appearances, ain't it? You got to put up a strong face.",
+        "heroism": "I want to follow up behind I'm also pretty melee, so I want to sneak up behind him as well and hit the other one that he's not stunning.",
+        "comedy": "Listen, listen. my friend here, he, you know, he's a little rough around the ages, but he, you know, he made well because he's concerned, he is a sympathetic little There you go.",
+        "immersion": "I'm a prince after all.",
+        "strategy": "So, I'm going to use distance strike. So, I'm like kind of creeping up towards this thing. And once I get the distance, I f****** blink out and blink right up next to this f*****.",
+        "curiosity": "Um, is there any like um is there like any piles of like hay or like Cool. I'm going to jump into a bail of hay."
+      }
+    },
+    "Topher": {
+      "scores": {
+        "chaos": 13,
+        "heroism": 17,
+        "comedy": 16,
+        "immersion": 15,
+        "strategy": 14,
+        "curiosity": 11
+      },
+      "evidence": {
+        "chaos": "When's the last time you spoke to her? Uh, you you said you left. Uh, when was that? Um, we had lunch and um I uh hopped on the train.",
+        "heroism": "I want to try to swoop in and swoop out type of thing. Um run in crazy fast because apparently that's what I do. um uh many times. Um so yeah, I'm going to I want to try to do some some um some stunning strike to one of them.",
+        "comedy": "Yeah. Okay. Well, all right. Either of you going to help me with this Elar here. Jesus Christ. All right.",
+        "immersion": "So, this is one of the reasons why I wanted to hide under the sheep because they're coming in the sheep and the sheep are like around them, right? So, I wanted to basically like pop out of the sheet. pop and then pop back into under another sheep like try to fully hidden.",
+        "strategy": "I want to check and like does he smell like he's like soiled himself or does he like smell awful?",
+        "curiosity": "Um, before We we run off this goose chase. Do you know who would try to poison you?"
+      }
+    }
+  },
+  "superlatives": {
+    "mvp": {
+      "player": "Topher",
+      "quote": "So, um you rush right up to this m***********. Um go ahead and give me that attack roll. Um okay. And I realized is stunning strike no longer a thing. Is that the deal?"
+    },
+    "best_joke": {
+      "player": "Silas",
+      "quote": "Shade might be the world's third greatest detective."
+    },
+    "most_chaotic": {
+      "player": "Topher",
+      "quote": "So, he's just kind of like looking around and like kind of casually waving at neighbors as you take him around."
+    },
+    "decision_driver": "Topher"
+  }
+}

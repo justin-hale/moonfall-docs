@@ -272,6 +272,10 @@ The party decoded Rivet's cipher hidden in a chip bag, triggering a factory-wide
 **Session 69** – The H.I.D.E. Protocol
 Session zero for a side arc set in the present day, while Taco Cat sails from Eldoran (Taylor Ramsey as DM; Topher, Justin and Luke playing). Two hundred years after the Steve Squad saved the elven kingdom of Liberia, three Peace Forged—Tex, Shade, and Ward—operate as a cell of an outfit called H.I.D.E. and meet Princess Valandis in a private room above The Tavern in Moon Reach. Tasked with investigating reality-tearing portals opening across Liberia in secret, away from King Alvar's knowledge, they accept a contract to travel to the farming town of Moon Tear, an hour away, and determine why the tears in reality favor elven soil.
 
+
+**Session 70** – Whammed in Moon Tear
+H.I.D.E.'s first investigation arrives in the lakeside farming town of Moon Tear to find half its residents mentally vacant and its healer poisoned mid-ritual. Following a trail of footprints to the Willow Branch sheep farm, the party ambushes two cow-sized chasma demons draining livestock and discovers a tear in reality a mile into the woods, with a robed figure fleeing into the treeline as the session ends.
+
 ## Active Plot Threads
 
 ### 1. The Three-Target Strike on the Eldoran Capital
@@ -401,6 +405,14 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **New: The Blight's Persistence** – Forbidden nature magic the elves unleashed two hundred years ago to slow Igdum's invasion; it consumed almost all of Liberia's northern territory, including the old capital of Shaar. Peace Forged, unaffected by it, live there. The capital is now Moon Reach on the Isle of Dusk.
 - **New: H.I.D.E. Cell Structure** – Hired Infiltration & Disappearance Experts; cell-based, so members are not allowed to know how large the organization is; Shade comes from the Fight Institute; Princess Valandis is paying from her personal funds, not crown resources.
 - **New: Moon Tear Investigation** – Farming town experiencing missing livestock and demon sightings; about an hour's journey from Moon Reach; contract terms ten thousand gold each or a favor of their choice on completion, with five gold advanced for travel.
+
+
+#### Session 70 Updates
+- **Moon Tear investigation** (H.I.D.E. contract, Session 69) – **Active**: Town residents suffering from mortal curse (not demonic), administered by robed figure. Multiple victims now cured by Ketus's restoration magic. Chasma demons destroyed; tear in reality confirmed ~1 mile north of Willow Branch farm.
+- **Billy (Willow Branch farm)** – **New thread**: Missing son channeled through Tex; under control of robed figure; forced to drain sheep; last known location Willow Branch farm area.
+- **Portal in the woods** – **New thread**: Tear in reality confirmed 1 mile north of Willow Branch farm via Ward's *detect portal*. Location and purpose unknown.
+- **Robed figure** – **New thread**: Responsible for curse poisoning townsfolk; observed drinking chasma demon by Rem; fled into treeline as session ended. Identity and motive unknown.
+- **Graveroot poisoning** – **New thread**: Administered to Ketus via water decanter; intruder entered through unlocked window (dirt smudges on sill), suggesting a slight or stealthy operative.
 
 ## Character Status
 
@@ -536,6 +548,12 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Ward** (Peace Forged, Ranger; played by Luke) – Horizon Walker; young and zealous; disguise kit that swaps the parts of his own face; cast Pass Without a Trace so the three reached the private room unseen (Stealth 37; Tex 31, Shade 33).
 - **Princess Valandis** – Head of Liberia's intelligence apparatus in all but title; old ally of the Steve Squad generation; old friend of Shield; funding H.I.D.E.'s investigation personally; brother King Alvar unaware of operation.
 
+
+#### Session 70 Updates
+- **Tex** (Peace Forged, Open Hand Monk) – Channeled or hallucinated presence of Billy during attempted psychic read on Willow Branch farmer; damaged by elderly woman's cane during confrontation; Flurry of Blows dealing 64+ damage in ambush round (Stunning Strikes at 17, 22, 28 to hit; final Stunning Strike disintegrated chasma organ).
+- **Shade** (Peace Forged, Barbarian, Path of the World Tree) – Tracked poison scent from Ketus's window to Willow Branch farm (Survival checks in the twenties); used *guidance* to assist Ward's failed saving throw against *protection from evil and good*. Critical hit in ambush combat dealing massive damage; second attack finished second chasma. Stealth 28 in ambush (dragging down otherwise flawless 32/36 average).
+- **Ward** (Peace Forged, Ranger, Horizon Walker) – Cast *detect portal*, confirming tear in reality 1 mile north of Willow Branch farm. Failed initial saving throw against *protection from evil and good* on Elar; benefited from Shade's *guidance*. Blink-step strike (Distant Strike) in ambush dealing 60 damage combined (attacks at 16 and 28 to hit).
+
 ## Key Callbacks & Unresolved Hooks
 
 ### Unresolved Plot Threads
@@ -651,3 +669,12 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Eldoran and the dragons** – Valandis names the growth of Eldoran, the invasion of dragons and the portals as current troubles; King Alvar says troops cannot be spared from the Eldoran border.
 - **Moon Tear demon sightings** – First concrete manifestation of portal creatures; locals report missing livestock and sightings of demons.
 - **The sending stone** – Direct communication line to Princess Valandis; handed to Tex at the end of the meeting.
+
+
+#### Session 70 Updates
+- **H.I.D.E.'s first field failure risk**: Tex's tactless questions to Rava ("any murders?" "any demonic presence?") and Ward's failed cover story ("we're from corporate"—"no, we're not") created suspicion early; party's actual training (stealth, ambush protocol) proved more reliable than improvised cover.
+- **Rem's "Elder Hidewin" nickname** – Tex's instant naming of a catatonic boy may resurface as joke or character callback if Rem rejoins narrative.
+- **Ketus's vulnerability and isolation** – Healer poisoned in his own office, unaware of enemies, now restored but possibly shaken; potential future contact or liability.
+- **Billy's forced servitude** – Channeled plea suggests active magical compulsion; unknown whether Billy is still alive, still on-site, or under continuing control.
+- **The robed figure's nature and methods** – Curses administered without demonic aid; uses slight intruder profile; flees combat; identity unconfirmed.
+- **Rava and Elar (Moon Tear townsfolk)** – Potential ongoing contacts; Rava suspicious of party but cooperative; Elar's warning about Willow Branch attack may suggest prior knowledge or connection.

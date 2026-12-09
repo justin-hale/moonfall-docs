@@ -2670,6 +2670,60 @@
           "quote": "I guess I do have to uh allow for the possibility that Topher will just help the bad guys, you know, just, you know, pull that kind of dick move by the end of this one."
         }
       }
+    },
+    "session-70": {
+      "timing_quality": "exact",
+      "duration_seconds": 10248,
+      "word_count": 21766,
+      "players_present": [
+        "Tex",
+        "Ward",
+        "Shade"
+      ],
+      "attendance_source": "transcript",
+      "speakers": [
+        {
+          "name": "Taylor",
+          "role": "dm",
+          "word_share": 0.5345
+        },
+        {
+          "name": "Tex",
+          "role": "pc",
+          "word_share": 0.2329
+        },
+        {
+          "name": "Ward",
+          "role": "pc",
+          "word_share": 0.1246
+        },
+        {
+          "name": "Shade",
+          "role": "pc",
+          "word_share": 0.1079
+        }
+      ],
+      "top_npcs": {
+        "Astro": 1
+      },
+      "fun": {
+        "nat20_mentions": 0,
+        "nat1_mentions": 0
+      },
+      "superlatives": {
+        "mvp": {
+          "player": "Tex",
+          "quote": "So, um you rush right up to this m***********. Um go ahead and give me that attack roll. Um okay. And I realized is stunning strike no longer a thing. Is that the deal?"
+        },
+        "best_joke": {
+          "player": "Taylor",
+          "quote": "Shade might be the world's third greatest detective."
+        },
+        "most_chaotic": {
+          "player": "Tex",
+          "quote": "So, he's just kind of like looking around and like kind of casually waving at neighbors as you take him around."
+        }
+      }
     }
   }
 }
