@@ -1,6 +1,6 @@
 {
-  "drive_file_id": "",
-  "episode_number": "",
-  "session_date": "",
-  "note": "Committing a change to this file on main starts the Process Episode workflow. Leave all three fields empty to scan Drive as the Saturday run does, or set drive_file_id to process one recording. Change this note (for example to today's date and the reason) so the commit is not empty."
+  "drive_file_id": "1TbKu-BemH4F5VM5RtECqv9TpOkVADStV",
+  "episode_number": "70",
+  "session_date": "2026-12-04",
+  "note": "2026-12-09: process Session 70 (DnD 2026/12/04 recording). Saturday's 12-05 scan missed it: Meet filed it under a new, unshared Google Meet root (1yn1Rrc64s1WMlhs_SWmrq9XsJICHvUoR)."
 }
