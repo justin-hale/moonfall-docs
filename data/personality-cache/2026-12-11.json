@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-11",
+  "model": "claude-haiku-4-5",
+  "players": {
+    "Silas": {
+      "scores": {
+        "chaos": 8,
+        "heroism": 10,
+        "comedy": 16,
+        "immersion": 18,
+        "strategy": 17,
+        "curiosity": 15
+      },
+      "evidence": {
+        "chaos": "I was blaming you computer nerds collectively here, but",
+        "heroism": "as DM managing multiple threats and ensuring fair challenge",
+        "comedy": "If anything, he's way less afraid than he was a moment ago. Like you guys, like you guys had been like super impressive during the pursuit there when you were fighting the demons. He's convinced that was had to be some kind of fluke. Like you guys are the least intimidating group of people he has ever seen in his life now.",
+        "immersion": "Um, as you guys uh end the battle, you stand before this strange ancient looking uh structure with an open portal to hell shimmering inside of it.",
+        "strategy": "Um, I think what what's your normal move speed? Okay, so yeah, you can recover 150 feet in a round. You are fast as f***.",
+        "curiosity": "Um, let me check to see if that's uh you know what you can use it for shove. You can use dexterity."
+      }
+    },
+    "Topher": {
+      "scores": {
+        "chaos": 7,
+        "heroism": 16,
+        "comedy": 12,
+        "immersion": 17,
+        "strategy": 15,
+        "curiosity": 11
+      },
+      "evidence": {
+        "chaos": "I would like to see waste a little bit of my movement to try to like climb on a tree like above him about we'll say uh 20 ft above him.",
+        "heroism": "I'm going to yell to him. Good luck with your revitalization plan. And then I'm gonna start um attacking.",
+        "comedy": "I think an element of my character is like Master Roshi. Damn it. I know about that",
+        "immersion": "I think like uh Tex is uh so f****** fast, but he's the fat one. Yeah, that must be it.",
+        "strategy": "So if you move and use your action to dash, you're moving 120 ft around. Well, that's rat as f***.",
+        "curiosity": "I guess while we're walking um to the portal um and I'm like searching this guy up because it takes me like forever to find anything on him."
+      }
+    },
+    "Leliana": {
+      "scores": {
+        "chaos": 9,
+        "heroism": 14,
+        "comedy": 13,
+        "immersion": 15,
+        "strategy": 14,
+        "curiosity": 12
+      },
+      "evidence": {
+        "chaos": "Um, I'm going to count the snaring strike on it. Yeah. Um, I think it's just a a strength save",
+        "heroism": "Um, I'm going to try to cast Lesser Restoration. Um, lesser restoration? It's conditioned blind, deaf, paralyzed, or poisoned. Yeah. All right.",
+        "comedy": "Uh um can I assist the intimidation by giving him like some light pokes at my rapier being like you hear him? Um I mean, yeah.",
+        "immersion": "Listen, friend. Listen, friend. Over here. Listen. I know you probably got places to go. We got places to go. Just tell us what's going on.",
+        "strategy": "I turned to Eagle Boy. We just want to help you live, mate. Now you're going to come and try to kill us anyway.",
+        "curiosity": "Um, what time of what time? There's a reason for me asking this. What time of day is it?"
+      }
+    },
+    "Bru": {
+      "scores": {
+        "chaos": 6,
+        "heroism": 15,
+        "comedy": 11,
+        "immersion": 14,
+        "strategy": 13,
+        "curiosity": 9
+      },
+      "evidence": {
+        "chaos": "I'm going to try and position my feet to be able to launch off of it. Okay, for that I want an athletics check.",
+        "heroism": "As a as a precautionary measure, I'm going to use my branches to just pin them all the limbs to the ground.",
+        "comedy": "My my my teleporty thingy. I can't find it. What is it called? Where is it? It's probably not in my actions, is it?",
+        "immersion": "I turn instinctively at the guy and just like wop his head off.",
+        "strategy": "I'm going to cast fog cloud in between us and them so that we have room to to run up.",
+        "curiosity": "Um, are they all relatively grouped together? Okay. And we're 90 feet apart from them."
+      }
+    }
+  },
+  "superlatives": {
+    "mvp": {
+      "player": "Topher",
+      "quote": "I am just like punching him like uh I have this image of like the DBZ where they're like punching them into the ground and they keep on like going deeper and deeper into the ground"
+    },
+    "best_joke": {
+      "player": "Silas",
+      "quote": "Like you guys are the least intimidating group of people he has ever seen in his life now."
+    },
+    "most_chaotic": {
+      "player": "Topher",
+      "quote": "I'm going to yell to him. Good luck with your revitalization plan. And then I'm gonna start um attacking."
+    },
+    "decision_driver": "Leliana"
+  }
+}

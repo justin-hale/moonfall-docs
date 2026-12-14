@@ -2724,6 +2724,61 @@
           "quote": "So, he's just kind of like looking around and like kind of casually waving at neighbors as you take him around."
         }
       }
+    },
+    "session-71": {
+      "timing_quality": "exact",
+      "duration_seconds": 11488,
+      "word_count": 26658,
+      "players_present": [
+        "Tex",
+        "Shade",
+        "Ward"
+      ],
+      "attendance_source": "transcript",
+      "speakers": [
+        {
+          "name": "Taylor",
+          "role": "dm",
+          "word_share": 0.5107
+        },
+        {
+          "name": "Tex",
+          "role": "pc",
+          "word_share": 0.2029
+        },
+        {
+          "name": "Shade",
+          "role": "pc",
+          "word_share": 0.1682
+        },
+        {
+          "name": "Ward",
+          "role": "pc",
+          "word_share": 0.1182
+        }
+      ],
+      "top_npcs": {
+        "Iro": 2,
+        "Gary": 1
+      },
+      "fun": {
+        "nat20_mentions": 2,
+        "nat1_mentions": 2
+      },
+      "superlatives": {
+        "mvp": {
+          "player": "Tex",
+          "quote": "I am just like punching him like uh I have this image of like the DBZ where they're like punching them into the ground and they keep on like going deeper and deeper into the ground"
+        },
+        "best_joke": {
+          "player": "Taylor",
+          "quote": "Like you guys are the least intimidating group of people he has ever seen in his life now."
+        },
+        "most_chaotic": {
+          "player": "Tex",
+          "quote": "I'm going to yell to him. Good luck with your revitalization plan. And then I'm gonna start um attacking."
+        }
+      }
     }
   }
 }

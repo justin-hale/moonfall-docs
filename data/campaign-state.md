@@ -276,6 +276,10 @@ Session zero for a side arc set in the present day, while Taco Cat sails from El
 **Session 70** – Whammed in Moon Tear
 H.I.D.E.'s first investigation arrives in the lakeside farming town of Moon Tear to find half its residents mentally vacant and its healer poisoned mid-ritual. Following a trail of footprints to the Willow Branch sheep farm, the party ambushes two cow-sized chasma demons draining livestock and discovers a tear in reality a mile into the woods, with a robed figure fleeing into the treeline as the session ends.
 
+
+**Session 71** – Spine Rip and Soft Shoe
+H.I.D.E. pursues a shapeshifting cultist from Willow Branch farm into the woods, nearly saves him from self-poisoning, and battles two Barlgura demons guarding an ancient stone portal. After a four-on-three fight with robed cultists and their leader, the party closes the Ember Arch by performing a mandatory ritual dance, though the significance of what the dance awakened remains unclear.
+
 ## Active Plot Threads
 
 ### 1. The Three-Target Strike on the Eldoran Capital
@@ -413,6 +417,13 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Portal in the woods** – **New thread**: Tear in reality confirmed 1 mile north of Willow Branch farm via Ward's *detect portal*. Location and purpose unknown.
 - **Robed figure** – **New thread**: Responsible for curse poisoning townsfolk; observed drinking chasma demon by Rem; fled into treeline as session ended. Identity and motive unknown.
 - **Graveroot poisoning** – **New thread**: Administered to Ketus via water decanter; intruder entered through unlocked window (dirt smudges on sill), suggesting a slight or stealthy operative.
+
+
+#### Session 71 Updates
+- **Portal sealing at Ember Arch**: COMPLETED. Ancient stone gateway with unkillable ember light sealed by ritual dance performed by Tex, Shade, and Ward.
+- **Cultist shapeshifter**: ESCAPED. Eagle-form cultist freed during fear-induced concentration break, fled into darkness; identity confirmed as elf uttering riddles about "restoration of the elves" and dwarven civilization's ruin; self-poisoning attempt interrupted by Ward's Lesser Restoration.
+- **Barlgura demon sightings**: Two confirmed at Ember Arch portal; both eliminated.
+- **H.I.D.E.'s portal investigation**: Completed; portal location and guardians neutralized; ritual dance's unexpected requirement and its effects on the party remain unexplained.
 
 ## Character Status
 
@@ -554,6 +565,12 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Shade** (Peace Forged, Barbarian, Path of the World Tree) – Tracked poison scent from Ketus's window to Willow Branch farm (Survival checks in the twenties); used *guidance* to assist Ward's failed saving throw against *protection from evil and good*. Critical hit in ambush combat dealing massive damage; second attack finished second chasma. Stealth 28 in ambush (dragging down otherwise flawless 32/36 average).
 - **Ward** (Peace Forged, Ranger, Horizon Walker) – Cast *detect portal*, confirming tear in reality 1 mile north of Willow Branch farm. Failed initial saving throw against *protection from evil and good* on Elar; benefited from Shade's *guidance*. Blink-step strike (Distant Strike) in ambush dealing 60 damage combined (attacks at 16 and 28 to hit).
 
+
+#### Session 71 Updates
+- **Tex** (Peace Forged, Open Hand Monk) – Step of the Wind carry + tree-launch combo with Shade; Flurry of Blows finishing Barlgura (27 to hit/15 damage, 23 to hit/14 damage); natural 20 Stunning Strike on cultist boss (31 damage); final natural 20 flurry killing boss through sternum. Paralyzed by boss's opening Wisdom save but freed mid-combat by Ward's concentration break. Participated in successful portal-closing dance (second attempt, advantage reroll).
+- **Shade** (Peace Forged, Barbarian, Path of the World Tree) – Halberd catch on fleeing eagle (17 to hit/21 damage); 39 combined damage opening fight against Barlguras; failed fear concentration check, lost prisoner cage; Branches of the Tree reaction yanked boss into range during final fight; visibly moved party with graceful dance performance, enabling advantage reroll for second ritual attempt.
+- **Ward** (Peace Forged, Ranger, Horizon Walker) – Snaring Strike crossbow bolt (22 to hit, DC 14 Strength save failed) grounding shapeshifter; successful persuasion (natural 20, DC 19 after penalty) on cultist prisoner; Lesser Restoration third-level spell slot burning to prevent prisoner suicide; marked Eagle Boy with Hunter's Mark, two crossbow shots (auto-crit 15 damage, Vex-advantage 24 damage = 33 total) ending him; broke boss's concentration on Tex's paralysis with rapier strike (18 damage); second ritual dance attempt (8 on first roll, burned inspiration, succeeded on reroll with advantage).
+
 ## Key Callbacks & Unresolved Hooks
 
 ### Unresolved Plot Threads
@@ -678,3 +695,10 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Billy's forced servitude** – Channeled plea suggests active magical compulsion; unknown whether Billy is still alive, still on-site, or under continuing control.
 - **The robed figure's nature and methods** – Curses administered without demonic aid; uses slight intruder profile; flees combat; identity unconfirmed.
 - **Rava and Elar (Moon Tear townsfolk)** – Potential ongoing contacts; Rava suspicious of party but cooperative; Elar's warning about Willow Branch attack may suggest prior knowledge or connection.
+
+
+#### Session 71 Updates
+- **What the ritual dance awakened**: Party explicitly raised this question at session's end; dance moved observers and enabled magical success; possible supernatural consequence or ability gain unexplained.
+- **Cultist ideology and elf restoration movement**: Self-identified martyr for "restoration of the elves"; predecessor civilization ruined by dwarves per his account; suggests organized cult with historical grievance; shapeshifting capability confirmed.
+- **Crow with tiger courier**: Delivered portal-sealing instructions; nature, origin, and ongoing role unexplained.
+- **Mercy as tactical liability**: Party decision to spare self-destructing prisoner resulted in his escape and rejoining enemy forces at portal; unresolved cost-benefit debate.
