@@ -409,6 +409,10 @@ The script generates:
 | `--local` | Route model calls through the local `claude` CLI |
 | `-h, --help` | Show help message |
 
+### API credentials (`claude_client.py`)
+
+Every script gets its client from `claude_client.make_client()`. Locally that is `ANTHROPIC_API_KEY`, as before. In GitHub Actions it is workload identity federation once the ids in `.github/claude-federation.json` are filled in (see `.github/claude-federation.md`), with the `ANTHROPIC_API_KEY` secret as the fallback while they are empty. The log line `Claude auth: workload identity federation` says federation was used.
+
 ### Requirements
 
 - Python 3.6+

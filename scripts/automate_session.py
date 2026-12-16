@@ -61,6 +61,7 @@ from recap_postprocess import (  # noqa: E402  (local module)
     space_masthead,
 )
 import campaign_memory
+from claude_client import make_client  # noqa: E402  (local module)
 import quote_check  # noqa: E402  (local module)
 import recap_check  # noqa: E402  (local module)
 import speaker_turns  # noqa: E402  (local module)
@@ -204,11 +205,12 @@ class SessionAutomation:
         self.plugins_dir = self.project_root / "plugins"
         self.cleaner_script = self.plugins_dir / "transcript_cleaner_ai_optimized.py"
         self.use_local_cli = use_local_cli
-        self.client = anthropic.Anthropic()  # Uses ANTHROPIC_API_KEY env var (direct-API backend only)
+        # Federation in GitHub Actions when configured, else ANTHROPIC_API_KEY (see claude_client.py)
+        self.client = make_client(quiet=use_local_cli)
         if self.use_local_cli:
             print("  Backend: local `claude` CLI — billed against your Claude subscription, not the API")
         else:
-            print("  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY")
+            print("  Backend: direct Anthropic API — billed per-token to the API account (federation rule or ANTHROPIC_API_KEY)")
 
     def find_latest_srt(self):
         """Find the most recent .srt file in transcripts_raw/.

@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write  # Claude API auth by federation (.github/claude-federation.md)
 
 concurrency:
   group: recap-dry-run-${{ github.ref }}

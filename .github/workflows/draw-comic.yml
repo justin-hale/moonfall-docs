@@ -38,6 +38,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write  # Claude API auth by federation (.github/claude-federation.md)
 
 concurrency:
   group: draw-comic-${{ github.ref }}

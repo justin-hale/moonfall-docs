@@ -40,6 +40,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import extract_session_stats as ess  # noqa: E402
+from claude_client import credentials_available, make_client  # noqa: E402
 
 CACHE_SCHEMA_VERSION = "1.0"
 # User-selected model for personality scoring: cheap, fast, and rubric
@@ -131,7 +132,7 @@ def call_api(system, user_content, timeout):
     except ImportError:
         raise BackendError("anthropic package not installed (pip install anthropic), "
                            "or use --local for the claude CLI backend")
-    client = anthropic.Anthropic()
+    client = make_client(quiet=True)
     response = client.messages.create(
         model=MODEL,
         max_tokens=8192,
@@ -267,8 +268,8 @@ def main():
     args = parser.parse_args()
 
     use_local_cli = args.local
-    if not use_local_cli and not os.environ.get("ANTHROPIC_API_KEY"):
-        print("  ANTHROPIC_API_KEY not set — falling back to the local `claude` CLI backend")
+    if not use_local_cli and not credentials_available():
+        print("  No API credentials (ANTHROPIC_API_KEY or federation) — falling back to the local `claude` CLI backend")
         use_local_cli = True
 
     alias_to_canonical, replacements = ess.load_campaign_kb_mappings(ess.KB_PATH)
