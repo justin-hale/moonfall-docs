@@ -20,8 +20,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      # requirements.txt brings the anthropic SDK: the generator's own tests
+      # skip themselves without it, so they had never run here.
       - name: Install test dependencies
-        run: pip install pytest pillow pydantic google-genai
+        run: pip install -r requirements.txt pytest pillow pydantic google-genai
 
       - name: Run extractor unit tests
         run: python -m pytest scripts/tests/ -q

@@ -1,0 +1,96 @@
+name: Recap Dry Run
+
+# Regenerates published sessions into dry-runs/ to try a change to the
+# generator, a prompt or a model on recaps whose mistakes are already known.
+# It publishes nothing: no recap, memory, wiki or stats file is touched, the
+# site is not built, and nothing is posted to Discord.
+#
+# It starts when data/dry-run-request.json changes on any branch except main,
+# and commits the drafts back to that same branch. A change to the request on
+# main never runs it, so a merged request cannot spend anything; keep "runs"
+# empty there. This is a trigger made of a commit because Claude's GitHub
+# access can push but cannot dispatch a workflow.
+#
+# Every run listed in the request is a real, billed model call (roughly $0.40
+# to $1.50 each, depending on the models). scripts/recap_dry_run.py refuses a
+# request for more than 12 and skips any run whose draft is already there.
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "data/dry-run-request.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recap-dry-run-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history: each session is regenerated from the campaign
+          # context as of the commit before it was first written.
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the requested dry runs
+        id: runs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/recap_dry_run.py
+
+      # Runs even when a dry run failed, so whatever was written (and the
+      # log saying why the rest was not) reaches the branch.
+      - name: Commit the drafts to this branch
+        if: always()
+        run: |
+          if [ ! -d dry-runs ]; then
+            echo "No dry-run output to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dry-runs/
+          if git diff --cached --quiet; then
+            echo "No dry-run output to commit."
+            exit 0
+          fi
+          git commit -m "Recap dry-run results [automated]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing onto the branch." >&2
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "::error::Could not rebase the dry-run results onto ${GITHUB_REF_NAME}."
+              exit 1
+            fi
+          done
+          echo "::error::Could not push the dry-run results after 3 attempts."
+          exit 1
+
+      - name: Summarise
+        if: always()
+        run: |
+          for f in dry-runs/*/summary.md; do
+            [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit 0

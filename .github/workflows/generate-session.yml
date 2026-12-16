@@ -95,9 +95,13 @@ jobs:
           # personality cache are rebuilt mid-job; leaving them unstaged left
           # them stale on main, which failed the Stats & Build Check staleness
           # gate on every PR opened afterwards.
+          # data/captions/ is where the generator keeps each processed .srt
+          # (it used to delete it); the add of transcripts_raw/ records its
+          # leaving the queue.
           git add docs/sessions/ docs/transcripts/ transcripts_raw/ \
                   docs/npcs/ docs/locations/ docs/organizations/ docs/items/ \
                   data/campaign-state.md data/personality-cache/ \
+                  data/captions/ \
                   data/session-stats.json data/session-stat-blocks.json \
                   static/data/session-stats.csv src/data/sessions.json
           if git diff --cached --quiet; then

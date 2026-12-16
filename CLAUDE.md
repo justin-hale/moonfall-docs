@@ -11,6 +11,7 @@ This is a Docusaurus site (v3.9.2) serving as the documentation site for a D&D c
 - `data/campaign-state.md` - Auto-updating running memory of all sessions
 - `data/publication-arc.json` - Publication meta-narrative config (writer personas, storyline beats)
 - `data/character-sheets.json` - How each character looks, for comic art (only what the table has said; `gaps` lists the rest)
+- `data/captions/` - The raw caption file of each session (`YYYY-MM-DD.srt`), kept by the generator so a recap can be regenerated from the same input; never hand-edit
 - `data/comics/<slug>/` - Comic panel scripts (`script.json`, hand-editable) and raw panel art; lettered pages go to `static/img/comics/`
 - `scripts/` - Automation scripts (Python)
 - `plugins/` - Transcript processing scripts
@@ -32,6 +33,11 @@ sessions 58 and 59, fabricated podcast URLs, "Brew" for Bru). Details in
 - The name rules below are enforced from the tables in `data/campaign-kb.md`, not just requested in the prompt — so a row added by `/fix-notes` protects every future recap.
 - Links to pages that do not exist are unwrapped to plain text.
 - A recap missing its frontmatter, its `Players Present`/`Plot Events` sections, or still holding template placeholders **fails the run** instead of publishing.
+
+## What the Recap Model Reads
+Meet's caption track comes in 4-second cues that each name everyone speaking, so the published transcript of a caption session alternates half-sentences between speakers. `scripts/speaker_turns.py` rebuilds whole speaker turns from the kept captions, and that is what the recap model is given (the log line `Reading from:` says which). The published transcript and the stats inputs are not affected. Sessions transcribed from Meet's own Transcript document need no rebuilding and are left alone.
+
+To try a change to the generator on an old session, use a dry run (`python scripts/automate_session.py --dry-run --session-number N`, or the **Recap Dry Run** workflow via `data/dry-run-request.json` on a branch other than main). It writes drafts to `dry-runs/` and publishes nothing. Details in `scripts/README.md`.
 
 ## Character Name Rules (CRITICAL)
 - Bru is ALWAYS "Bru", NEVER "Brew"
@@ -118,8 +124,8 @@ deployed by hand.
 
 ### Starting or retrying a run without dispatch
 Claude's GitHub access can push and merge but gets a 403 on workflow dispatch
-and re-run. Two request files give it (or anyone) a trigger that is just a
-commit on main:
+and re-run. Three request files give it (or anyone) a trigger that is just a
+commit (on main for the first two):
 
 - `data/intake-request.json` — a change starts **Process Episode**. Leave the
   fields empty to scan Drive as the Saturday run does, or set `drive_file_id`
@@ -127,9 +133,13 @@ commit on main:
 - `data/notes-request.json` — a change re-runs **Generate Session Notes** for
   whatever transcript is still queued in `transcripts_raw/`. Use it to retry a
   failed generation.
+- `data/dry-run-request.json` — a change **on any branch except main** starts
+  **Recap Dry Run**, which regenerates the listed sessions into `dry-runs/` on
+  that branch and publishes nothing. Each run is a billed model call; keep
+  `runs` empty on main.
 
-Edit the `note` field so the commit is not empty. Neither file is state: the
-workflows read them only on the push that changed them.
+Edit the `note` field so the commit is not empty. None of these files is state:
+the workflows read them only on the push that changed them.
 
 ## Commands
 - `/fix-notes <page URL or session number> — <what is wrong>` - Correct a published recap (see above)
@@ -137,6 +147,7 @@ workflows read them only on the push that changed them.
 - `npm run build` - Build the Docusaurus site
 - `npm run start` - Start dev server
 - `python scripts/automate_session.py` - Generate session notes from transcript (also updates session stats)
+- `python scripts/automate_session.py --dry-run --session-number N` - Regenerate a session into `dry-runs/` without publishing or updating anything
 - `python scripts/extract_session_stats.py --all` - Rebuild `data/session-stats.json` + `static/data/session-stats.csv` (deterministic, no API)
 - `python scripts/analyze_session_personality.py --all [--local]` - Score player personalities per session via Claude Haiku (cached in `data/personality-cache/`)
 

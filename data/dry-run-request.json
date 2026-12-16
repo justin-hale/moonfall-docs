@@ -1,0 +1,5 @@
+{
+  "name": "",
+  "note": "Recap dry runs. On any branch except main, a change to this file runs the Recap Dry Run workflow, which regenerates the sessions listed under runs and commits the drafts to dry-runs/<name>/ on that branch. Nothing is published. Every run is a billed model call, so leave runs empty on main. Options are described at the top of scripts/recap_dry_run.py.",
+  "runs": []
+}
