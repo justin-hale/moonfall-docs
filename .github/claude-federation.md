@@ -32,6 +32,14 @@ otherwise, so this can be merged before the rule exists.
 These ids are not secrets: a token is only issued to a job GitHub vouches for as
 this repository. Nothing has to be stored in the repository's settings.
 
+## Runs started by hand
+
+The rule was created with "Allowed events: Only push". A run started with the
+Run workflow button (Draw Comic, or Generate Session Notes dispatched by hand)
+would be refused, so `"events": ["push"]` in the config makes those runs use the
+`ANTHROPIC_API_KEY` secret instead. If the rule is widened to other events, add
+them to that list, or empty it to mean any event.
+
 ## Going back to a key
 
 Empty the ids in `.github/claude-federation.json`. The `ANTHROPIC_API_KEY`
