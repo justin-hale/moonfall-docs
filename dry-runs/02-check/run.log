@@ -1,0 +1,27 @@
+
+===== Request '02-check': 1 run(s) =====
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (s5-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (158,903 chars)
+  Reading from: speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 117,727 chars
+  User prompt: 159,542 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (145.7s, 12,580 chars)
+
+  Checking the draft against the transcript (claude-opus-5-5, effort high)...
+  Checking pass (198.8s): 16 correction(s) applied, 0 could not be applied, 0 quotation(s) still flagged
+  Guardrails: nothing to correct
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-71.s5-check.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-71.s5-check.json
+
+Done: 1 run(s) requested, 0 without a usable recap.

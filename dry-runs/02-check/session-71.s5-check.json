@@ -1,0 +1,64 @@
+{
+  "session": "session-71",
+  "label": "s5-check",
+  "transcript_date": "2026-12-11",
+  "generation_model": "claude-sonnet-5",
+  "rebuild_speaker_turns": true,
+  "tight_writing_rules": true,
+  "check_model": "claude-opus-5-5",
+  "check_effort": "high",
+  "context_root": "as of commit 887b7295e6c0, before session-71 was written",
+  "ok": true,
+  "quotes": {
+    "ok": 10,
+    "out_of_order": 0
+  },
+  "quote_problems": "",
+  "check": {
+    "ran": true,
+    "error": "",
+    "applied": 16,
+    "could_not_apply": 0,
+    "repaired": false,
+    "by_kind": {
+      "attribution": 3,
+      "consistency": 3,
+      "invention": 3,
+      "order": 3,
+      "other": 1,
+      "quote": 2,
+      "table-talk": 1
+    },
+    "quotes_flagged_before": 2,
+    "quotes_flagged_after": 0
+  },
+  "source": "speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)",
+  "source_chars": 158903,
+  "summarised": false,
+  "system_prompt_chars": 117727,
+  "user_prompt_chars": 159542,
+  "seconds": 145.7,
+  "author": "Vellum",
+  "beat": "contested-masthead",
+  "problems": [],
+  "recap_chars": 13094,
+  "usage": [
+    {
+      "model": "claude-sonnet-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 107275,
+      "output_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 86210,
+      "output_tokens": 24601,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  ],
+  "estimated_cost_usd": 1.1604
+}
