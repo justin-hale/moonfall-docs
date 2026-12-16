@@ -116,3 +116,25 @@ def test_items_are_a_wiki_section(tmp_path):
     recap = "## Plot Events\nLeliana played the Blue Moon at the funeral.\n"
     keys = {e.key for e in wu.find_mentioned_entities(recap, list(entities.values()))}
     assert keys == {"items/blue-moon-guitar"}
+
+
+def test_stub_pages_are_written_for_new_entities_only(tmp_path):
+    docs = tmp_path / "docs"
+    (docs / "npcs").mkdir(parents=True)
+    (docs / "npcs" / "tapper.md").write_text("# Tapper\n", encoding="utf-8")
+    new = [{"type": "npc", "name": "Tapper", "why": "Already has a page."},
+           {"type": "location", "name": "The Ember Arch", "why": "Where the portal <stood>."},
+           {"type": "spell", "name": "Fireball", "why": "Not a page."}]
+    written = wu.write_stub_pages(new, docs, tmp_path / "stubs", 72)
+    assert [p.relative_to(tmp_path).as_posix() for p in written] == ["stubs/locations/the-ember-arch.md"]
+    text = written[0].read_text(encoding="utf-8")
+    assert 'title: "The Ember Arch"' in text and "<" not in text
+    assert "- **[Session 72](/sessions/session-72)** — Where the portal stood." in text
+
+
+def test_a_player_character_page_is_tracked_only_with_a_session_history(tmp_path):
+    folder = tmp_path / "docs" / "player-characters"
+    folder.mkdir(parents=True)
+    (folder / "tex.md").write_text("---\ntitle: Tex\n---\n\n# Tex\n\n## Session History\n", encoding="utf-8")
+    (folder / "bru.md").write_text("---\ntitle: Bru\n---\n\n# Bru\n", encoding="utf-8")
+    assert [e.key for e in wu.load_wiki_entities(tmp_path / "docs")] == ["player-characters/tex"]

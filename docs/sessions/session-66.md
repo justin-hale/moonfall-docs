@@ -8,11 +8,12 @@ beat: "contested-masthead"
 ---
 
 ***October 30, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-- Taylor Ramsey (Silas Fairbanks)
-- Justin Hale (Bru)
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Justin Hale** as **[Bru](/player-characters/bru)** — Goblin Artificer
 
 *Luke Neverisky, Ellis Taylor and Ali Leonard did not join this session. The DM voiced Leliana, who drove the others ahead in the Goldsprings' Jeep, and Olivia traded places with Bru in the [Pocket Village](/locations/pocket-village) capsule at the top of the night. Zack (Ohma Kapua) remained absent, as he has since Session 43.*
 
@@ -31,6 +32,7 @@ Bru's passive Perception of 25 caught it first: Osprey gunships fanning out over
 Silas told everyone but Bru to stay with the car. The two of them weighed helping against the obvious alternative —
 
 > "We might help by making their car lighter." — Bru
+>
 > "I was hinting at letting them die and just stealing parts off their car, but that sounds fine, too." — Bru
 
 — and settled on feeding any survivors bad directions. Inside, three soldiers were clawing at their throats and passing out one by one. Silas's Medicine check (21) said one of them could still be pulled through, and the Nature result read the cause: an airborne fungal bloom suffocating them where they sat, with the doors glued shut from outside. Bru reached for pocket dynamite, remembered the Ospreys overhead, and swept the flamethrower across the frame instead. The fungus went up like tinder and shrank away — whining, Silas thought, as it burned — leaving acid scars on the driver's-side corner and a Humvee that was otherwise sound, still idling with the driver's boot wedged on the accelerator.
@@ -77,6 +79,7 @@ Bru rode out chucking pocket dynamite at the fungus on both sides of the track �
 Finnegan had made good on the boat — a schooner, stolen roughly thirty minutes prior, crewed by George, George's boyfriend Dylan (whom he had met at the [Sexy Peacock](/locations/sexy-peacock)), Finnegan himself, and a handful of children below decks. Finnegan's preference for sail over engines showed in the boat's speed —
 
 > "It's also slow as shit. What the fuck is wrong with you?" — Silas Fairbanks
+>
 > "I stole this boat like 30 minutes ago." — Finnegan
 
 — but there was no time to shop around. The Jeep went into the Pocket Village. Bru planted timed charges on the Humvee so nobody else could use it, pointed it at the water, put it in gear and let it roll off the end of the pier as the schooner caught its wind.

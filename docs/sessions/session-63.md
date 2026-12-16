@@ -8,13 +8,14 @@ beat: "rising-tension"
 ---
 
 ***September 25, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-- Taylor Ramsey (Silas Fairbanks)
-- Justin Hale (Bru)
-- Luke Neverisky (Leliana Goldspring)
-- Ellis Taylor (Olivia Cooper)
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Justin Hale** as **[Bru](/player-characters/bru)** — Goblin Artificer
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** — Bard (College of Glamour)
+- **Ellis Taylor** as **[Olivia Cooper](/player-characters/olivia)** — Dwarf Paladin, retired detective
 
 *Elspeth Cooper and Ohma Kapua did not appear in this session's transcript; the Archive assumes off-page absences rather than unrecorded fates.*
 

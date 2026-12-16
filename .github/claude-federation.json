@@ -1,0 +1,10 @@
+{
+  "note": "Ids of the workload identity federation rule that lets this repository's workflows call the Claude API without a stored key. These are identifiers, not secrets. Leave them empty to keep using the ANTHROPIC_API_KEY secret. Setup: .github/claude-federation.md",
+  "federation_rule_id": "fdrl_019B6pKiDNi4DThxtM7jr7cS",
+  "organization_id": "8c592103-de3b-4a8d-b7ad-d99661b51457",
+  "service_account_id": "svac_01QWvezmPFsPnNU2wNZcE5UF",
+  "workspace_id": "wrkspc_01CveRbZLevwLw3XhiWeYrCi",
+  "events": [
+    "push"
+  ]
+}

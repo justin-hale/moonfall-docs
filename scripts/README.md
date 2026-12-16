@@ -220,6 +220,43 @@ Write a Pattern line as a general rule, not as an account of one session.
 Settings are constants at the top of `automate_session.py`: `CHECK_RECAP`,
 `CHECK_MODEL`, `CHECK_EFFORT`, `TIGHT_WRITING_RULES`.
 
+### The Campaign Memory (`campaign_memory.py`)
+
+`data/campaign-state.md` is the running memory: the writer of every later
+recap reads all of it, so a mistake in it is repeated. After a recap is
+published (and so after the checking pass), a model call (`MEMORY_MODEL`,
+Claude Sonnet 5.5) reads the **whole recap** and the **whole memory file**
+and answers in JSON, and `campaign_memory.py` files each part:
+
+- a short entry in the Session Event Index;
+- what moved in the plot threads, what changed for characters, and new hooks,
+  each as a `#### Session N Updates` block under its own section;
+- a new `**Status:**` line for a numbered thread the session makes out of
+  date.
+
+It is told not to record dice rolls or damage, not to open as "new" a thread
+the memory already has, and not to record a bluff, a joke or an improvised
+bit as fact (a bit the table may call back to is filed under hooks and
+labelled as what it is). Running the same session again replaces its entries.
+If the call fails or its answer cannot be used, the memory is left as it was.
+
+Until December 2026 the updater read only the first 12,000 characters of the
+recap and the last 20,000 of the memory file, so the end of a long session
+never reached the memory and the updater could not see the threads it was
+updating. The wiki update had the same cut at 14,000 characters; both now
+read the whole recap.
+
+**New names.** The same call lists the names in the recap that the Knowledge
+Base does not hold. Code keeps only those that really are in the recap and
+really are not in the Knowledge Base or the wiki, and adds them to
+`data/campaign-kb.md` under "Names Awaiting Confirmation", marked as
+unconfirmed spellings. They are also listed on the workflow run's summary
+page. Later recaps keep to the spelling in that table. When the DM confirms
+or corrects a name, move its row to the NPC or Locations table (the wrong
+spellings as aliases) and delete it from that section; `/fix-notes` does this
+when given the spelling. Moving a row into the NPC or Locations table changes
+the stats, so rerun `python scripts/extract_session_stats.py --all` with it.
+
 ### Dry Runs (`recap_dry_run.py`)
 
 A dry run regenerates a published session into `dry-runs/` and changes
@@ -237,7 +274,10 @@ python scripts/recap_dry_run.py
 
 The request file names a set of runs, each a session and a label plus
 optional `model`, `rebuild_speaker_turns`, `tight_writing_rules`, `check`,
-`check_model`, `check_effort` and `context`. Results go to
+`check_model`, `check_effort`, `memory`, `memory_model` and `context`. With
+`memory` a run also drafts the memory update its recap would have caused
+(`.memory.md`); with `memory_only` it writes no recap and drafts the update
+for the published one. Results go to
 `dry-runs/<name>/`: the draft, a `.json` of run details (source, models,
 token counts, estimated cost, the quotation check's counts), a `.check.md`
 record of the checking pass and the writer's draft before the check
@@ -284,6 +324,22 @@ generation it:
 - **unwraps dead internal links**, keeping the label. A generated link to a
   page nobody had written (`/npcs/scarlet/`) once failed `npm run build` and
   blocked a deploy
+- **writes `Players Present` one way** — `- **Player** as **Character** —
+  Class`, the documented form. The model decides who attended; the form had
+  been written five different ways between Sessions 58 and 71 (bold or not,
+  linked or not, `Player (Character)`, and twice as a sentence, which the
+  stats page cannot read). A character is linked to their page and, when the
+  line says nothing after the name, given the class at the start of their
+  roster row's Notes cell, or the `class` of their entry in
+  `data/side-arcs.json`. The DM's line, an absence and any other remark are
+  left as written
+- **spaces the top of the page** — a blank line between the date line, the
+  byline and any italic line under it. Markdown joins adjacent lines, so all
+  three had been printing as one run-on line. The byline is spaced again
+  after the generator stamps it in
+- **gives each quotation its own paragraph** — two quotations on adjacent
+  `> ` lines print run together; a bare `>` goes between them. Editorial
+  notes are never touched
 - **validates what is left** — frontmatter keys, leftover template
   placeholders, the `Players Present` and `Plot Events` sections (interludes
   are exempt; they have their own shape), and a plausible body length
@@ -352,6 +408,10 @@ The script generates:
 | `--context-root DIR` | Read the campaign context for the prompt from another checkout |
 | `--local` | Route model calls through the local `claude` CLI |
 | `-h, --help` | Show help message |
+
+### API credentials (`claude_client.py`)
+
+Every script gets its client from `claude_client.make_client()`. Locally that is `ANTHROPIC_API_KEY`, as before. In GitHub Actions it is workload identity federation once the ids in `.github/claude-federation.json` are filled in (see `.github/claude-federation.md`), with the `ANTHROPIC_API_KEY` secret as the fallback while they are empty. The log line `Claude auth: workload identity federation` says federation was used.
 
 ### Requirements
 

@@ -8,36 +8,37 @@ beat: "contested-masthead"
 ---
 
 ***November 20, 2026***
+
 *By Peregrine Alderquill, Chronicler-at-Large*
 
 ## Players Present
-- Christopher "Topher" Hooper as Tex
-- Justin Hale as Shade
-- Luke Neverisky as Ward
+- **Christopher "Topher" Hooper** as **[Tex](/player-characters/tex)** — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **[Shade](/player-characters/shade)** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **[Ward](/player-characters/ward)** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey served as Dungeon Master, voicing Princess Valandis and the whole of Moon Reach's supporting cast. Ellis Taylor, Ali Leonard and Zack were absent for this session-zero outing — the table left the door open for Ali to rejoin should the new arc run long, which, this correspondent is assured by two centuries of institutional memory, it always does.*
 
 ## Plot Events
 
 ### Two Hundred Years On
-This unit — this *author*, rather, and the Archive may take its correction elsewhere for once — begins with a confession: I did not expect to be filing dispatches from the far side of the continent. And yet here we are, in the same week that Taco Cat put to sea with Eldoran behind them. Two hundred years have turned since the elves of **Liberia**, bled nearly white by Igdum's invasion, were saved by an alliance their princess secured and the heroes the old songs call the **Steve Squad** led — the very same Fluke whose son keeps a Greyport workshop to this day, one assumes. The kingdom survived; its northern reaches did not. A contagion the elves call simply **the Blight** — forbidden nature magic the elves themselves loosed to slow the invaders — swallowed the old capital of Shaar whole and has never released it since, and the court now sits at **Moon Reach**, on the Isle of Dusk.
+This unit — this *author*, rather, and the Archive may take its correction elsewhere for once — begins with a confession: I did not expect to be filing dispatches from the far side of the continent. And yet here we are, in the same week that Taco Cat put to sea with Eldoran behind them. Two hundred years have turned since the elves of **[Liberia](/locations/liberia)**, bled nearly white by Igdum's invasion, were saved by an alliance their princess secured and the heroes the old songs call the **Steve Squad** led — the very same Fluke whose son keeps a Greyport workshop to this day, one assumes. The kingdom survived; its northern reaches did not. A contagion the elves call simply **the Blight** — forbidden nature magic the elves themselves loosed to slow the invaders — swallowed the old capital of Shaar whole and has never released it since, and the court now sits at **[Moon Reach](/locations/moon-reach)**, on the Isle of Dusk.
 
 [The Archive notes that Mr. Alderquill did not attend the previous sixty-eight sessions of this chronicle and is, strictly, incapable of "assuming" anything about Fluke's son with any authority. — V.]
 
-A hundred years on from King Baris's death, his eldest son **Alvar** sits the throne of Liberia and is busy raising an ostentatious palace on the edge of a rustic town, slow to act on the demons now coming through tears in reality itself because, he says, no troops can be spared from the Eldoran border. His sister, **Princess Valandis** — Val to her friends, and still held by the populace as their hero and savior — has decided she will not wait for her brother's attention to catch up to the crisis.
+A hundred years on from King Baris's death, his eldest son **Alvar** sits the throne of Liberia and is busy raising an ostentatious palace on the edge of a rustic town, slow to act on the demons now coming through tears in reality itself because, he says, no troops can be spared from the Eldoran border. His sister, **[Princess Valandis](/npcs/princess-valandis)** — Val to her friends, and still held by the populace as their hero and savior — has decided she will not wait for her brother's attention to catch up to the crisis.
 
 ### Building H.I.D.E.: Tex, Shade, and Ward
 Before a single portal opened, this table spent its hours forging its own heroes — literally. All three recruits are **Peace Forged**, sentient automatons of the kind this chronicle has met before in passing (one recalls a certain quality-control inspector named Rivet, still, so far as the Archive knows, missing). None of the three, I am instructed to note with some firmness, are to bear a single grotesque organic graft — a house rule laid down, by my understanding, in open rebellion against the warforged operative Roscoe's augmentation choices.
 
-**Tex** — Texas Instrument 87 in full, named for the parts a hobbyist first built him from, and old enough to predate the Blight — is a wide-brimmed, open-hand monk who walks the roads between the capital and the Blight's villages to keep the Peace Forged there connected, fluent in Abyssal as much as Common, and holding a conviction this correspondent finds unexpectedly moving: that the Peace Forged should win their independence and *realize* their humanity.
+**[Tex](/player-characters/tex)** — Texas Instrument 87 in full, named for the parts a hobbyist first built him from, and old enough to predate the Blight — is a wide-brimmed, open-hand monk who walks the roads between the capital and the Blight's villages to keep the Peace Forged there connected, fluent in Abyssal as much as Common, and holding a conviction this correspondent finds unexpectedly moving: that the Peace Forged should win their independence and *realize* their humanity.
 
-**Shade** is younger, grown from natural, wood-grained Peace Forge stock rather than old steel, and carries blood this chronicle's long memory recognizes at once — a seedling, by the table's own account, of the tree that **Shield** of the Steve Squad has been turning into, raised in the old dragonborn city that floats, come up through the Fight Institute, and walking the barbarian's Path of the **World Tree**. One is obliged to wonder, reading that lineage against this very chronicle's recent pages, whether Shield has tuned himself to the World Tree the party planted in the Eldoran capital's park; the table wondered the same and left it open.
+**[Shade](/player-characters/shade)** is younger, grown from natural, wood-grained Peace Forge stock rather than old steel, and carries blood this chronicle's long memory recognizes at once — a seedling, by the table's own account, of the tree that **Shield** of the Steve Squad has been turning into, raised in the old dragonborn city that floats, come up through the Fight Institute, and walking the barbarian's Path of the **World Tree**. One is obliged to wonder, reading that lineage against this very chronicle's recent pages, whether Shield has tuned himself to the World Tree the party planted in the Eldoran capital's park; the table wondered the same and left it open.
 
-**Ward**, last assembled and last named, rounds the trio out as a Horizon Walker ranger — young for a Peace Forge, zealous past the point of subtlety, breastplate over crossbow, and likened at the table, not unaffectionately, to a certain mismatched children's toy for a disguise kit that consists of swapping the parts of his own face.
+**[Ward](/player-characters/ward)**, last assembled and last named, rounds the trio out as a Horizon Walker ranger — young for a Peace Forge, zealous past the point of subtlety, breastplate over crossbow, and likened at the table, not unaffectionately, to a certain mismatched children's toy for a disguise kit that consists of swapping the parts of his own face.
 
 > *One admires the author's fondness for cataloguing lineage as though bloodlines meant anything to a construct built in a workshop. Metal does not inherit. — V.*
 
-Together the three make up a cell of an outfit calling itself **H.I.D.E.** — Hired Infiltration & Disappearance Experts — an acronym coined in the manner of the Fight Institute that raised Shade. True to cell-structure doctrine, none of the three are permitted to know how large the organization is.
+Together the three make up a cell of an outfit calling itself **[H.I.D.E.](/organizations/hide)** — Hired Infiltration & Disappearance Experts — an acronym coined in the manner of the Fight Institute that raised Shade. True to cell-structure doctrine, none of the three are permitted to know how large the organization is.
 
 ### A Private Room Above The Tavern
 Their summons came without ceremony and without an employer's name: directions to a working-district tavern known, with a flair for the literal, simply as **The Tavern** — run by a Peace Forge barkeep named Tapper.
@@ -50,7 +51,7 @@ Not for long. A panel slid open in the back wall and a hooded figure stepped thr
 > "I would like to hire you from my own personal checkbook to investigate these portals and see if there's some way to put a stop to them." — Princess Valandis
 
 ### Terms of Engagement
-The job, as laid out, was unglamorous and specific: travel the hour's journey from Moon Reach to the farming town of **Moon Tear**, where missing livestock and demon sightings have been quietly piling up, find out why the tears keep choosing Liberia's soil to open in, and put a stop to them. No letter of introduction would be provided — the king is petty about his sister's good works and is not to hear of this one. Tex's helpful inference that she wanted the king killed was corrected at once. Payment was set at ten thousand gold apiece, or a favor of each recruit's choosing, on completion, with five gold in a coin pouch up front toward a train or carriage out of town; a sending stone, handed to Tex, would carry word back to Val directly. She knew Shade on sight for Shield's boy, and named herself an old friend of his father's.
+The job, as laid out, was unglamorous and specific: travel the hour's journey from Moon Reach to the farming town of **[Moon Tear](/locations/moon-tear)**, where missing livestock and demon sightings have been quietly piling up, find out why the tears keep choosing Liberia's soil to open in, and put a stop to them. No letter of introduction would be provided — the king is petty about his sister's good works and is not to hear of this one. Tex's helpful inference that she wanted the king killed was corrected at once. Payment was set at ten thousand gold apiece, or a favor of each recruit's choosing, on completion, with five gold in a coin pouch up front toward a train or carriage out of town; a sending stone, handed to Tex, would carry word back to Val directly. She knew Shade on sight for Shield's boy, and named herself an old friend of his father's.
 
 The three took the job without much debate, and Val left by the panel she came in through. The session closed there, Moon Tear an hour's journey still ahead of them.
 

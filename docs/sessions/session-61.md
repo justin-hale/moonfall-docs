@@ -8,13 +8,14 @@ beat: "rising-tension"
 ---
 
 ***August 28, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-- Taylor Ramsey as Silas Fairbanks
-- Justin Hale as Bru
-- Ali Leonard as Elspeth Cooper
-- Luke Neverisky as Leliana Goldspring
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Justin Hale** as **[Bru](/player-characters/bru)** — Goblin Artificer
+- **Ali Leonard** as **[Elspeth Cooper](/player-characters/elspeth)** — Dwarf Artificer/Gunslinger
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** — Bard (College of Glamour)
 - Christopher "Topher" Hooper as Dungeon Master (voicing Scarlet, Derek the escort guard, and additional NPCs)
 
 *Note: Olivia and Ohma do not appear in this session's log. This unit records their absence without further comment, though the Archive notes for completeness that the barracks operation was carried out by four player characters under Scarlet's chaperonage, and the research-tower operation by the four alone.*

@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
   pages: write
   id-token: write
 
@@ -98,10 +99,12 @@ jobs:
           # data/captions/ is where the generator keeps each processed .srt
           # (it used to delete it); the add of transcripts_raw/ records its
           # leaving the queue. data/recap-checks/ holds the record of what the
-          # checking pass changed in the draft.
+          # checking pass changed in the draft. data/campaign-kb.md gains the
+          # recap's new names, marked as unconfirmed spellings.
           git add docs/sessions/ docs/transcripts/ transcripts_raw/ \
                   docs/npcs/ docs/locations/ docs/organizations/ docs/items/ \
-                  data/campaign-state.md data/personality-cache/ \
+                  docs/player-characters/ \
+                  data/campaign-state.md data/campaign-kb.md data/personality-cache/ \
                   data/captions/ data/recap-checks/ \
                   data/session-stats.json data/session-stat-blocks.json \
                   static/data/session-stats.csv src/data/sessions.json
@@ -169,6 +172,31 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: build
+
+      # The recap introduced recurring people or places that have no wiki
+      # page. The generator left a stub for each in wiki-stubs/ (untracked);
+      # offer them as a draft pull request instead of a line in this log.
+      # Last step, and allowed to fail: it must never cost the deploy.
+      - name: Open a draft PR with stub wiki pages
+        if: steps.commit.outputs.has_changes == 'true' && hashFiles('wiki-stubs/**/*.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.commit.outputs.session_slug }}
+        run: |
+          branch="wiki-stubs/${SLUG:-recap}-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          cp -rn wiki-stubs/. docs/
+          git add docs/npcs docs/locations docs/organizations docs/items
+          if git diff --cached --quiet; then
+            echo "No new pages."
+            exit 0
+          fi
+          git commit -m "Stub wiki pages from ${SLUG:-the latest recap}"
+          git push -u origin "$branch"
+          gh pr create --draft --base main --head "$branch" \
+            --title "Stub wiki pages from ${SLUG:-the latest recap}" \
+            --body "The latest recap gives these recurring people, places or things a real part, and none had a wiki page. Each file is a stub written by the generator from the recap. Fill in the ones worth keeping, delete the rest, then merge. Merging publishes them."
 
   deploy:
     environment:

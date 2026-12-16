@@ -8,13 +8,15 @@ beat: "contested-masthead"
 ---
 
 ***November 13, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
+
 *This week's log bears two hands; the Archive did not invite the second.*
 
 ## Players Present
-- Taylor Ramsey as [Silas Fairbanks](/player-characters/silas) (undercover as "Kid Sour Patch")
-- Luke Neverisky as [Leliana Goldspring](/player-characters/leliana) (undercover as "Dr. Warhead")
-- Christopher "Topher" Hooper as [Scarlet](/npcs/scarlet) (undercover as "Dr. Sour Straw")
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** (undercover as "Kid Sour Patch") — Halfling Rogue/Sorcerer, band manager
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** (undercover as "Dr. Warhead") — Bard (College of Glamour)
+- **Christopher "Topher" Hooper** as **[Scarlet](/npcs/scarlet)** (undercover as "Dr. Sour Straw")
 
 *Justin Hale returned as guest Dungeon Master, continuing the Toyota Works vignette begun in Session 67. He voiced [Bru](/player-characters/bru) — still disguised as the break-room janitor — along with the full cast of factory NPCs. Ellis Taylor, Ali Leonard and Zack remained absent, as in Session 67.*
 
@@ -53,6 +55,7 @@ Pressed flat and read against the lamplight, the bag's interior print was not an
 Firestone, run to ground outside a meeting with assembly boss Hank Tundra, gave up the rest under a line of questioning this unit will describe only as *enthusiastic*. Rivet, he admitted, had been fired for asking whether Toyota could actually deliver F-150-grade performance on Tacoma money — a question with an answer everyone in the building already knew. Denlin, he let slip, was on-site that very afternoon, filming a commercial, wearing an ankle monitor nobody in Marketing had thought to mention.
 
 > "Do you think that corporate recognizes the laws of your god?" — Silas
+>
 > "My God is the earth tree." — Firestone
 
 > "No one f***ing cares. Let's go." — Silas, ending the interview

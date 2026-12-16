@@ -142,14 +142,33 @@ def fake_generator(monkeypatch):
             self.check_recap = True
             self.check_model = "claude-opus-5-5"
             self.check_effort = "high"
+            self.memory_model = "claude-sonnet-5-5"
+            self.usage = []
+
+        def usage_cost(self, entries=None):
+            return 0.05
+
+        def dry_run_memory(self, session_number, is_interlude=False, out_dir=None, label="memory",
+                           recap_path=None):
+            kb = (self.context_root / "data" / "campaign-kb.md").read_text(encoding="utf-8")
+            made.append({"session": session_number, "label": label, "kb": kb, "memory_only": True,
+                         "memory_model": self.memory_model})
+            self.usage.append({"model": self.memory_model, "input_tokens": 30_000, "output_tokens": 2_000,
+                               "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0})
+            if label == "no-recap":
+                return {"model": self.memory_model, "error": "no recap to read for session-70"}
+            (out_dir / f"session-{session_number}.{label}.memory.md").write_text("update\n", encoding="utf-8")
+            return {"model": self.memory_model, "recap": "the published recap", "entries": 7,
+                    "status_changes": 1, "new_names": ["Rava", "Elar"], "notes": []}
 
         def dry_run(self, session_number, is_interlude=False, out_dir=None, label="dry-run",
-                    timeout_minutes=10, **kwargs):
+                    timeout_minutes=10, memory=False, **kwargs):
             kb = (self.context_root / "data" / "campaign-kb.md").read_text(encoding="utf-8")
             made.append({"session": session_number, "label": label, "kb": kb,
                          "model": self.generation_model, "turns": self.rebuild_speaker_turns,
                          "rules": self.tight_writing_rules, "check": self.check_recap,
-                         "check_model": self.check_model, "check_effort": self.check_effort})
+                         "check_model": self.check_model, "check_effort": self.check_effort,
+                         "memory": memory})
             if label == "explodes":
                 raise RuntimeError("the model call blew up")
             stem = f"session-{session_number}"
@@ -201,7 +220,7 @@ def test_runs_use_their_own_settings_and_the_earlier_context(repo, fake_generato
     assert meta["context_root"].startswith("as of commit ")
     summary = (out / "summary.md").read_text(encoding="utf-8")
     assert "Does rebuilding turns help?" in summary
-    assert ("| session-70 | baseline | claude-sonnet-5 | no | no | no | 2 of 10 "
+    assert ("| session-70 | baseline | claude-sonnet-5 | no | no | no | 2 of 10 | no "
             "| 1,000 | 200 | $0.00 | 1.5 | ok |") in summary
     assert ("| session-70 | sonnet-5-5 | claude-sonnet-5-5 | yes | yes "
             "| claude-sonnet-5-5 (xhigh): 7 fixed, 1 not applied | 2 of 10 |") in summary
@@ -239,3 +258,39 @@ def test_one_failed_run_does_not_lose_the_others(repo, fake_generator):
     assert "failed: RuntimeError: the model call blew up" in summary
     assert "never been committed" in summary
     assert "| session-70 | fine |" in summary
+
+
+def test_a_memory_only_run_reads_the_published_recap_and_writes_no_draft(repo, fake_generator):
+    write_request(repo, {"name": "memory", "note": "Does the new updater get it right?", "runs": [
+        {"session": 70, "label": "memory", "memory_only": True, "memory_model": "claude-haiku-5-5"},
+        {"session": 70, "label": "no-recap", "memory_only": True},
+        {"session": 70, "label": "with-draft", "memory": True},
+    ]})
+
+    assert runner.main([], project_root=repo) == 1  # one run had nothing to read
+
+    only, failed, with_draft = fake_generator
+    assert only["memory_only"] and only["memory_model"] == "claude-haiku-5-5"
+    # The memory as it stood before the session, like any other run.
+    assert only["kb"] == "knowledge base before session 70\n"
+    assert with_draft["memory"] is True and "memory_only" not in with_draft
+
+    out = repo / "dry-runs" / "memory"
+    assert (out / "session-70.memory.memory.md").exists()
+    assert not (out / "session-70.memory.md").exists()
+    meta = json.loads((out / "session-70.memory.json").read_text(encoding="utf-8"))
+    assert meta["ok"] is True and meta["memory"]["new_names"] == ["Rava", "Elar"]
+    assert meta["estimated_cost_usd"] == 0.05 and meta["usage"][0]["input_tokens"] == 30_000
+    assert json.loads((out / "session-70.no-recap.json").read_text(encoding="utf-8"))["ok"] is False
+    summary = (out / "summary.md").read_text(encoding="utf-8")
+    assert ("| session-70 | memory | (published recap) | | | | | claude-haiku-5-5: 7 entries, 2 new names "
+            "| 30,000 | 2,000 | $0.05 | | ok |") in summary
+    assert "failed: no recap to read for session-70" in summary
+
+
+def test_a_finished_memory_only_run_is_not_paid_for_twice(repo, fake_generator):
+    request = {"name": "memory", "runs": [{"session": 70, "label": "memory", "memory_only": True}]}
+    write_request(repo, request)
+    assert runner.main([], project_root=repo) == 0
+    assert runner.main([], project_root=repo) == 0
+    assert len(fake_generator) == 1

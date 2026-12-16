@@ -70,6 +70,10 @@ EDITS_SCHEMA = {
     "additionalProperties": False,
 }
 
+# How the checker marks a remark about an earlier session's notes (see
+# CHECK_SYSTEM); format_record lists those under a heading of their own.
+FEEDBACK_PREFIX = "FEEDBACK ON EARLIER NOTES:"
+
 # The rules the writer is given, and the checker holds the draft to. One
 # text, so the two can never drift apart.
 WRITING_RULES = """\
@@ -117,6 +121,7 @@ Return corrections as exact text replacements.
 - Change only what is wrong. Do not improve style, shorten, reorder for effect or adjust tone. The draft is written in character by a fictional staff writer of an in-world publication: keep that voice in anything you rewrite. Editorial notes (italic blockquotes signed with a sigil such as "— V." or "— P.A.") comment on the writing; change one only if it refers to an event the draft got wrong, and keep its voice and its signature.
 - Do not touch the frontmatter keys title, date, author or beat, the date line, the byline, or any "##" section heading. A "###" scene heading may be reworded only if it states something false; do not add or remove scenes.
 - If the transcript neither confirms nor contradicts a claim, leave it and say so in "notes". Use "notes" also for anything the DM should look at: a name whose spelling you could not settle, a passage the captions garbled.
+- The table sometimes opens a session by pointing out mistakes in the notes of an earlier one. If anyone does so in roughly the first ten minutes of this transcript, add one entry to "notes" for each remark, beginning with the words "FEEDBACK ON EARLIER NOTES:" and giving who said it, the time, which session it is about if they say, and what they said was wrong. Report it only; it is not a correction to this draft.
 - If the draft is right, return no edits. An honest "nothing to correct" is a good answer; an invented correction is worse than a missed one."""
 
 REPAIR_SYSTEM = """You are finishing the fact-check of a session recap for a tabletop role-playing campaign. A first pass has already corrected the draft against the transcript. Two kinds of item are left, listed below the recap: quotations that an automatic check still cannot find in the transcript as one person's words under the credited name, and corrections from the first pass that could not be applied because their "find" text did not match the recap exactly once.
@@ -433,6 +438,12 @@ def format_record(title, result):
     problems = result.quote_problems
     if problems:
         lines += [f"**{len(problems)} quotation(s) still need a look** (see the end).", ""]
+    feedback = [n[len(FEEDBACK_PREFIX):].strip() for n in result.notes if n.startswith(FEEDBACK_PREFIX)]
+    if feedback:
+        lines += ["## Feedback on earlier notes, heard at the start of this recording", "",
+                  "Someone at the table pointed out a mistake in an earlier recap. Nothing has been changed: "
+                  "check each one and run `/fix-notes` on the session it is about.", ""]
+        lines += [f"- {item}" for item in feedback] + [""]
 
     if result.applied:
         counts = {}
@@ -458,8 +469,9 @@ def format_record(title, result):
                       f"  - evidence: {_quoted(edit['evidence'], 300)}"]
         lines.append("")
 
-    if result.notes:
-        lines += ["## Checker's notes", ""] + [f"- {note}" for note in result.notes] + [""]
+    other_notes = [n for n in result.notes if not n.startswith(FEEDBACK_PREFIX)]
+    if other_notes:
+        lines += ["## Checker's notes", ""] + [f"- {note}" for note in other_notes] + [""]
 
     if result.quotes_after:
         counts = quote_check.summarize(result.quotes_after)
