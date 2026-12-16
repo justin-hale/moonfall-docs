@@ -530,13 +530,18 @@ def dry_run_project(automation, transcript_files, monkeypatch):
         DRY_RUN_RECAP.replace("It went well.", "The published account."), encoding="utf-8")
     prompts = {}
 
-    def call_model(model, system, messages, max_tokens=4096, timeout=None):
-        prompts["model"] = model
-        prompts["system"] = system
-        prompts["user"] = messages[0]["content"]
+    def call_model(model, system, messages, max_tokens=4096, timeout=None, **kwargs):
         automation.usage.append({"model": model, "stop_reason": "end_turn",
                                  "input_tokens": 100_000, "output_tokens": 20_000,
                                  "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0})
+        if system == auto.recap_check.CHECK_SYSTEM:
+            prompts["check_model"] = model
+            prompts["check_user"] = messages[0]["content"]
+            prompts["check_kwargs"] = kwargs
+            return prompts.get("check_answer", '{"edits": [], "notes": []}')
+        prompts["model"] = model
+        prompts["system"] = system
+        prompts["user"] = messages[0]["content"]
         return DRY_RUN_RECAP
 
     def must_not_run(*args, **kwargs):
@@ -557,6 +562,7 @@ def _snapshot(root):
 def test_a_dry_run_writes_a_draft_and_changes_nothing_else(automation, dry_run_project):
     import json
     root = automation.project_root
+    automation.check_recap = False
     before = _snapshot(root)
 
     written = automation.dry_run(71, label="turns", out_dir=root / "dry-runs")
@@ -575,6 +581,8 @@ def test_a_dry_run_writes_a_draft_and_changes_nothing_else(automation, dry_run_p
     assert "4 caption fragments -> 2 turns" in meta["source"]
     # 100k in and 20k out on Sonnet 5 at $2 / $10 per million tokens.
     assert meta["estimated_cost_usd"] == pytest.approx(0.40)
+    assert meta["check_model"] is None and meta["check"] is None
+    assert meta["quotes"] == {"out_of_order": 0}
     assert "hits for twenty-two." in dry_run_project["user"]
 
 
@@ -582,6 +590,7 @@ def test_a_dry_run_can_use_another_model_and_the_published_transcript(automation
     import json
     automation.generation_model = "claude-opus-5-5"
     automation.rebuild_speaker_turns = False
+    automation.check_recap = False
 
     automation.dry_run(71, label="opus", out_dir=automation.project_root / "out")
 
@@ -661,3 +670,370 @@ def test_main_runs_a_dry_run_and_nothing_else(monkeypatch):
     number, kwargs, model, turns = calls["dry_run"]
     assert (number, kwargs["label"], model, turns) == (70, "baseline", "claude-sonnet-5-5", False)
     assert calls["context_root"] == "/tmp/as-of"
+
+
+# --------------------------------------------------------------------------- #
+#  What the writer is told: accuracy rules and lessons, not the correction log #
+# --------------------------------------------------------------------------- #
+
+KB_WITH_LOG = """# Campaign Knowledge Base
+
+## NPCs
+| Name | Notes |
+|---|---|
+| Bru | never Brew |
+
+## Session Correction Log
+
+### Session 70 (corrected 2026-12-16)
+- The recap said the bolt did 8 damage. It did 22.
+
+**Pattern:** A number in the recap must be the number said at the table.
+
+### Session 71 (corrected 2026-12-16)
+- A quotation was credited to Ward. Taylor said it.
+
+**Pattern:** Credit a quotation to the person who said it.
+
+**Pattern:** A number in the recap must be the number said at the table.
+
+## Open Questions
+- Is it Rem or Rim?
+"""
+
+
+def test_the_writer_gets_the_lessons_of_the_correction_log_not_its_entries():
+    text = auto.SessionAutomation.kb_for_prompt(KB_WITH_LOG)
+
+    assert "| Bru | never Brew |" in text
+    assert "## Lessons from Past Corrections" in text
+    assert "- Credit a quotation to the person who said it." in text
+    # Each lesson once, however many entries state it.
+    assert text.count("A number in the recap must be the number said at the table.") == 1
+    # The account of what an old recap got wrong is what misleads a writer.
+    assert "the bolt did 8 damage" not in text and "Session Correction Log" not in text
+    # Whatever follows the log is kept.
+    assert "## Open Questions\n- Is it Rem or Rim?" in text
+
+
+def test_a_knowledge_base_with_no_correction_log_is_passed_as_it_is():
+    kb = "# KB\n\n## NPCs\n| Bru | never Brew |\n"
+    assert auto.SessionAutomation.kb_for_prompt(kb) == kb
+
+
+def test_a_correction_log_with_no_lessons_is_simply_dropped():
+    kb = "# KB\n\n## Session Correction Log\n\n### Session 9\n- Something was wrong.\n"
+    assert auto.SessionAutomation.kb_for_prompt(kb) == "# KB\n\n"
+
+
+@pytest.fixture
+def prompt_project(automation):
+    data = automation.project_root / "data"
+    data.mkdir()
+    (data / "campaign-kb.md").write_text(KB_WITH_LOG, encoding="utf-8")
+    (data / "campaign-state.md").write_text("# State\n", encoding="utf-8")
+    return automation
+
+
+def test_the_system_prompt_states_the_accuracy_rules(prompt_project):
+    system = prompt_project.build_system_prompt()
+
+    assert auto.recap_check.WRITING_RULES in system
+    assert "## Lessons from Past Corrections" in system
+    assert "the bolt did 8 damage" not in system
+    # The old guideline that asked for rolls and damage is what produced
+    # confident wrong numbers.
+    assert "Capture combat mechanics" not in system
+
+
+def test_the_earlier_prompt_is_still_available_for_comparison(prompt_project):
+    prompt_project.tight_writing_rules = False
+    system = prompt_project.build_system_prompt()
+
+    assert "Capture combat mechanics (rolls, damage) when they add drama" in system
+    assert auto.recap_check.WRITING_RULES not in system
+    assert "the bolt did 8 damage" in system  # the whole knowledge base, log and all
+
+
+def test_the_writer_is_told_how_to_read_the_transcript(automation):
+    prompt = automation.build_generation_prompt("**Christopher Hooper:** Roll.\n", 71, False)
+    assert auto.TRANSCRIPT_READING_NOTE in prompt
+
+    automation.tight_writing_rules = False
+    prompt = automation.build_generation_prompt("**Christopher Hooper:** Roll.\n", 71, False)
+    assert auto.TRANSCRIPT_READING_NOTE not in prompt
+
+
+# --------------------------------------------------------------------------- #
+#  The checking pass                                                           #
+# --------------------------------------------------------------------------- #
+
+def _edit(find, replace, category="number", reason="The table said otherwise.",
+          evidence="[00:00:08] Taylor Ramsey: hits for twenty-two."):
+    import json
+    return json.dumps({"edits": [{"find": find, "replace": replace, "category": category,
+                                  "reason": reason, "evidence": evidence}], "notes": []})
+
+
+def test_the_checker_reads_the_draft_and_whole_stamped_turns(automation, dry_run_project):
+    automation.dry_run(71, label="checked", out_dir=automation.project_root / "out")
+
+    assert dry_run_project["check_model"] == auto.CHECK_MODEL
+    assert dry_run_project["check_kwargs"] == {
+        "effort": auto.CHECK_EFFORT, "json_schema": auto.recap_check.EDITS_SCHEMA}
+    asked = dry_run_project["check_user"]
+    # Each turn carries its own time, so the checker can cite where it looked.
+    assert "[00:00:04] **Taylor Ramsey:** He swings the halberd and hits for twenty-two." in asked
+    assert "It went well." in asked
+
+
+def test_the_checker_reads_whole_turns_even_when_the_writer_did_not(automation, dry_run_project):
+    automation.rebuild_speaker_turns = False
+
+    automation.dry_run(71, label="checked", out_dir=automation.project_root / "out")
+
+    assert PUBLISHED in dry_run_project["user"]
+    assert "He swings the halberd and hits for twenty-two." in dry_run_project["check_user"]
+
+
+def test_the_checkers_corrections_are_applied_and_recorded(automation, dry_run_project):
+    import json
+    dry_run_project["check_answer"] = _edit("It went well.", "It went badly.")
+    out = automation.project_root / "out"
+
+    written = automation.dry_run(71, label="checked", out_dir=out)
+
+    recap = written.read_text(encoding="utf-8")
+    assert "It went badly." in recap and "It went well." not in recap
+    meta = json.loads((out / "session-71.checked.json").read_text(encoding="utf-8"))
+    assert meta["check_model"] == auto.CHECK_MODEL and meta["check_effort"] == auto.CHECK_EFFORT
+    assert meta["check"] == {"ran": True, "error": "", "applied": 1, "could_not_apply": 0,
+                             "repaired": False, "by_kind": {"number": 1}}
+    assert "check_record" not in meta  # the record is its own file
+    record = (out / "session-71.checked.check.md").read_text(encoding="utf-8")
+    assert "**Was:** It went well." in record and "**Now:** It went badly." in record
+    assert "hits for twenty-two." in record
+    # Writer on Sonnet 5 ($0.40) and checker on Opus 5.5 (100k in, 20k out: $0.80).
+    assert meta["estimated_cost_usd"] == pytest.approx(1.20)
+
+
+def test_a_correction_cannot_touch_the_frontmatter_or_headings(automation, dry_run_project):
+    import json
+    dry_run_project["check_answer"] = _edit('title: "71: Meaty Chunks"', 'title: "71: Something Else"',
+                                            category="other")
+    out = automation.project_root / "out"
+
+    written = automation.dry_run(71, label="checked", out_dir=out)
+
+    assert 'title: "71: Meaty Chunks"' in written.read_text(encoding="utf-8")
+    meta = json.loads((out / "session-71.checked.json").read_text(encoding="utf-8"))
+    assert meta["check"]["applied"] == 0 and meta["check"]["could_not_apply"] == 1
+
+
+@pytest.mark.parametrize("answer", ["not json at all", "RAISE"])
+def test_a_checker_that_fails_never_costs_the_recap(automation, dry_run_project, monkeypatch, answer):
+    import json
+    stub = automation._call_model
+
+    def call_model(model, system, messages, **kwargs):
+        if system == auto.recap_check.CHECK_SYSTEM and answer == "RAISE":
+            raise auto.EmptyResponseError("the checker declined")
+        return stub(model, system, messages, **kwargs)
+
+    dry_run_project["check_answer"] = answer
+    monkeypatch.setattr(automation, "_call_model", call_model)
+    out = automation.project_root / "out"
+
+    written = automation.dry_run(71, label="checked", out_dir=out)
+
+    assert "It went well." in written.read_text(encoding="utf-8")
+    meta = json.loads((out / "session-71.checked.json").read_text(encoding="utf-8"))
+    assert meta["ok"] is True
+    assert meta["check"]["ran"] is False and meta["check"]["error"]
+    assert "did not run" in (out / "session-71.checked.check.md").read_text(encoding="utf-8")
+
+
+def test_the_guardrails_have_the_last_word_over_the_checker(automation, dry_run_project):
+    # A checker that writes a retired spelling into the recap is repaired by
+    # the same deterministic pass as the writer.
+    kb = automation.project_root / "data" / "campaign-kb.md"
+    kb.write_text("# KB\n\n## Known Transcription Errors\n\n| Transcript Says | Correct Form | Notes |\n"
+                  "|---|---|---|\n| Brew | Bru | Character name |\n", encoding="utf-8")
+    dry_run_project["check_answer"] = _edit("It went well.", "Brew said it went well.", category="attribution")
+
+    written = automation.dry_run(71, label="checked", out_dir=automation.project_root / "out")
+
+    recap = written.read_text(encoding="utf-8")
+    assert "Bru said it went well." in recap and "Brew" not in recap
+
+
+def test_a_published_recap_keeps_a_record_of_what_the_checker_changed(automation, monkeypatch, recap_harness,
+                                                                      tmp_path):
+    summary = tmp_path / "step-summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+
+    def call_model(model, system, messages, **kwargs):
+        if system == auto.recap_check.CHECK_SYSTEM:
+            return _edit("It went well.", "It went badly.")
+        return DRY_RUN_RECAP
+
+    monkeypatch.setattr(automation, "_call_model", call_model)
+
+    assert automation.generate_recap(recap_harness, 71, False, transcript_date="2026-11-20") is True
+
+    assert "It went badly." in (automation.sessions_dir / "session-71.md").read_text(encoding="utf-8")
+    record = (automation.project_root / "data" / "recap-checks" / "session-71.md").read_text(encoding="utf-8")
+    assert record.startswith("# Checking pass: session-71")
+    assert "**Now:** It went badly." in record
+    # The same record is on the workflow run's summary page.
+    assert "### Checking pass: session-71" in summary.read_text(encoding="utf-8")
+
+
+def test_the_campaign_memory_is_updated_from_the_checked_recap(automation, monkeypatch, recap_harness):
+    seen = {}
+
+    def call_model(model, system, messages, **kwargs):
+        if system == auto.recap_check.CHECK_SYSTEM:
+            return _edit("It went well.", "It went badly.")
+        return DRY_RUN_RECAP
+
+    monkeypatch.setattr(automation, "_call_model", call_model)
+    monkeypatch.setattr(automation, "update_campaign_state",
+                        lambda number, recap: seen.setdefault("state", recap))
+    monkeypatch.setattr(automation, "update_wiki_pages",
+                        lambda number, recap, interlude: seen.setdefault("wiki", recap) and [])
+
+    assert automation.generate_recap(recap_harness, 71, False, transcript_date="2026-11-20") is True
+
+    assert "It went badly." in seen["state"] and "It went badly." in seen["wiki"]
+
+
+def test_no_record_is_written_when_the_check_is_off(automation, monkeypatch, recap_harness):
+    automation.check_recap = False
+    monkeypatch.setattr(automation, "_call_model", lambda **kw: DRY_RUN_RECAP)
+
+    assert automation.generate_recap(recap_harness, 71, False, transcript_date="2026-11-20") is True
+
+    assert not (automation.project_root / "data" / "recap-checks").exists()
+
+
+def test_main_can_turn_the_check_off_or_change_its_model(monkeypatch):
+    seen = {}
+
+    class StubAutomation:
+        def __init__(self, *args, **kwargs):
+            self.check_recap = True
+            self.check_model = auto.CHECK_MODEL
+            self.generation_model = None
+            self.rebuild_speaker_turns = None
+
+        def dry_run(self, session_number, **kwargs):
+            seen["settings"] = (self.check_recap, self.check_model)
+            return Path("draft.md")
+
+    monkeypatch.setattr(auto, "SessionAutomation", StubAutomation)
+    for flags, expected in ((["--no-check"], (False, auto.CHECK_MODEL)),
+                            (["--check-model", "claude-sonnet-5-5"], (True, "claude-sonnet-5-5"))):
+        monkeypatch.setattr(sys, "argv", ["automate_session.py", "--dry-run", "--session-number", "70"] + flags)
+        with pytest.raises(SystemExit):
+            auto.main()
+        assert seen["settings"] == expected
+
+
+# --------------------------------------------------------------------------- #
+#  The API call                                                                #
+# --------------------------------------------------------------------------- #
+
+class _Block:
+    def __init__(self, type_, text=""):
+        self.type, self.text = type_, text
+
+
+class _Message:
+    def __init__(self, text="ok", stop_reason="end_turn"):
+        self.content = [_Block("thinking"), _Block("text", text)] if text else []
+        self.stop_reason = stop_reason
+        self.usage = type("Usage", (), {"input_tokens": 10, "output_tokens": 5,
+                                        "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0})()
+
+
+class _Stream:
+    def __init__(self, message):
+        self.message = message
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def get_final_message(self):
+        return self.message
+
+
+class _Endpoint:
+    def __init__(self, name, calls, message):
+        self.name, self.calls, self.message = name, calls, message
+
+    def stream(self, **kwargs):
+        self.calls.append((self.name, kwargs))
+        return _Stream(self.message)
+
+
+class _Client:
+    def __init__(self, message=None):
+        self.calls = []
+        message = message or _Message()
+        self.messages = _Endpoint("messages", self.calls, message)
+        self.beta = type("Beta", (), {})()
+        self.beta.messages = _Endpoint("beta.messages", self.calls, message)
+
+
+def test_the_writer_call_is_a_plain_streamed_request(automation):
+    automation.client = _Client()
+
+    text = automation._call_api("claude-sonnet-5", "SYSTEM", [{"role": "user", "content": "hi"}],
+                                max_tokens=100)
+
+    assert text == "ok"
+    (endpoint, kwargs), = automation.client.calls
+    assert endpoint == "messages"
+    assert kwargs == {"model": "claude-sonnet-5", "max_tokens": 100, "system": "SYSTEM",
+                      "messages": [{"role": "user", "content": "hi"}]}
+
+
+def test_the_checker_call_sets_effort_a_schema_and_the_refusal_fallback(automation):
+    automation.client = _Client()
+    schema = {"type": "object"}
+
+    automation._call_api("claude-opus-5-5", "SYSTEM", [{"role": "user", "content": "hi"}],
+                         effort="high", json_schema=schema, timeout=30)
+
+    (endpoint, kwargs), = automation.client.calls
+    assert endpoint == "beta.messages"
+    assert kwargs["output_config"] == {"effort": "high",
+                                       "format": {"type": "json_schema", "schema": schema}}
+    assert kwargs["betas"] == [auto.REFUSAL_FALLBACK_BETA] and kwargs["fallbacks"] == "default"
+    assert kwargs["timeout"] == 30
+    # These models reject sampling settings and a fixed thinking budget.
+    assert not {"temperature", "top_p", "top_k", "thinking"} & set(kwargs)
+
+
+def test_a_declined_request_is_an_error_not_an_empty_recap(automation):
+    automation.client = _Client(_Message(text="", stop_reason="refusal"))
+
+    with pytest.raises(auto.EmptyResponseError, match="declined"):
+        automation._call_api("claude-opus-5-5", "SYSTEM", [{"role": "user", "content": "hi"}])
+    # The call is still counted: a declined request can be billed.
+    assert automation.usage[-1]["stop_reason"] == "refusal"
+
+
+def test_the_local_cli_is_not_given_api_only_settings(automation, monkeypatch):
+    automation.use_local_cli = True
+    seen = {}
+    monkeypatch.setattr(automation, "_call_cli",
+                        lambda model, system, messages, timeout=None: seen.setdefault("args", (model, timeout)) and "ok")
+
+    assert automation._call_model("claude-opus-5-5", "S", [], effort="high", json_schema={"type": "object"},
+                                  timeout=5) == "ok"
+    assert seen["args"] == ("claude-opus-5-5", 5)

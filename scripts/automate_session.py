@@ -59,6 +59,8 @@ from recap_postprocess import (  # noqa: E402  (local module)
     get_frontmatter_value,
     postprocess_recap,
 )
+import quote_check  # noqa: E402  (local module)
+import recap_check  # noqa: E402  (local module)
 import speaker_turns  # noqa: E402  (local module)
 import wiki_update  # noqa: E402  (local module)
 
@@ -109,6 +111,24 @@ NOTHING_TO_DO = "nothing-to-do"
 # reads changes: the published transcript and the stats inputs do not.
 REBUILD_SPEAKER_TURNS = True
 
+# After the recap is drafted, a second model reads it against the transcript
+# and returns corrections (scripts/recap_check.py). Opus is the stronger
+# reader and this is the call where that matters; "high" because Opus 5.5
+# defaults to "medium" and a fact-check is not the place to save effort.
+CHECK_RECAP = True
+CHECK_MODEL = "claude-opus-5-5"
+CHECK_EFFORT = "high"
+
+# Give the writer the tighter accuracy rules (recap_check.WRITING_RULES) and
+# the lessons of past corrections in place of the correction log's prose.
+TIGHT_WRITING_RULES = True
+
+# Models that can decline a request outright (stop_reason "refusal"). For
+# these the API is asked to retry a declined request on its default fallback
+# model inside the same call, so a false positive does not cost a recap.
+REFUSAL_FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
+REFUSAL_FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
 # List price in dollars per million tokens, (input, output). Used only to put
 # an estimated cost on a dry run; update it when a model here changes.
 MODEL_PRICES = {
@@ -128,6 +148,18 @@ UNIDENTIFIED_SPEAKER_NOTE = (
     "character only when the context makes the speaker clear (an in-character "
     "name, a reply addressed to them, the DM calling on them); otherwise describe "
     "the action without naming who said it."
+)
+
+
+# How the transcript is laid out, for the writer.
+TRANSCRIPT_READING_NOTE = (
+    "HOW TO READ THE TRANSCRIPT: it comes from automatic captions of the call. Each "
+    "paragraph is one speaker's turn, labelled with the player's name as it appears in "
+    "the call, not their character's; the Knowledge Base says who plays whom, and whoever "
+    "is running the game speaks for every NPC. People talk over each other, so a turn "
+    "may be printed just after one it overlapped. Lines of the form ### [HH:MM:SS] mark "
+    "the time. Words are sometimes misheard, names most of all; who spoke, the order, "
+    "and the numbers are reliable."
 )
 
 
@@ -154,6 +186,10 @@ class SessionAutomation:
         self.sessions_dir = self.project_root / "docs" / "sessions"
         self.generation_model = GENERATION_MODEL
         self.rebuild_speaker_turns = REBUILD_SPEAKER_TURNS
+        self.check_recap = CHECK_RECAP
+        self.check_model = CHECK_MODEL
+        self.check_effort = CHECK_EFFORT
+        self.tight_writing_rules = TIGHT_WRITING_RULES
         # One entry per API call made, for the dry run's cost report.
         self.usage = []
         self.plugins_dir = self.project_root / "plugins"
@@ -423,33 +459,50 @@ summary: "[Summary to be generated]"{podcast_line}
     #  API helpers                                                         #
     # ------------------------------------------------------------------ #
 
-    def _call_api(self, model, system, messages, max_tokens=4096, timeout=None):
+    def _call_api(self, model, system, messages, max_tokens=4096, timeout=None,
+                  effort=None, json_schema=None):
         """Make a single Anthropic Messages API call.
 
         Note: we deliberately do NOT use prompt caching (cache_control)
-        here. This script makes exactly one generation call per run, so
-        there is never a second read to hit the cache within the 5-minute
-        ephemeral TTL — caching would only add the ~25% cache-write
-        premium with no offsetting discount. If a future batch mode
-        processes multiple sessions in one process (reusing the same
-        system prompt across calls), caching would be worth reintroducing.
+        here. No two calls in a run share a prefix: the writer and the
+        checker use different models, and a cache is per model. If a future
+        batch mode processes multiple sessions in one process (reusing the
+        same system prompt across calls), caching would be worth
+        reintroducing.
+
+        *effort* sets output_config.effort (left to the model's default when
+        None). *json_schema* constrains the reply to JSON matching it.
         """
         kwargs = {}
         if timeout is not None:
             kwargs["timeout"] = timeout
+        output_config = {}
+        if effort:
+            output_config["effort"] = effort
+        if json_schema:
+            output_config["format"] = {"type": "json_schema", "schema": json_schema}
+        if output_config:
+            kwargs["output_config"] = output_config
+        stream = self.client.messages.stream
+        if model in REFUSAL_FALLBACK_MODELS:
+            stream = self.client.beta.messages.stream
+            kwargs["betas"] = [REFUSAL_FALLBACK_BETA]
+            kwargs["fallbacks"] = "default"
         # Streamed so the recap call can ask for a max_tokens large enough to
-        # hold Sonnet 5's thinking and the recap together: the SDK refuses a
+        # hold the model's thinking and the recap together: the SDK refuses a
         # non-streaming request with a cap that size. get_final_message()
         # returns the same Message that messages.create() would have.
-        with self.client.messages.stream(
+        with stream(
             model=model,
             max_tokens=max_tokens,
             system=system,
             messages=messages,
             **kwargs,
-        ) as stream:
-            response = stream.get_final_message()
+        ) as response_stream:
+            response = response_stream.get_final_message()
         self._record_usage(model, response)
+        if getattr(response, "stop_reason", None) == "refusal":
+            raise EmptyResponseError(f"{model} declined the request (stop_reason=refusal)")
         return self._extract_text(response, model)
 
     def _record_usage(self, model, response):
@@ -551,15 +604,23 @@ summary: "[Summary to be generated]"{podcast_line}
 
         return result.stdout.strip()
 
-    def _call_model(self, model, system, messages, max_tokens=4096, timeout=None):
+    def _call_model(self, model, system, messages, max_tokens=4096, timeout=None,
+                    effort=None, json_schema=None):
         """Dispatch to the local CLI or the direct API depending on --local.
 
         All call sites should go through this rather than calling
-        _call_api/_call_cli directly.
+        _call_api/_call_cli directly. *effort* and *json_schema* are passed
+        only when set, and only the API backend honours them: the CLI is
+        asked for JSON in the prompt alone.
         """
         if self.use_local_cli:
             return self._call_cli(model, system, messages, timeout=timeout)
-        return self._call_api(model, system, messages, max_tokens=max_tokens, timeout=timeout)
+        extra = {}
+        if effort:
+            extra["effort"] = effort
+        if json_schema:
+            extra["json_schema"] = json_schema
+        return self._call_api(model, system, messages, max_tokens=max_tokens, timeout=timeout, **extra)
 
     def _summarize_chunk(self, chunk_text, chunk_num, total_chunks):
         """Summarise a single transcript chunk via Haiku."""
@@ -716,10 +777,59 @@ TRANSCRIPT CHUNK:
                     active.get("editorialNotes", ""),
                     crush_level=active.get("crushLevel"), anonymous=anonymous)
 
+    @staticmethod
+    def kb_for_prompt(kb_text):
+        """The Knowledge Base as a model should read it: lessons, not the log.
+
+        The Session Correction Log is well over half the file, and nearly all
+        of it is an account of what earlier recaps got wrong, session by
+        session. A writer needs the canonical names and rulings (the other
+        sections, kept whole) and the general lessons, which every log entry
+        states on its `**Pattern:**` lines. So the log's entries are dropped
+        and its Pattern lines kept, under their own heading. A correction
+        made with /fix-notes therefore still teaches every later recap.
+        """
+        match = re.search(r"^## Session Correction Log[^\n]*\n", kb_text, re.M)
+        if not match:
+            return kb_text
+        following = re.search(r"^## ", kb_text[match.end():], re.M)
+        end = match.end() + following.start() if following else len(kb_text)
+        log = kb_text[match.end():end]
+        lessons = []
+        for line in re.findall(r"^\*\*Pattern:\*\*\s*(.+)$", log, re.M):
+            if line.strip() and line.strip() not in lessons:
+                lessons.append(line.strip())
+        section = ""
+        if lessons:
+            section = ("## Lessons from Past Corrections\n"
+                       "What earlier recaps got wrong, and how to avoid it:\n\n"
+                       + "\n".join(f"- {lesson}" for lesson in lessons) + "\n\n")
+        return kb_text[:match.start()] + section + kb_text[end:]
+
     def build_system_prompt(self, exclude_filename=None, persona_ctx=None):
         """Build the system prompt."""
         kb_content = self._load_file(self.context_root / "data" / "campaign-kb.md")
         state_content = self._load_file(self.context_root / "data" / "campaign-state.md")
+        if self.tight_writing_rules:
+            kb_content = self.kb_for_prompt(kb_content)
+            guidelines = f"""## Writing Guidelines:
+- Tell the session as a story for readers who know the campaign and want to relive it: what happened, who did it, and how it felt at the table.
+- Highlight character growth and relationship moments
+- Include a few well-chosen quotations in blockquote format (> "quote" — Speaker). Fewer and exact is better than many and approximate.
+- Make callbacks to previous sessions where the transcript references them
+- End with a Session MVP choice
+
+## Accuracy Rules (these come first: no voice, joke or flourish is worth an error)
+{recap_check.WRITING_RULES}"""
+        else:
+            guidelines = """## Writing Guidelines:
+- Use concrete details from the transcript only. Do NOT invent events, characters, or locations.
+- Include memorable quotes in blockquote format (> "quote" — Speaker)
+- Capture combat mechanics (rolls, damage) when they add drama
+- Highlight character growth and relationship moments
+- End with a Session MVP choice
+- Make callbacks to previous sessions where the transcript references them
+- Write for readers who know the campaign but want to relive the session"""
 
         # Load 1-2 recent sessions as style reference (full text).
         recent = self.get_recent_sessions(2, exclude_filename=exclude_filename)
@@ -795,14 +905,7 @@ Follow this exact structure:
 - Astro is ALWAYS "Astro", NEVER "Astra"
 - Leliana and Helisanna are ONE woman with two personas, both played by Luke Neverisky (see "Leliana and Helisanna" in the Knowledge Base). Name whichever persona is acting; never treat Helisanna as departed, as an NPC, or as Leliana's patron
 
-## Writing Guidelines:
-- Use concrete details from the transcript only. Do NOT invent events, characters, or locations.
-- Include memorable quotes in blockquote format (> "quote" — Speaker)
-- Capture combat mechanics (rolls, damage) when they add drama
-- Highlight character growth and relationship moments
-- End with a Session MVP choice
-- Make callbacks to previous sessions where the transcript references them
-- Write for readers who know the campaign but want to relive the session{persona_section}"""
+{guidelines}{persona_section}"""
 
     @staticmethod
     def _build_persona_section(ctx):
@@ -859,6 +962,8 @@ recorded events themselves.{dm_block}"""
         prefix = "interlude" if is_interlude else "session"
         session_type = "interlude" if is_interlude else "session"
         speaker_note = unidentified_speaker_note(transcript_content)
+        if self.tight_writing_rules:
+            speaker_note = f"\n{TRANSCRIPT_READING_NOTE}\n{speaker_note}"
 
         # If transcript is too large (or the full one was refused), summarise first.
         if force_summary or len(transcript_content) > MAX_DIRECT_CHARS:
@@ -1177,6 +1282,70 @@ Respond in this EXACT format (no other text):
         text = str(error).lower()
         return any(k in text for k in ("too long", "context window", "too many tokens", "maximum context"))
 
+    def _check_inputs(self, transcript_path, captions_path):
+        """What the checker reads and what the quotation check searches.
+
+        Returns (transcript_text, turns). With a caption track both come from
+        the rebuilt speaker turns, each stamped with its own time so the
+        checker can say where its evidence is; otherwise from the published
+        transcript. This does not depend on what the writer was given.
+        """
+        published = self._load_file(transcript_path)
+        transcript_text, turns = published, quote_check.turns_from_published(published)
+        if captions_path and Path(captions_path).exists():
+            try:
+                srt_text = Path(captions_path).read_text(encoding="utf-8")
+                stamped, _ = speaker_turns.turns_from_srt(srt_text, stamp_each_turn=True)
+                caption_turns = quote_check.turns_from_captions(srt_text)
+                if stamped and caption_turns:
+                    transcript_text, turns = stamped, caption_turns
+            except Exception as e:
+                print(f"  Warning: could not read the captions for checking ({e}); "
+                      "using the published transcript")
+        return transcript_text, turns
+
+    def check_quotes(self, recap_text, transcript_path, captions_path, stem):
+        """Run the deterministic quotation check on a recap. Returns findings."""
+        _, turns = self._check_inputs(transcript_path, captions_path)
+        speakers = list(dict.fromkeys(turn.speaker for turn in turns))
+        characters, dm_speakers = quote_check.build_cast(self.project_root, recap_text, stem, speakers)
+        return quote_check.check_quotes(recap_text, turns, characters, dm_speakers)
+
+    def check_draft(self, draft, transcript_path, captions_path, stem, timeout_minutes=15):
+        """Have a second model correct *draft* against the transcript.
+
+        Returns a recap_check.CheckResult. It never raises: if the checker
+        cannot be reached or its answer cannot be used, the result carries the
+        draft unchanged and says why, and the recap is published as written.
+        """
+        print(f"\n  Checking the draft against the transcript ({self.check_model}, "
+              f"effort {self.check_effort})...")
+        start_time = time.time()
+        try:
+            transcript_text, turns = self._check_inputs(transcript_path, captions_path)
+            speakers = list(dict.fromkeys(turn.speaker for turn in turns))
+            cast = quote_check.build_cast(self.project_root, draft, stem, speakers)
+            names = self.kb_for_prompt(self._load_file(self.context_root / "data" / "campaign-kb.md"))
+
+            def call_model(system, user, repair):
+                return self._call_model(
+                    model=self.check_model,
+                    system=system,
+                    messages=[{"role": "user", "content": user}],
+                    max_tokens=48000,
+                    timeout=timeout_minutes * 60,
+                    # The repair call is small and mechanical.
+                    effort="medium" if repair else self.check_effort,
+                    json_schema=recap_check.EDITS_SCHEMA,
+                )
+
+            result = recap_check.run_check(draft, transcript_text, turns, cast, names, call_model)
+        except Exception as e:  # never let the check cost the recap
+            result = recap_check.CheckResult(draft)
+            result.error = f"{type(e).__name__}: {e}"
+        print(f"  Checking pass ({time.time() - start_time:.1f}s): {recap_check.summary_line(result)}")
+        return result
+
     def draft_recap(self, transcript_path, session_number, is_interlude, timeout_minutes=10,
                     transcript_date=None, podcast_link="", captions_path=None, save_prompt=True):
         """Write a session's recap text, without saving or publishing it.
@@ -1255,11 +1424,32 @@ Respond in this EXACT format (no other text):
         # Guardrails run first: they guarantee the ***date*** header the byline
         # is inserted after.
         recap_text = self._strip_code_fence(recap_text)
+
+        # The checking pass corrects the draft against the transcript. It runs
+        # before the guardrails so the deterministic repairs have the last
+        # word over anything the checker wrote.
+        check = None
+        if self.check_recap:
+            check = self.check_draft(recap_text, transcript_path, captions_path, own_filename[:-3],
+                                     timeout_minutes=max(timeout_minutes, 15))
+            recap_text = check.text
+
         recap_text, problems = self._apply_generation_guardrails(
             recap_text, transcript_date, podcast_link, is_interlude=is_interlude)
         recap_text = self._apply_publication_metadata(recap_text, persona_ctx)
 
         details = {
+            "check": None if check is None else {
+                "ran": check.ran,
+                "error": check.error,
+                "applied": len(check.applied),
+                "could_not_apply": len(check.rejected),
+                "repaired": check.repaired,
+                "by_kind": {kind: sum(1 for e in check.applied if e["category"] == kind)
+                            for kind in sorted({e["category"] for e in check.applied})},
+            },
+            "check_record": None if check is None else recap_check.format_record(
+                own_filename[:-3], check),
             "source": source,
             "source_chars": len(transcript_content),
             "summarised": summarised,
@@ -1283,13 +1473,14 @@ Respond in this EXACT format (no other text):
                                  captions_path=captions_path)
         if draft is None:
             return False
-        recap_text, problems, _ = draft
+        recap_text, problems, details = draft
 
         # Write the recap file (even when invalid, so the output can be read).
         filename = f"{'interlude' if is_interlude else 'session'}-{session_number}.md"
         session_path = self.sessions_dir / filename
         session_path.write_text(recap_text, encoding="utf-8")
         print(f"  Recap written to {session_path}")
+        self.save_check_record(filename[:-3], details)
 
         if problems:
             print("\n  ERROR: the generated recap failed validation:")
@@ -1308,6 +1499,31 @@ Respond in this EXACT format (no other text):
         self.update_wiki_pages(session_number, recap_text, is_interlude)
 
         return True
+
+    def save_check_record(self, stem, details):
+        """Save what the checking pass changed, for the DM to read.
+
+        Goes to data/recap-checks/<stem>.md (committed with the recap, not
+        published on the site) and, in GitHub Actions, onto the run's summary
+        page. Never fails a run.
+        """
+        record = details.get("check_record")
+        if not record:
+            return None
+        try:
+            checks_dir = self.project_root / "data" / "recap-checks"
+            checks_dir.mkdir(parents=True, exist_ok=True)
+            path = checks_dir / f"{stem}.md"
+            path.write_text(record, encoding="utf-8")
+            print(f"  Checking record written to {path}")
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary_path:
+                with open(summary_path, "a", encoding="utf-8") as f:
+                    f.write(record.replace("# Checking pass:", "### Checking pass:", 1) + "\n")
+            return path
+        except OSError as e:
+            print(f"  Warning: could not save the checking record ({e})")
+            return None
 
     def dry_run(self, session_number, is_interlude=False, transcript_date=None,
                 out_dir=None, label="dry-run", timeout_minutes=10):
@@ -1347,18 +1563,33 @@ Respond in this EXACT format (no other text):
             "transcript_date": transcript_date,
             "generation_model": self.generation_model,
             "rebuild_speaker_turns": self.rebuild_speaker_turns,
+            "tight_writing_rules": self.tight_writing_rules,
+            "check_model": self.check_model if self.check_recap else None,
+            "check_effort": self.check_effort if self.check_recap else None,
             "context_root": ("the project as it is now" if self.context_root == self.project_root
                              else str(self.context_root)),
             "ok": False,
         }
         calls_before = len(self.usage)
+        captions_path = self.find_captions(transcript_date)
         draft = self.draft_recap(transcript_path, session_number, is_interlude, timeout_minutes,
                                  transcript_date=transcript_date,
-                                 captions_path=self.find_captions(transcript_date),
+                                 captions_path=captions_path,
                                  save_prompt=False)
         if draft is not None:
             recap_text, problems, details = draft
             recap_path.write_text(recap_text, encoding="utf-8")
+            record = details.pop("check_record", None)
+            if record:
+                (out_dir / f"{stem}.{label}.check.md").write_text(record, encoding="utf-8")
+            # The quotation check costs nothing, so every draft gets one,
+            # checked or not: it is how one setup is compared with another.
+            try:
+                findings = self.check_quotes(recap_text, transcript_path, captions_path, stem)
+                meta["quotes"] = quote_check.summarize(findings)
+                meta["quote_problems"] = quote_check.format_findings(findings, only_problems=True)
+            except Exception as e:
+                meta["quotes"] = {"error": f"{type(e).__name__}: {e}"}
             meta.update(details)
             meta.update({"ok": not problems, "problems": problems, "recap_chars": len(recap_text)})
             print(f"  Draft written to {recap_path}")
@@ -1472,6 +1703,9 @@ def main():
              "repository, e.g. one from before the session was first written."
     )
     parser.add_argument("--model", help=f"Recap model (default: {GENERATION_MODEL})")
+    parser.add_argument("--no-check", action="store_true",
+                        help="Skip the checking pass that corrects the draft against the transcript")
+    parser.add_argument("--check-model", help=f"Model for the checking pass (default: {CHECK_MODEL})")
     turns = parser.add_mutually_exclusive_group()
     turns.add_argument("--turns", dest="turns", action="store_true", default=None,
                        help="Rebuild speaker turns from the captions for the recap model")
@@ -1494,6 +1728,10 @@ def main():
         automation.generation_model = args.model
     if args.turns is not None:
         automation.rebuild_speaker_turns = args.turns
+    if args.no_check:
+        automation.check_recap = False
+    if args.check_model:
+        automation.check_model = args.check_model
 
     if args.dry_run:
         if args.session_number is None:

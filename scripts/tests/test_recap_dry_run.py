@@ -99,6 +99,7 @@ def test_an_empty_request_is_nothing_to_do():
     ({"name": "t", "runs": [{"session": 70, "label": "../a"}]}, '"label"'),
     ({"name": "t", "runs": [{"session": 70, "label": "a", "context": "future"}]}, '"context"'),
     ({"name": "t", "runs": [{"session": 70, "label": "a", "publish": True}]}, "unknown option"),
+    ({"name": "t", "runs": [{"session": 70, "label": "a", "check_effort": "extreme"}]}, "check_effort"),
     ({"name": "t", "runs": [{"session": 70, "label": "a"}, {"session": 70, "label": "a"}]}, "share"),
     ({"name": "t", "runs": [{"session": 70, "label": f"r{i}"} for i in range(runner.MAX_RUNS + 1)]},
      "at most"),
@@ -137,12 +138,18 @@ def fake_generator(monkeypatch):
             self.context_root = Path(context_root) if context_root else self.project_root
             self.generation_model = "claude-sonnet-5"
             self.rebuild_speaker_turns = True
+            self.tight_writing_rules = True
+            self.check_recap = True
+            self.check_model = "claude-opus-5-5"
+            self.check_effort = "high"
 
         def dry_run(self, session_number, is_interlude=False, out_dir=None, label="dry-run",
                     timeout_minutes=10, **kwargs):
             kb = (self.context_root / "data" / "campaign-kb.md").read_text(encoding="utf-8")
             made.append({"session": session_number, "label": label, "kb": kb,
-                         "model": self.generation_model, "turns": self.rebuild_speaker_turns})
+                         "model": self.generation_model, "turns": self.rebuild_speaker_turns,
+                         "rules": self.tight_writing_rules, "check": self.check_recap,
+                         "check_model": self.check_model, "check_effort": self.check_effort})
             if label == "explodes":
                 raise RuntimeError("the model call blew up")
             stem = f"session-{session_number}"
@@ -151,6 +158,11 @@ def fake_generator(monkeypatch):
                 "session": stem, "label": label, "ok": True, "problems": [],
                 "generation_model": self.generation_model,
                 "rebuild_speaker_turns": self.rebuild_speaker_turns,
+                "tight_writing_rules": self.tight_writing_rules,
+                "check_model": self.check_model if self.check_recap else None,
+                "check_effort": self.check_effort if self.check_recap else None,
+                "check": {"ran": True, "applied": 7, "could_not_apply": 1} if self.check_recap else None,
+                "quotes": {"ok": 9, "wrong_speaker": 1, "out_of_order": 1},
                 "context_root": str(self.context_root), "source_chars": 1234, "seconds": 1.5,
                 "usage": [{"input_tokens": 1000, "output_tokens": 200}],
                 "estimated_cost_usd": 0.004}), encoding="utf-8")
@@ -162,8 +174,10 @@ def fake_generator(monkeypatch):
 
 def test_runs_use_their_own_settings_and_the_earlier_context(repo, fake_generator):
     write_request(repo, {"name": "turns-vs-baseline", "note": "Does rebuilding turns help?", "runs": [
-        {"session": 70, "label": "baseline", "rebuild_speaker_turns": False},
-        {"session": 70, "label": "sonnet-5-5", "model": "claude-sonnet-5-5"},
+        {"session": 70, "label": "baseline", "rebuild_speaker_turns": False, "tight_writing_rules": False,
+         "check": False},
+        {"session": 70, "label": "sonnet-5-5", "model": "claude-sonnet-5-5",
+         "check_model": "claude-sonnet-5-5", "check_effort": "xhigh"},
         {"session": 70, "label": "current", "context": "current"},
     ]})
 
@@ -171,7 +185,10 @@ def test_runs_use_their_own_settings_and_the_earlier_context(repo, fake_generato
 
     baseline, newer, current = fake_generator
     assert (baseline["turns"], baseline["model"]) == (False, "claude-sonnet-5")
+    assert (baseline["rules"], baseline["check"]) == (False, False)
     assert (newer["turns"], newer["model"]) == (True, "claude-sonnet-5-5")
+    assert (newer["rules"], newer["check"], newer["check_model"], newer["check_effort"]) == (
+        True, True, "claude-sonnet-5-5", "xhigh")
     assert baseline["kb"] == newer["kb"] == "knowledge base before session 70\n"
     assert "correction log" in current["kb"]
 
@@ -184,7 +201,10 @@ def test_runs_use_their_own_settings_and_the_earlier_context(repo, fake_generato
     assert meta["context_root"].startswith("as of commit ")
     summary = (out / "summary.md").read_text(encoding="utf-8")
     assert "Does rebuilding turns help?" in summary
-    assert "| session-70 | baseline | claude-sonnet-5 | no | 1,234 | 1,000 | 200 | $0.00 | 1.5 | ok |" in summary
+    assert ("| session-70 | baseline | claude-sonnet-5 | no | no | no | 2 of 10 "
+            "| 1,000 | 200 | $0.00 | 1.5 | ok |") in summary
+    assert ("| session-70 | sonnet-5-5 | claude-sonnet-5-5 | yes | yes "
+            "| claude-sonnet-5-5 (xhigh): 7 fixed, 1 not applied | 2 of 10 |") in summary
     assert "Campaign context: as of commit" in (out / "run.log").read_text(encoding="utf-8")
     # No context checkout is left registered against the repository.
     listed = subprocess.run(["git", "-C", str(repo), "worktree", "list"],

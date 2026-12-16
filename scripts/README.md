@@ -154,6 +154,72 @@ To make this possible the generator **keeps** each caption file as
 transcript cannot be turned back into turns, because it does not record which
 cue a fragment came from.
 
+### The Checking Pass (`recap_check.py`, `quote_check.py`)
+
+A recap used to be written in one pass and published as written. Now the
+draft is read a second time against the transcript before it goes out.
+
+**The quotation check** (`quote_check.py`) is plain code, no model. It finds
+every quotation in the recap, looks for its words in the speaker turns, and
+compares who said them with who the recap credits (players are matched to
+characters from Players Present, the knowledge base roster and
+`data/side-arcs.json`). It reports a quotation as `wrong speaker`, `stitched`
+(joined from two people's words), `paraphrased`, `not found` or out of order
+with the quotations around it. It takes under a second:
+
+```bash
+python scripts/quote_check.py docs/sessions/session-71.md
+```
+
+It cannot tell that a real quotation has been placed in the wrong scene when
+nothing around it contradicts the order, and it says nothing about prose. That
+is the checker's job.
+
+**The checker** (`recap_check.py`) is a second model call (`CHECK_MODEL`,
+Claude Opus 5.5 at high effort). It is given the transcript as whole speaker
+turns, each stamped with its time, the draft, the names reference and the
+quotation check's findings, and is asked for corrections only: a list of exact
+replacements, each with its kind, the reason, and the transcript lines that
+settle it. The generator applies them. So:
+
+- text the checker did not flag stays exactly as the writer wrote it;
+- the frontmatter, the date line, the byline, the section headings and the
+  signed editorial notes cannot be changed or removed (a correction that would
+  is refused);
+- a replacement whose target is not found exactly once in the draft is not
+  applied, and is listed instead.
+
+The quotation check runs again on the result. Anything still wrong gets one
+short repair call; whatever remains is listed, not hidden.
+
+The guardrails run after the checker, so the deterministic repairs have the
+last word, and the campaign memory and wiki are updated from the checked
+recap.
+
+**The record.** What the checker changed is saved to
+`data/recap-checks/session-N.md` (committed with the recap, not published on
+the site) and shown on the workflow run's summary page. Each correction is
+listed with what the draft said, what it says now, why, and where in the
+recording the evidence is.
+
+**It never blocks a recap.** If the checker times out, is refused or answers
+with something unusable, the draft is published as written and the record
+says the pass did not run.
+
+**What the writer is told** changed with it. The prompt's accuracy rules
+(`WRITING_RULES` in `recap_check.py`, the same rules the checker enforces) now
+cover numbers, quotations, who did what, order, table talk, names and
+invention, and the old instruction to "capture combat mechanics (rolls,
+damage)" is gone: it produced confident numbers attached to the wrong blow.
+The knowledge base is passed without the entries of its Session Correction
+Log, which was more than half the file and described old mistakes in detail;
+each entry's `**Pattern:**` line is kept under "Lessons from Past
+Corrections", so a `/fix-notes` correction still teaches every later recap.
+Write a Pattern line as a general rule, not as an account of one session.
+
+Settings are constants at the top of `automate_session.py`: `CHECK_RECAP`,
+`CHECK_MODEL`, `CHECK_EFFORT`, `TIGHT_WRITING_RULES`.
+
 ### Dry Runs (`recap_dry_run.py`)
 
 A dry run regenerates a published session into `dry-runs/` and changes
@@ -170,10 +236,13 @@ python scripts/recap_dry_run.py
 ```
 
 The request file names a set of runs, each a session and a label plus
-optional `model`, `rebuild_speaker_turns` and `context`. Results go to
-`dry-runs/<name>/`: the draft and a `.json` of run details (source, models,
-token counts, estimated cost) per run, a `summary.md` table, and `run.log`.
-A run whose draft is already there is skipped.
+optional `model`, `rebuild_speaker_turns`, `tight_writing_rules`, `check`,
+`check_model`, `check_effort` and `context`. Results go to
+`dry-runs/<name>/`: the draft, a `.json` of run details (source, models,
+token counts, estimated cost, the quotation check's counts) and a `.check.md`
+record of the checking pass per run, a `summary.md` table, and `run.log`.
+A run whose draft is already there is skipped. Every draft gets the quotation
+check, whether or not it had a checking pass, so setups can be compared.
 
 By default a session is regenerated from the campaign context **as it stood
 before that session was first written**, read from the parent of the commit
@@ -276,6 +345,8 @@ The script generates:
 | `--dry-run` | Regenerate `--session-number` into `--out-dir` and change nothing else |
 | `--label NAME`, `--out-dir DIR`, `--transcript-date D` | (dry run) name of the attempt, where it goes, and the session date if the recap has none |
 | `--model ID` | Recap model to use instead of the default |
+| `--no-check` | Skip the checking pass |
+| `--check-model ID` | Model for the checking pass instead of the default |
 | `--turns` / `--no-turns` | Give the recap model rebuilt speaker turns, or the published transcript |
 | `--context-root DIR` | Read the campaign context for the prompt from another checkout |
 | `--local` | Route model calls through the local `claude` CLI |
