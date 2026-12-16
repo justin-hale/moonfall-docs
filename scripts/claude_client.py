@@ -59,7 +59,7 @@ def event_allowed(config):
     """True when the rule admits the event that started this run.
 
     The rule was created with "Allowed events: Only push", so a run started by
-    hand (`workflow_dispatch`, which is how Draw Comic runs) would be refused.
+    hand (`workflow_dispatch`) would be refused.
     `events` in the config mirrors the rule; such a run uses the API key instead
     of failing. An empty or missing list means the rule admits any event.
     """

@@ -678,7 +678,12 @@ Turns a scene from a session into a comic-book page and embeds it in that
 session's recap, directly under the scene's `###` heading. Run on demand,
 never automatically: the group picks the moments worth drawing.
 
-### Easiest: the Draw Comic workflow
+### The Draw Comic workflow (removed)
+
+**Removed on 2026-12-16 to stop the spend.** Comics can still be drawn locally
+(see **Locally** below) with your own keys. To bring the workflow back, restore
+`.github/workflows/draw-comic.yml` from git history. The rest of this section,
+and the mentions of Draw Comic further down, describe how it worked.
 
 Actions → **Draw Comic** → Run workflow from `main` with the session number
 (leave *scene* blank to let Claude choose, or paste a recap heading). It opens
