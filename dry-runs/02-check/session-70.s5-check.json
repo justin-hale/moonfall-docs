@@ -1,0 +1,14 @@
+{
+  "session": "session-70",
+  "label": "s5-check",
+  "transcript_date": "2026-12-04",
+  "generation_model": "claude-sonnet-5",
+  "rebuild_speaker_turns": true,
+  "tight_writing_rules": true,
+  "check_model": "claude-opus-5-5",
+  "check_effort": "high",
+  "context_root": "as of commit 1e15943af6df, before session-70 was written",
+  "ok": false,
+  "usage": [],
+  "estimated_cost_usd": 0.0
+}

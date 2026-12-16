@@ -25,3 +25,99 @@ Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/trans
   Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-71.s5-check.json
 
 Done: 1 run(s) requested, 0 without a usable recap.
+
+===== Request '02-check': 6 run(s) =====
+
+Skipping session-71 / s5-check: already in 02-check/
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (s5-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (133,050 chars)
+  Reading from: speaker turns rebuilt from captions (4,140 caption fragments -> 1,168 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 113,864 chars
+  User prompt: 133,689 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Error: generation call failed: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci633MFVk3rA3nKUe2WhM, path: /v1/messages, type: invalid_request_error)
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-70.s5-check.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (s55-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (158,903 chars)
+  Reading from: speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 117,727 chars
+  User prompt: 159,542 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5-5 (timeout 15 min)...
+  Error: generation call failed: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci633NeLLbmWpBZuexUfv, path: /v1/messages, type: invalid_request_error)
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-71.s55-check.json
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (s55-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (133,050 chars)
+  Reading from: speaker turns rebuilt from captions (4,140 caption fragments -> 1,168 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 113,864 chars
+  User prompt: 133,689 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5-5 (timeout 15 min)...
+  Error: generation call failed: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci633PPjTknAQp3Nk8HEV, path: /v1/messages, type: invalid_request_error)
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-70.s55-check.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (opus-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (158,903 chars)
+  Reading from: speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 117,727 chars
+  User prompt: 159,542 chars
+  Source: full transcript
+
+  Calling claude-opus-5-5 (timeout 15 min)...
+  Error: generation call failed: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci633Pwimn8SUGXLbYD7z, path: /v1/messages, type: invalid_request_error)
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-71.opus-check.json
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (opus-check)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (133,050 chars)
+  Reading from: speaker turns rebuilt from captions (4,140 caption fragments -> 1,168 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 113,864 chars
+  User prompt: 133,689 chars
+  Source: full transcript
+
+  Calling claude-opus-5-5 (timeout 15 min)...
+  Error: generation call failed: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci633QVDRwgtuxdrn1MqG, path: /v1/messages, type: invalid_request_error)
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/02-check/session-70.opus-check.json
+
+Done: 6 run(s) requested, 5 without a usable recap.
