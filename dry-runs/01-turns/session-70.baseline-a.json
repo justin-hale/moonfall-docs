@@ -1,0 +1,30 @@
+{
+  "session": "session-70",
+  "label": "baseline-a",
+  "transcript_date": "2026-12-04",
+  "generation_model": "claude-sonnet-5",
+  "rebuild_speaker_turns": false,
+  "context_root": "as of commit 1e15943af6df, before session-70 was written",
+  "ok": true,
+  "source": "published transcript (speaker-turn rebuild is off)",
+  "source_chars": 169608,
+  "summarised": false,
+  "system_prompt_chars": 130268,
+  "user_prompt_chars": 169725,
+  "seconds": 214.3,
+  "author": "Vellum",
+  "beat": "contested-masthead",
+  "problems": [],
+  "recap_chars": 14839,
+  "usage": [
+    {
+      "model": "claude-sonnet-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 122933,
+      "output_tokens": 17098,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  ],
+  "estimated_cost_usd": 0.4168
+}

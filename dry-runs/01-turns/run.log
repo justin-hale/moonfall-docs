@@ -1,0 +1,175 @@
+
+===== Request '01-turns': 8 run(s) =====
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (baseline-a)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (169,608 chars)
+  Reading from: published transcript (speaker-turn rebuild is off)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 130,268 chars
+  User prompt: 169,725 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (214.3s, 14,813 chars)
+  Guardrails applied:
+    - date: 2026-11-27 -> 2026-12-04
+    - date header: ***November 27, 2026*** -> ***December 4, 2026***
+    - "Brew" -> "Bru" (2x)
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.baseline-a.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.baseline-a.json
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (turns-a)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (133,050 chars)
+  Reading from: speaker turns rebuilt from captions (4,140 caption fragments -> 1,168 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 130,268 chars
+  User prompt: 133,167 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (118.5s, 11,595 chars)
+  Guardrails applied:
+    - date: 2026-11-27 -> 2026-12-04
+    - date header: ***November 27, 2026*** -> ***December 4, 2026***
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.turns-a.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.turns-a.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (baseline-a)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (202,891 chars)
+  Reading from: published transcript (speaker-turn rebuild is off)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 134,131 chars
+  User prompt: 203,008 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (216.4s, 11,449 chars)
+  Guardrails: nothing to correct
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.baseline-a.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.baseline-a.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (turns-a)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (158,903 chars)
+  Reading from: speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 134,131 chars
+  User prompt: 159,020 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (241.5s, 12,486 chars)
+  Guardrails: nothing to correct
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.turns-a.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.turns-a.json
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (baseline-b)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (169,608 chars)
+  Reading from: published transcript (speaker-turn rebuild is off)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 130,268 chars
+  User prompt: 169,725 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (197.4s, 12,910 chars)
+  Guardrails applied:
+    - date: 2026-11-27 -> 2026-12-04
+    - date header: ***November 27, 2026*** -> ***December 4, 2026***
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.baseline-b.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.baseline-b.json
+
+Campaign context: as of commit 1e15943af6df, before session-70 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 70 (turns-b)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-04.md...
+  Transcript loaded (133,050 chars)
+  Reading from: speaker turns rebuilt from captions (4,140 caption fragments -> 1,168 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 130,268 chars
+  User prompt: 133,167 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (116.7s, 15,315 chars)
+  Guardrails applied:
+    - date: 2026-11-27 -> 2026-12-04
+    - date header: ***November 27, 2026*** -> ***December 4, 2026***
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.turns-b.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-70.turns-b.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (baseline-b)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (202,891 chars)
+  Reading from: published transcript (speaker-turn rebuild is off)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 134,131 chars
+  User prompt: 203,008 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (215.5s, 11,835 chars)
+  Guardrails: nothing to correct
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.baseline-b.md
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.baseline-b.json
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Backend: direct Anthropic API — billed per-token against ANTHROPIC_API_KEY
+
+============================================================
+DRY RUN: session 71 (turns-b)
+============================================================
+Reading transcript from /home/runner/work/moonfall-docs/moonfall-docs/docs/transcripts/2026-12-11.md...
+  Transcript loaded (158,903 chars)
+  Reading from: speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)
+  Publication beat: contested-masthead — author: Vellum
+  System prompt: 134,131 chars
+  User prompt: 159,020 chars
+  Source: full transcript
+
+  Calling claude-sonnet-5 (timeout 15 min)...
+  Generation complete (216.5s, 12,774 chars)
+  Guardrails: nothing to correct
+  Warning: no frontmatter block found; author/beat keys not injected
+  Draft written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.turns-b.md
+    - failed validation: no YAML frontmatter block at the top of the file
+  Run details written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/01-turns/session-71.turns-b.json
+
+Done: 8 run(s) requested, 1 without a usable recap.

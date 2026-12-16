@@ -1,0 +1,32 @@
+{
+  "session": "session-71",
+  "label": "turns-b",
+  "transcript_date": "2026-12-11",
+  "generation_model": "claude-sonnet-5",
+  "rebuild_speaker_turns": true,
+  "context_root": "as of commit 887b7295e6c0, before session-71 was written",
+  "ok": false,
+  "source": "speaker turns rebuilt from captions (4,810 caption fragments -> 1,240 turns)",
+  "source_chars": 158903,
+  "summarised": false,
+  "system_prompt_chars": 134131,
+  "user_prompt_chars": 159020,
+  "seconds": 216.5,
+  "author": "Vellum",
+  "beat": "contested-masthead",
+  "problems": [
+    "no YAML frontmatter block at the top of the file"
+  ],
+  "recap_chars": 12774,
+  "usage": [
+    {
+      "model": "claude-sonnet-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 113821,
+      "output_tokens": 16705,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  ],
+  "estimated_cost_usd": 0.3947
+}
