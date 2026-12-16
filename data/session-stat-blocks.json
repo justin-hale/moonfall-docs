@@ -2704,7 +2704,9 @@
         }
       ],
       "top_npcs": {
-        "Astro": 1
+        "Sila": 18,
+        "Ketus": 17,
+        "Thyra": 15
       },
       "fun": {
         "nat20_mentions": 0,
@@ -2758,8 +2760,9 @@
         }
       ],
       "top_npcs": {
-        "Iro": 2,
-        "Gary": 1
+        "Eagle Boy": 6,
+        "Rava": 4,
+        "Sila": 3
       },
       "fun": {
         "nat20_mentions": 2,

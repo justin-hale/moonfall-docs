@@ -41,6 +41,8 @@ A mini-arc run by **Taylor Ramsey as DM** (Meet name "Tyram"), set in the presen
 - **Shade** — Justin Hale. Barbarian, Path of the World Tree; a seedling of Shield.
 - **Ward** — Luke Neverisky. Horizon Walker ranger.
 - The team is **H.I.D.E.** — Hired Infiltration & Disappearance Experts (speech-to-text writes "Hyde"). Tell who is DM from who narrates and voices NPCs in the transcript, never from the roster default.
+- **Billy is only a name.** The elderly couple at Willow Branch farm have a son called Billy, who has never appeared. In Session 70 Tex announced himself as "Billy" as a bluff and kept up the act. Billy is NOT known to be missing, controlled or "channeled", and is not a plot thread. (He is kept out of the NPC table because the stats extractor would count every other Billy in the transcripts.)
+- Moon Tear's townsfolk (Rava, Elar, Ketus, Thyra, Sila, Rem, Win Highsong) are in the NPC table below. Several spellings are unconfirmed with the DM: Win Highsong, Rem (captions also write "Rim"), and Sylvanas (D&D's god is Silvanus).
 
 ### Player Characters (Departed/Inactive)
 | Character | Status | File | Notes |
@@ -91,6 +93,14 @@ A mini-arc run by **Taylor Ramsey as DM** (Meet name "Tyram"), set in the presen
 | King Alvar | King of Liberia, Valandis's brother, eldest son of the late King Baris (Session 69) | | "Arl" |
 | Tapper | Peace Forged barkeep of The Tavern in Moon Reach (Session 69). The transcript also writes "Pepper" and "paper" — not listed as aliases because both are ordinary words | | |
 | Mr. Toyota | Original owner of Toyota Works; gave Bru his lead and wants the company back (Session 67) | | |
+| Rava | Elven woman of Moon Tear met on the train from Moon Reach; Elar's wife. They raise cattle (Sessions 70–71, H.I.D.E. side arc) | | |
+| Elar | Rava's husband, a Moon Tear farmer; first curse victim the party met, cured by Ward's *protection from evil and good* at his kitchen table. He saw something fly out of the woods at the Willow Branch sheep and lost the weekend after it (Session 70) | | "Eler" |
+| Ketus | Moon Tear's healer ("Dr. Ketus"), a cleric or druid; his office bears the tree-and-vine sigil of Sylvanas. Poisoned with graveroot and saved by Tex; cured Sila and Rem with *dispel magic* (Session 70) | | "Ketis", "Kittis" |
+| Thyra | Keeps Moon Tear's florist shop; led the party to Ketus and to Sila (Session 70). NOT a curse victim — the DM mixed her name up with Sila's once at the table | | "Tyra", "Dyra" |
+| Sila | Moon Tear's town gossip, by Thyra's account; curse victim cured by Ketus (Session 70) | | |
+| Rem | Moon Tear boy, vacant for a week and kept alive by his friend Win; cured by Ketus. He saw the robed men at Willow Branch farm (Session 70). NOT "the Elder". Spelling unconfirmed: the transcript writes "Rim" more often than "Rem" — not listed as an alias because it is an ordinary word | | |
+| Win Highsong | Young elven girl of Moon Tear, Rem's friend, self-declared smartest person in town. She is "the Elder": Tex dubbed her "Elder Highsong" and she dubbed him "Mr. Robot" (Session 70). Spelling unconfirmed | | "Win Highong" |
+| Eagle Boy | The table's name for the shapeshifting elf cultist who fled Willow Branch farm as an eagle; captured, saved from his own poison, escaped, and killed by Ward at the portal (Session 71) | | |
 
 ## Locations
 | Location | Correct Spelling | Transcript Aliases | Notes |
@@ -106,6 +116,8 @@ A mini-arc run by **Taylor Ramsey as DM** (Meet name "Tyram"), set in the presen
 | Little Cradle | Little Cradle | | Merchant town outside the Eldoran capital (Sessions 54–55) |
 | Sexy Peacock | Sexy Peacock | | Family motel and restaurant in the Eldoran capital; George's meeting spot (Sessions 57–58) |
 | Moon Tear | Moon Tear | "Moon Tier" | Elven farming town an hour from Moon Reach, Liberia; Elvish for "tears of the moon spread across the land" (Session 69, H.I.D.E. side arc) |
+| Willow Branch farm | Willow Branch | | The only sheep farm in Moon Tear, on the north edge of town by the woods; home of an elderly couple, "the Willow Branches", and their son Billy (Session 70, H.I.D.E. side arc) |
+| The Ember Arch | Ember Arch | | The recaps' own name for the ancient stone arch, glowing like embers, in a circular clearing about a mile north of Willow Branch farm: the portal H.I.D.E. closed (Session 71). Nobody at the table named it |
 
 ## DM Rulings (2026-09-29)
 
@@ -174,6 +186,11 @@ These are systematic speech-to-text mistakes that appear in generated notes:
 | Silus | Silas | Character name — Silas Fairbanks |
 | HYDE | H.I.D.E. | Team name in the Session 69 side arc: Hired Infiltration & Disappearance Experts ("run, fight, hide"; modelled on the FIGHT Institute) |
 | Moon Tier | Moon Tear | Farming town in Liberia (Session 69): named for the tears of the moon; ties to the portals, "tears in reality" |
+| chasma / chasmas | chasme | Cow-sized, needle-faced demon (Sessions 70–71). The DM spelled it aloud, C-H-A-S-M-E, and pronounces it "chasma" |
+| Chasma / Chasmas | Chasme | Same demon, capitalised |
+| barlura / Barlura | Barlgura | The "demon baboons" of Session 71 (D&D's Barlgura) |
+| Highong / Hidewin | Highsong | Win Highsong, "the Elder" of Moon Tear (Session 70). Spelling unconfirmed |
+| Sylvanas | Sylvanas | Forest and healing god of Ketus's clinic and the cultist's amulet (Sessions 70–71). Not an error as far as is known: D&D's nature god is spelled Silvanus, but the DM has not ruled, so keep "Sylvanas" |
 
 ## Active Plot Threads
 - **Astro**: Dragon imprisoned in Raingoth (Silas's orb). Silas attempting dialogue. Silas carries the orb (Sessions 41–47); his Session 47 claim that he had slipped it into Bru's bag contradicts earlier play. Others speaking to Astro through other orbs.
@@ -187,6 +204,38 @@ These are systematic speech-to-text mistakes that appear in generated notes:
 ## Session Correction Log
 
 Corrections applied via `/fix-notes` are logged here for pattern detection.
+
+### Session 71 (2026-12-16)
+- Fixed: the demons lying dead at Willow Branch farm when the session opens are chasme, not Barlgura; the two Barlgura ambushed the party in the woods on the way to the portal and were not "guarding" it [confirmed against transcript]
+- Fixed: order of the interrogation. The elf swallowed his poison after declaring himself "a martyr for the restoration of the elves" and before the "automaton" and dwarves speech, not mid-monologue; the amulet found on him is an amulet of Sylvanas; the later intimidation attempts were 9 and 11 (the second with Ward's help), not "at disadvantage" [confirmed against transcript]
+- Fixed: the tree launch was two unarmed-strike shoves (18, 21) and Shade's Athletics 16, then two halberd hits of 22 each; "17 to hit for 21" belongs to a wolf at the portal [confirmed against transcript]
+- Fixed: Barlgura fight. Shade's critical hit (39) knocked the first demon prone; it stood up and cast the vision on him (29 psychic, concentration 23 against DC 29); Tex killed it; Shade, not Ward, killed the second, and no Hunter's Mark was involved; the elf escaped but not "for good" [confirmed against transcript]
+- Fixed: fight at the portal. Three cultists cast and only Tex failed; Ward's opening 33 (a critical 24, then 9) left Eagle Boy standing and a bolt for 11 killed him the next round; the paralysis belonged to a wolf-form cultist, not the leader; the Scorching Ray came before Tex's assault; Tex's natural 20 was 31 to hit for 35 damage and opened his last turn, and the leader died to an ordinary blow at 3 hit points. Restored: Shade's Fog Cloud, the wolves' two misses, Eagle Boy's dagger (14) and the leader's axe of fire on Shade (18 slashing, 59 fire) [confirmed against transcript]
+- Fixed: the dance. Shade's first roll was a 26 (the recap called the first attempt "a disaster across the board"); Ward and Tex rolled 8, then a natural 20 and 22 on the reroll [confirmed against transcript]
+- Fixed: six quotations. "It's our time to shine" is Tex's, not Shade's; "carried by that bolt" is the DM's, not Ward's; the two "should have killed him" lines were said at the portal, not after the Barlgura fight, and the first had been stitched together from Ward's sentence and Tex's; one DM line had been stitched from fragments; one was short a word [confirmed against transcript]
+- Checked and left as printed: Tex's "self-imposed disadvantage" on his intimidation check (captions: "I gave myself this advantage") and the DM's "Maybe something's been awakened in you guys". Both are in the transcript. A first draft of this correction removed them after a search that cut long lines short
+- Added: Eagle Boy to the NPC table; the Ember Arch to Locations (a name the recap coined); "barlura" and a note on "Sylvanas" to the transcription-error table
+
+**Pattern:** figures detached from the blows they belonged to, and words detached from the mouths that said them. The caption transcript splits one speaker's sentence across several four-second cues and interleaves the other speakers, so a to-hit from one attack lands beside the damage from another, and half of one person's sentence is joined to half of someone else's. Rebuild each speaker's turn before quoting or counting.
+**Pattern:** before recording that something was *not* said, read the whole turn. Absence is the easiest thing to get wrong from a partial search.
+
+### Session 70 (2026-12-16)
+- Fixed: "the Elder" is the girl Win Highsong, not the boy Rem, and "Can I call you Mr. Robot?" is her line [reported by the DM at the start of the Session 71 recording; confirmed against transcript]
+- Fixed: Rava said her husband always meets her at the station on the platform, when he was not there, not on the train [reported by the DM at the start of the Session 71 recording; confirmed against transcript]
+- Fixed: the train scene. "We're from corporate" is Tex's line and Shade contradicted it; Tex also asked Rava whether her dead grandmother was in hell [confirmed against transcript]
+- Fixed: Elar was not cured at his garden gate. The first save (a 1 and a 10) failed there; the cure came at his kitchen table (a 1 and a 9, plus 4 from Shade's guidance against DC 15). His account: returning borrowed tools after dark, something flew out of the woods at the sheep, he ran to warn the family, does not remember reaching the door, and lost the weekend [confirmed against transcript]
+- Fixed: Thyra the florist, who led the party to Ketus and Sila, was missing from the recap and is restored; Shade carried Sila and then Elar, and Tex carried Rem; a remark about clerics was the DM thinking aloud, not Tex [confirmed against transcript]
+- Fixed: Ketus used *dispel magic*, not *lesser restoration* (the DM changed his mind mid-sentence); the windowsill Perception was 17 plus 4 from guidance, not 22 [confirmed against transcript]
+- Fixed: the farmhouse. Tex did not "channel" a missing son: he announced himself as "Billy, your best friend" as a bluff, the old man answered that Billy is his son, and Tex kept up the act. The old woman took him for a government man after the farm, not a rent collector [confirmed against transcript]
+- Fixed: order at the farm. Stealth (Ward 36, Tex 32, Shade 28), then *detect portal*, then Ward's passive Perception 20 heard the buzzing, then the hiding places; the sheep's high-five came after Tex's slide [confirmed against transcript]
+- Fixed: the fight. Tex's five blows did 11, 12, 13, 11 and 17 plus 3 = 67 (the recap printed the DM's running totals, 23 and 36, as blows); Ward's two hits did 24 and 12 = 36, not 60; Shade spent the surprise round on Ward's demon (18 and a topple) and killed both after winning initiative; the passive Perception of 20 is Ward's, not Shade's [confirmed against transcript]
+- Fixed: "chasma" → "chasme" throughout (7 instances) [known transcription error: the DM spelled it aloud]
+- Added: Rava, Elar, Ketus, Thyra, Sila, Rem and Win Highsong to the NPC table, and a note on Billy to the H.I.D.E. side-arc section; Willow Branch farm to Locations; "chasma", "Highong" and "Hidewin" to the transcription-error table
+- Propagated: the "Billy" plot thread, "Rem's Elder Hidewin nickname" and the misattributed fight numbers in `data/campaign-state.md` came from these errors and are rewritten
+
+**Pattern:** one person's deeds entered under a neighbor's name (Ward's Perception given to Shade, the girl's title given to the boy, Tex's line given to Ward), and events filed in the order they were remembered rather than the order they happened.
+**Pattern:** a player's improvised bit recorded as an in-world fact. Tex's "Billy" act became a missing son under magical compulsion, and the state file then carried it as an open plot thread. When a PC is plainly bluffing or joking, say so, and never open a thread on it.
+**Pattern:** the DM revising a ruling aloud ("lesser restoration… actually dispel magic"). The last version stated is the one that happened.
 
 ### Session 69 (2026-11-20)
 - Fixed: Taylor Ramsey was DM and Topher played Tex; the recap had them swapped [user-reported, confirmed against transcript]
