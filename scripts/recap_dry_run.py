@@ -25,9 +25,18 @@ The request file
       ]
     }
 
-Each run takes `session` and `label`, and optionally `interlude` (true),
-`model`, `rebuild_speaker_turns`, and `context` ("as-of", the default, or
-"current"). Results go to `dry-runs/<name>/`: one `.md` and one `.json` per
+Each run takes `session` and `label`, and optionally:
+
+    interlude              true for an interlude
+    model                  the recap (writer) model
+    rebuild_speaker_turns  give the writer rebuilt speaker turns (true/false)
+    tight_writing_rules    give the writer the tighter accuracy rules (true/false)
+    check                  run the checking pass on the draft (true/false)
+    check_model            the checking model
+    check_effort           its effort: low, medium, high, xhigh or max
+    context                "as-of" (the default) or "current"
+
+Anything left out takes the generator's current default. Results go to `dry-runs/<name>/`: one `.md` and one `.json` per
 run, a `summary.md` table, and `run.log`. A run whose `.md` is already there
 is skipped, so adding runs to a request does not pay for the earlier ones
 again.
@@ -56,6 +65,8 @@ import automate_session as auto  # noqa: E402  (local module)
 # One request may not ask for more than this many model runs.
 MAX_RUNS = 12
 SAFE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,60}$")
+RUN_OPTIONS = {"session", "label", "interlude", "context", "model", "rebuild_speaker_turns",
+               "tight_writing_rules", "check", "check_model", "check_effort"}
 TIMEOUT_MINUTES = 15
 
 
@@ -129,7 +140,9 @@ def validate_request(request):
             raise RequestError(f'a run needs a simple "label": {run}')
         if run.get("context", "as-of") not in ("as-of", "current"):
             raise RequestError(f'"context" must be "as-of" or "current": {run}')
-        unknown = set(run) - {"session", "label", "interlude", "model", "rebuild_speaker_turns", "context"}
+        if run.get("check_effort", "high") not in ("low", "medium", "high", "xhigh", "max"):
+            raise RequestError(f'"check_effort" must be low, medium, high, xhigh or max: {run}')
+        unknown = set(run) - RUN_OPTIONS
         if unknown:
             raise RequestError(f"unknown option(s) {sorted(unknown)} in {run}")
         key = (bool(run.get("interlude")), run["session"], label)
@@ -159,6 +172,14 @@ def execute_run(project_root, run, out_dir, workdir):
         automation.generation_model = run["model"]
     if "rebuild_speaker_turns" in run:
         automation.rebuild_speaker_turns = bool(run["rebuild_speaker_turns"])
+    if "tight_writing_rules" in run:
+        automation.tight_writing_rules = bool(run["tight_writing_rules"])
+    if "check" in run:
+        automation.check_recap = bool(run["check"])
+    if run.get("check_model"):
+        automation.check_model = run["check_model"]
+    if run.get("check_effort"):
+        automation.check_effort = run["check_effort"]
     automation.dry_run(run["session"], is_interlude=bool(run.get("interlude")),
                        out_dir=out_dir, label=run["label"], timeout_minutes=TIMEOUT_MINUTES)
 
@@ -195,10 +216,24 @@ def write_summary(out_dir, request):
             result = "ok"
         else:
             result = "no recap (the model call failed; see run.log)"
+        check = meta.get("check") or {}
+        if not meta.get("check_model"):
+            checked = "no"
+        elif check.get("ran"):
+            checked = (f"{meta['check_model']} ({meta.get('check_effort')}): "
+                       f"{check.get('applied', 0)} fixed, {check.get('could_not_apply', 0)} not applied")
+        else:
+            checked = f"{meta['check_model']}: did not run"
+        quotes = meta.get("quotes") or {}
+        flagged = sum(count for kind, count in quotes.items()
+                      if kind in ("wrong_speaker", "stitched", "paraphrased", "not_found", "out_of_order"))
+        quote_cell = f"{flagged} of {sum(v for k, v in quotes.items() if k != 'out_of_order')}" \
+            if "error" not in quotes else "n/a"
         rows.append(
             f"| {meta.get('session', '?')} | {meta['label']} | {meta.get('generation_model', '')} "
             f"| {'yes' if meta.get('rebuild_speaker_turns') else 'no'} "
-            f"| {meta.get('source_chars', 0):,} | {tokens_in:,} | {tokens_out:,} "
+            f"| {'yes' if meta.get('tight_writing_rules') else 'no'} | {checked} | {quote_cell} "
+            f"| {tokens_in:,} | {tokens_out:,} "
             f"| {'$%.2f' % cost if cost is not None else 'n/a'} "
             f"| {meta.get('seconds', '')} | {result} |")
     lines = [
@@ -206,9 +241,9 @@ def write_summary(out_dir, request):
         "",
         (request.get("note") or "").strip(),
         "",
-        "| Session | Label | Recap model | Rebuilt turns | Transcript chars | Tokens in | Tokens out "
-        "| Est. cost | Seconds | Result |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Session | Label | Recap model | Rebuilt turns | Tight rules | Checking pass "
+        "| Quotations flagged | Tokens in | Tokens out | Est. cost | Writer seconds | Result |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
         *rows,
         "",
         "Costs are estimates at list price from the token counts each call reported.",

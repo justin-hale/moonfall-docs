@@ -12,6 +12,7 @@ This is a Docusaurus site (v3.9.2) serving as the documentation site for a D&D c
 - `data/publication-arc.json` - Publication meta-narrative config (writer personas, storyline beats)
 - `data/character-sheets.json` - How each character looks, for comic art (only what the table has said; `gaps` lists the rest)
 - `data/captions/` - The raw caption file of each session (`YYYY-MM-DD.srt`), kept by the generator so a recap can be regenerated from the same input; never hand-edit
+- `data/recap-checks/` - What the checking pass changed in each recap's draft before it was published (`session-N.md`, written by the generator; not on the site; never hand-edit)
 - `data/comics/<slug>/` - Comic panel scripts (`script.json`, hand-editable) and raw panel art; lettered pages go to `static/img/comics/`
 - `scripts/` - Automation scripts (Python)
 - `plugins/` - Transcript processing scripts
@@ -38,6 +39,14 @@ sessions 58 and 59, fabricated podcast URLs, "Brew" for Bru). Details in
 Meet's caption track comes in 4-second cues that each name everyone speaking, so the published transcript of a caption session alternates half-sentences between speakers. `scripts/speaker_turns.py` rebuilds whole speaker turns from the kept captions, and that is what the recap model is given (the log line `Reading from:` says which). The published transcript and the stats inputs are not affected. Sessions transcribed from Meet's own Transcript document need no rebuilding and are left alone.
 
 To try a change to the generator on an old session, use a dry run (`python scripts/automate_session.py --dry-run --session-number N`, or the **Recap Dry Run** workflow via `data/dry-run-request.json` on a branch other than main). It writes drafts to `dry-runs/` and publishes nothing. Details in `scripts/README.md`.
+
+## The Checking Pass
+Every draft is read a second time against the transcript before it is published. `scripts/quote_check.py` (plain code) finds each quotation in the transcript and flags one that is credited to the wrong speaker, stitched from two people's words, paraphrased or missing. `scripts/recap_check.py` then has a second model (`CHECK_MODEL` in `scripts/automate_session.py`) return corrections as exact replacements with transcript evidence; the generator applies them, so unflagged text stays as written, and the frontmatter, date line, byline, headings and signed editorial notes cannot be changed. The guardrails run afterwards, and the campaign memory and wiki are updated from the checked recap.
+- The record of what was changed is saved to `data/recap-checks/session-N.md` and shown on the workflow run's summary page. Read it first when a recap looks wrong.
+- The pass never blocks a recap: if it fails, the draft is published as written and the record says so.
+- The writer's accuracy rules are `WRITING_RULES` in `scripts/recap_check.py` (the checker enforces the same list). Change them there, and try the change with a dry run.
+- The recap model is not shown the entries of the Session Correction Log in `data/campaign-kb.md`, only each entry's `**Pattern:**` line. So every `/fix-notes` entry needs a Pattern line written as a general rule ("credit a quotation to the person who said it"), not as an account of one session.
+- `python scripts/quote_check.py docs/sessions/session-N.md` runs the quotation check on any recap that has a transcript.
 
 ## Character Name Rules (CRITICAL)
 - Bru is ALWAYS "Bru", NEVER "Brew"
