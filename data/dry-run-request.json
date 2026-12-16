@@ -1,5 +1,14 @@
 {
-  "name": "",
-  "note": "Recap dry runs. On any branch except main, a change to this file runs the Recap Dry Run workflow, which regenerates the sessions listed under runs and commits the drafts to dry-runs/<name>/ on that branch. Nothing is published. Every run is a billed model call, so leave runs empty on main. Options are described at the top of scripts/recap_dry_run.py.",
-  "runs": []
+  "name": "01-turns",
+  "note": "Does giving the recap model rebuilt speaker turns reduce errors? Sessions 70 and 71, each written twice from the published transcript and twice from rebuilt turns, same model and prompt, from the campaign context as it stood before each session. Two samples per setup show how much one run differs from the next.",
+  "runs": [
+    {"session": 70, "label": "baseline-a", "rebuild_speaker_turns": false},
+    {"session": 70, "label": "turns-a", "rebuild_speaker_turns": true},
+    {"session": 71, "label": "baseline-a", "rebuild_speaker_turns": false},
+    {"session": 71, "label": "turns-a", "rebuild_speaker_turns": true},
+    {"session": 70, "label": "baseline-b", "rebuild_speaker_turns": false},
+    {"session": 70, "label": "turns-b", "rebuild_speaker_turns": true},
+    {"session": 71, "label": "baseline-b", "rebuild_speaker_turns": false},
+    {"session": 71, "label": "turns-b", "rebuild_speaker_turns": true}
+  ]
 }
