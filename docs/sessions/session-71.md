@@ -14,9 +14,9 @@ beat: "contested-masthead"
 *No signature graces this page. Both parties claim it through gritted teeth.*
 
 ## Players Present
-- **Christopher "Topher" Hooper** as **Tex** (Texas Instrument 87) — Peace Forged Monk (Open Hand)
-- **Justin Hale** as **Shade** — Peace Forged Barbarian (Path of the World Tree)
-- **Luke Neverisky** as **Ward** — Peace Forged Ranger (Horizon Walker)
+- **Christopher "Topher" Hooper** as **[Tex](/player-characters/tex)** (Texas Instrument 87) — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **[Shade](/player-characters/shade)** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **[Ward](/player-characters/ward)** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey continued as Dungeon Master for the H.I.D.E. side arc, picking up directly from Session 70's cliffhanger: a robed figure fleeing into the treeline after the ambush at Willow Branch farm.*
 
@@ -25,9 +25,9 @@ beat: "contested-masthead"
 ### The Chase Resumes
 The session opened where last week's left off — the party standing over two dead chasme at Willow Branch farm, watching a hooded figure bolt for the trees. Perception checks confirmed the trail, and the figure wasted no time proving its priorities: it shapeshifted into an eagle mid-run and took to the sky, brazenly defying what the table had already established as a very strict anti-bird-transformation law.
 
-Ward answered with a **Snaring Strike** — a crossbow bolt (hit: 22) that forced a DC 14 Strength save on the fleeing eagle. It failed, and vine-like bindings hauled it out of the sky. The DM awarded Ward heroic inspiration for the play, then retroactively handed Tex a point of his own for "beating that guy's ass so hard" in last week's ambush.
+[Ward](/player-characters/ward) answered with a **Snaring Strike** — a crossbow bolt (hit: 22) that forced a DC 14 Strength save on the fleeing eagle. It failed, and vine-like bindings hauled it out of the sky. The DM awarded Ward heroic inspiration for the play, then retroactively handed [Tex](/player-characters/tex) a point of his own for "beating that guy's ass so hard" in last week's ambush.
 
-The eagle broke free of its bindings and bought itself sixty more feet before anyone could close the gap, so Tex improvised: spending ki on Step of the Wind, he hauled Shade up a tree alongside him and tried to launch the pair of them off the top. The first shove (an unarmed strike of 18, Shade's guidance included) carried them clear of the treetop but left them seventy feet short; the second (21) slung Shade by the collar toward a nearer trunk, and Shade, raging, kicked off it with an Athletics check of 16 to come within ten feet. Ten feet is all a halberd asks. Two hits at 22 damage apiece — with the 6 from Ward's bolt, an even 50 — and the bird dropped out of its wildshape entirely, revealing an elf in ragged robes beneath the hood.
+The eagle broke free of its bindings and bought itself sixty more feet before anyone could close the gap, so Tex improvised: spending ki on Step of the Wind, he hauled [Shade](/player-characters/shade) up a tree alongside him and tried to launch the pair of them off the top. The first shove (an unarmed strike of 18, Shade's guidance included) carried them clear of the treetop but left them seventy feet short; the second (21) slung Shade by the collar toward a nearer trunk, and Shade, raging, kicked off it with an Athletics check of 16 to come within ten feet. Ten feet is all a halberd asks. Two hits at 22 damage apiece — with the 6 from Ward's bolt, an even 50 — and the bird dropped out of its wildshape entirely, revealing an elf in ragged robes beneath the hood.
 
 > "That was sick as hell. Well done, guys. And it was a real group effort, too." — the DM, on the combo takedown
 
@@ -44,7 +44,7 @@ The elf answered only in riddles about elven glory, declared himself a martyr fo
 
 > "Turn back. I am doing good work for the greater good." — the captive elf, before poisoning himself
 
-A dagger came out next. Tex's reactive Dexterity save (23) caught the man's wrist before the blade landed, and Shade wrapped him up in living branches — an improvised cage built, by Shade's own account, the same way his father once carried a very small person inside a door built into his own stomach. A search of the prisoner turned up nothing but a spellcasting focus, an amulet of Sylvanas — the forest god whose sigil hangs in the window of Ketus's clinic back in Moon Tear. Further questioning went nowhere — Shade's intimidation managed a 9, then an 11 even with Ward's rapier lending encouragement — though Tex's attempt at common ground (Persuasion 13) drew what the DM called a flicker of agreement before the elf clammed up again.
+A dagger came out next. Tex's reactive Dexterity save (23) caught the man's wrist before the blade landed, and Shade wrapped him up in living branches — an improvised cage built, by Shade's own account, the same way his father once carried a very small person inside a door built into his own stomach. A search of the prisoner turned up nothing but a spellcasting focus, an amulet of Sylvanas — the forest god whose sigil hangs in the window of Ketus's clinic back in [Moon Tear](/locations/moon-tear). Further questioning went nowhere — Shade's intimidation managed a 9, then an 11 even with Ward's rapier lending encouragement — though Tex's attempt at common ground (Persuasion 13) drew what the DM called a flicker of agreement before the elf clammed up again.
 
 > *Only Vellum would reduce a man's suicide attempt to tidy arithmetic — a save here, a verdict there — and call it archival rigor. Some things deserve more than a DC. — P.A.*
 

@@ -97,6 +97,18 @@ def load_wiki_entities(docs_dir):
             terms = [title] + _frontmatter_list(frontmatter, "aliases")
             entities.append(WikiEntity(section, path.stem, path, title,
                                        list(dict.fromkeys(t for t in terms if t))))
+    # A player character's page is kept current only if it asks to be, by
+    # having a Session History section (the side-arc characters' pages do;
+    # the long hand-written pages of the regular party do not).
+    for path in sorted((Path(docs_dir) / "player-characters").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        if HISTORY_HEADING not in text:
+            continue
+        frontmatter = _frontmatter(text)
+        title = _frontmatter_value(frontmatter, "title") or path.stem.replace("-", " ").title()
+        terms = [title] + _frontmatter_list(frontmatter, "aliases")
+        entities.append(WikiEntity("player-characters", path.stem, path, title,
+                                   list(dict.fromkeys(t for t in terms if t))))
     return entities
 
 
@@ -270,3 +282,38 @@ def format_new_entities(new_entities):
         why = str(item.get("why", "")).strip()
         lines.append(f"- **{name}** ({kind})" + (f" — {why}" if why else ""))
     return lines
+
+
+# --------------------------------------------------------------------------- #
+#  Stub pages for entities that have none                                      #
+# --------------------------------------------------------------------------- #
+
+_STUB_SECTIONS = {"npc": "npcs", "location": "locations", "organization": "organizations", "item": "items"}
+
+
+def write_stub_pages(new_entities, docs_dir, out_dir, session_number, is_interlude=False):
+    """Write a stub page for each new entity into *out_dir*/<section>/.
+
+    The generator used to print these as "Wiki pages to consider" in a log
+    nobody read. The stubs are not put on the site: the workflow offers them
+    as a draft pull request, so a person still decides which become pages.
+    Returns the paths written.
+    """
+    label, url = session_label(session_number, is_interlude)
+    written = []
+    for item in new_entities:
+        name = clean_entry(str(item.get("name", "")))
+        section = _STUB_SECTIONS.get(str(item.get("type", "")).strip().lower())
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        if not name or not section or not slug or (Path(docs_dir) / section / f"{slug}.md").exists():
+            continue
+        why = clean_entry(str(item.get("why", ""))) or f"Introduced in {label}."
+        path = Path(out_dir) / section / f"{slug}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            f"---\ntitle: {json.dumps(name, ensure_ascii=False)}\n"
+            f"description: {json.dumps(why, ensure_ascii=False)}\n---\n\n# {name}\n\n"
+            f"*Stub page, written automatically after {label}. Fill it in, or delete it, before merging.*\n\n"
+            f"{why}\n\n{HISTORY_HEADING}\n\n- **[{label}]({url})** — {why}\n", encoding="utf-8")
+        written.append(path)
+    return written
