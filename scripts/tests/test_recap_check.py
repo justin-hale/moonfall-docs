@@ -356,6 +356,13 @@ def test_the_record_lists_every_change_with_its_evidence():
         "2 correction(s) applied, 1 could not be applied, 1 quotation(s) still flagged")
 
 
+def test_the_checker_is_told_to_leave_callbacks_to_earlier_sessions():
+    # The first real run removed a true callback ("the same god whose sigil
+    # marked Ketus's clinic") because this session's transcript did not say it.
+    assert "running memory, which you do not have" in rc.CHECK_SYSTEM
+    assert "Leave it, unless this transcript contradicts it" in rc.CHECK_SYSTEM
+
+
 def test_the_writers_rules_are_the_checkers_rules():
     assert rc.WRITING_RULES in rc.CHECK_SYSTEM
     for rule in ("NUMBERS.", "QUOTATIONS.", "WHO DID WHAT.", "ORDER.", "TABLE TALK IS NOT STORY.",
