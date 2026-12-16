@@ -42,7 +42,11 @@ def load_config(path=None):
         return {}
     if not isinstance(data, dict):
         return {}
-    return {k: v.strip() for k, v in data.items() if isinstance(v, str) and v.strip()}
+    config = {k: v.strip() for k, v in data.items() if isinstance(v, str) and v.strip()}
+    events = data.get("events")
+    if isinstance(events, list):
+        config["events"] = [e for e in events if isinstance(e, str) and e]
+    return config
 
 
 def in_github_actions_with_oidc():
@@ -51,10 +55,25 @@ def in_github_actions_with_oidc():
                 and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN"))
 
 
+def event_allowed(config):
+    """True when the rule admits the event that started this run.
+
+    The rule was created with "Allowed events: Only push", so a run started by
+    hand (`workflow_dispatch`, which is how Draw Comic runs) would be refused.
+    `events` in the config mirrors the rule; such a run uses the API key instead
+    of failing. An empty or missing list means the rule admits any event.
+    """
+    events = config.get("events") or []
+    return not events or os.environ.get("GITHUB_EVENT_NAME", "") in events
+
+
 def federation_ready(config=None):
-    """True when the rule's ids are filled in and GitHub will issue identity tokens."""
+    """True when the rule's ids are filled in, GitHub will issue identity tokens,
+    and the rule admits this run's event."""
     config = load_config() if config is None else config
-    return all(config.get(k) for k in REQUIRED_IDS) and in_github_actions_with_oidc()
+    return (all(config.get(k) for k in REQUIRED_IDS)
+            and in_github_actions_with_oidc()
+            and event_allowed(config))
 
 
 def credentials_available():

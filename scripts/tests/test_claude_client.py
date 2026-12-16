@@ -16,7 +16,7 @@ OIDC = {"ACTIONS_ID_TOKEN_REQUEST_URL": "https://gh.example/token?api-version=2"
 
 def test_committed_config_is_valid_and_empty_ids_mean_api_key(monkeypatch):
     config = cc.load_config()
-    assert set(cc.REQUIRED_IDS) | {"note"} >= set(config) - {"workspace_id", "audience"}
+    assert set(cc.REQUIRED_IDS) | {"note"} >= set(config) - {"workspace_id", "audience", "events"}
     for key, value in OIDC.items():
         monkeypatch.setenv(key, value)
     assert cc.federation_ready({}) is False
@@ -30,6 +30,17 @@ def test_federation_needs_both_the_ids_and_github_oidc(monkeypatch):
     for key, value in OIDC.items():
         monkeypatch.setenv(key, value)
     assert cc.federation_ready(IDS) is True
+
+
+def test_a_run_the_rule_would_refuse_uses_the_api_key(monkeypatch):
+    for key, value in OIDC.items():
+        monkeypatch.setenv(key, value)
+    config = {**IDS, "events": ["push"]}
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    assert cc.federation_ready(config) is False
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    assert cc.federation_ready(config) is True
+    assert cc.load_config()["events"] == ["push"]
 
 
 def test_a_fresh_identity_token_is_fetched_on_every_call(monkeypatch):
