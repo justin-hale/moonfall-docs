@@ -1,14 +1,7 @@
 {
-  "name": "01-turns",
-  "note": "Does giving the recap model rebuilt speaker turns reduce errors? Sessions 70 and 71, each written twice from the published transcript and twice from rebuilt turns, same model and prompt, from the campaign context as it stood before each session. Two samples per setup show how much one run differs from the next.",
+  "name": "02-check",
+  "note": "Does the checking pass catch what the writer gets wrong? Sessions 70 and 71 written from rebuilt turns with the tighter writing rules, then checked by Claude Opus 5.5 at high effort. Each run keeps the writer's draft from before the check (.unchecked.md) and the record of what the checker changed (.check.md), so the rules and the check can be judged separately. From the campaign context as it stood before each session.",
   "runs": [
-    {"session": 70, "label": "baseline-a", "rebuild_speaker_turns": false},
-    {"session": 70, "label": "turns-a", "rebuild_speaker_turns": true},
-    {"session": 71, "label": "baseline-a", "rebuild_speaker_turns": false},
-    {"session": 71, "label": "turns-a", "rebuild_speaker_turns": true},
-    {"session": 70, "label": "baseline-b", "rebuild_speaker_turns": false},
-    {"session": 70, "label": "turns-b", "rebuild_speaker_turns": true},
-    {"session": 71, "label": "baseline-b", "rebuild_speaker_turns": false},
-    {"session": 71, "label": "turns-b", "rebuild_speaker_turns": true}
+    {"session": 71, "label": "s5-check"}
   ]
 }
