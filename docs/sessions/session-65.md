@@ -8,13 +8,15 @@ beat: "the-vanishing"
 ---
 
 ***October 16, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
+
 *Mr. Alderquill's desk was found cleared. The Archive continues.*
 
 ## Players Present
-- Taylor Ramsey as Silas Fairbanks
-- Luke Neverisky as Leliana Goldspring (undercover as "Lily")
-- Ellis Taylor as Olivia Cooper
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** (undercover as "Lily") — Bard (College of Glamour)
+- **Ellis Taylor** as **[Olivia Cooper](/player-characters/olivia)** — Dwarf Paladin, retired detective
 
 *Bru travelled with the party as an NPC voiced by the DM; Justin Hale did not join this session. Ali Leonard was also absent, and Elspeth Cooper waited out the night in the pocket village. Zack (Ohma Kapua) remained absent, as he has since Session 43.*
 

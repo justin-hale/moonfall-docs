@@ -8,13 +8,15 @@ beat: "contested-masthead"
 ---
 
 ***December 4, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
+
 *Peregrine has, this week, confined his vandalism to the footnotes. The Archive considers this an improvement in scope, if not in manners.*
 
 ## Players Present
-- Christopher "Topher" Hooper as Tex
-- Justin Hale as Shade
-- Luke Neverisky as Ward
+- **Christopher "Topher" Hooper** as **Tex** — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **Shade** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **Ward** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey continued as Dungeon Master for the H.I.D.E. side arc begun in Session 69. Taylor Ramsey, Justin Hale and Luke Neverisky's player characters remain Taco Cat's Silas Fairbanks, Bru and Leliana/Helisanna respectively in the main campaign — none of them appear this week. This unit records, for the avoidance of doubt, that Tex is an Open Hand monk, Shade a Path of the World Tree barbarian, and Ward a Horizon Walker ranger.*
 
@@ -29,6 +31,7 @@ The train carried the three south out of Moon Reach's suburbs and into open farm
 A shared train car with two elven passengers produced the session's first exercise in subtlety — which is to say, none at all. Tex's opening gambit toward the woman, Rava, was to ask whether there had been any murders, and when that failed to land, whether she'd seen "any signs of demonic presence" — and, on learning that her grandmother had died centuries ago, whether she supposed the woman was now in hell. Rava said she would like to be finished talking. Ward tried to smooth it over, and Tex's own clean-up only compounded things:
 
 > "We're from corporate. This is the first time we've been able to ask questions in months." — Tex
+>
 > "No, we're not. We're not from corporate." — Shade
 
 Rava, visibly reconsidering her opinion of Peace Forged conversational skill, was not won over. Across the aisle, the second passenger, Ketus, buried himself behind a held-up newspaper for the remainder of the ride rather than answer a single additional question, though he was, on request, confirmed not to be a demon, this apparently being a mandatory admission under some cosmic code of conduct the table had just invented.
@@ -52,6 +55,7 @@ Carried to the clinic on a stretcher he plainly felt he no longer needed, Elar t
 Outside the clinic a young elven girl scampered out of an alley to ask whether the "robots" were helping the people who had been whammied, because her friend needed it: Rem, a boy who had been catatonic for a week, kept alive on water she had been pouring into him herself. She introduced herself as Win Highsong and, as of right now, the smartest person in town. Tex, with characteristic tact, crowned her on the spot.
 
 > "Can I call you Elder Highsong, since you're so wise and smart?" — Tex
+>
 > "Sure. Can I call you Mr. Robot?" — Win
 
 Tex hauled the boy to the clinic himself, in a fireman's carry that an Athletics total of 7 made harder than it needed to be.
@@ -60,6 +64,7 @@ Tex hauled the boy to the clinic himself, in a fireman's carry that an Athletics
 The party arrived back at Ketus's office — marked with the golden-tree-and-vine sigil of Sylvanas, the forest healing god — to find him mid-collapse, coughing blood over his own ritual circle. He had, it transpired, poured himself a drink from a water decanter sitting out in his newly unpacked office. Tex's Medicine check of 18 identified graveroot poisoning, administered within the hour, and talked Ketus through purging it before the poison could finish the job.
 
 > "Ketus, are you okay? You're poisoned, by graveroot. Were you messing with that, or anything?" — Tex
+>
 > "No, certainly not. I don't have need for such a poison in my office." — Ketus
 
 A perception sweep of the office — Shade's 17, carried past a DC of 20 by the 4 his own guidance added — turned up faint dirt smudges on an unlocked windowsill, tracking in from outside and back out again: evidence of an intruder slight enough to leave almost nothing behind. Ketus, restored, worked *dispel magic* on both Sila and Rem in turn, curing the same mental obliviation that had taken Elar — but Tex's follow-up Religion check (an 18, boosted by Shade's guidance, well clear of the DC) read the condition correctly as a mortal curse, not demon work. Something — someone — robed, had been grabbing townsfolk right off the street.
@@ -76,6 +81,7 @@ Shade's nose — or whatever a wood-grained Peace Forged uses for one — picked
 Inside, an elderly couple sat over their soup, apparently oblivious to three armed strangers at the door. What followed was less an interrogation than an accident. Tex opened by instructing them not to resist; the old woman, taking him for a government man come about the farm she was not selling, set about him with her cane without pause; and when the old man asked whether someone was there, Tex answered that it was Billy, his best friend. Billy, it turned out, is the name of the couple's son. Tex stayed in the part regardless, pleading as "Billy" for help against "the person in the robe" who was making him do something to the sheep.
 
 > "The person in the robe. They made me do it. Help me find them and stop them. I need your help, Dad. I need your help real bad." — Tex, as "Billy"
+>
 > "Maybe I was the person resisting the whole time." — Tex, recovering
 
 Rattled and increasingly certain they were upsetting a confused old couple for no good reason, the party withdrew to regroup — and to try something closer to their actual training.

@@ -13,9 +13,9 @@ beat: "introduction"
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-- **Taylor Ramsey** as Silas Fairbanks
-- **Justin Hale** as Bru (Felonias Bru)
-- **Ellis Taylor** as Olivia Cooper
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Justin Hale** as **[Bru](/player-characters/bru)** (Felonias Bru) — Goblin Artificer
+- **Ellis Taylor** as **[Olivia Cooper](/player-characters/olivia)** — Dwarf Paladin, retired detective
 
 *DM: Christopher "Topher" Hooper*
 

@@ -284,6 +284,22 @@ generation it:
 - **unwraps dead internal links**, keeping the label. A generated link to a
   page nobody had written (`/npcs/scarlet/`) once failed `npm run build` and
   blocked a deploy
+- **writes `Players Present` one way** — `- **Player** as **Character** —
+  Class`, the documented form. The model decides who attended; the form had
+  been written five different ways between Sessions 58 and 71 (bold or not,
+  linked or not, `Player (Character)`, and twice as a sentence, which the
+  stats page cannot read). A character is linked to their page and, when the
+  line says nothing after the name, given the class at the start of their
+  roster row's Notes cell, or the `class` of their entry in
+  `data/side-arcs.json`. The DM's line, an absence and any other remark are
+  left as written
+- **spaces the top of the page** — a blank line between the date line, the
+  byline and any italic line under it. Markdown joins adjacent lines, so all
+  three had been printing as one run-on line. The byline is spaced again
+  after the generator stamps it in
+- **gives each quotation its own paragraph** — two quotations on adjacent
+  `> ` lines print run together; a bare `>` goes between them. Editorial
+  notes are never touched
 - **validates what is left** — frontmatter keys, leftover template
   placeholders, the `Players Present` and `Plot Events` sections (interludes
   are exempt; they have their own shape), and a plausible body length

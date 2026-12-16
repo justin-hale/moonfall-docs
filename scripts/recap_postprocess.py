@@ -30,6 +30,7 @@ so every row `/fix-notes` adds to the Known Transcription Errors table
 immunises future recaps against that mistake automatically.
 """
 
+import json
 import re
 from datetime import datetime
 from pathlib import Path
@@ -341,6 +342,227 @@ def repair_internal_links(text, docs_dir):
 
 
 # --------------------------------------------------------------------------- #
+#  Layout                                                                      #
+# --------------------------------------------------------------------------- #
+
+# A whole line in italics (not bold, not bold-italic): the byline, and the
+# line a persona sometimes adds under it.
+ITALIC_LINE_RE = re.compile(r"^\*(?!\*)[^\n]*[^*\n]\*[ \t]*$")
+
+# A blockquote line that opens a quotation.
+QUOTE_START_RE = re.compile(r'^>[ \t]*["“]')
+
+
+def space_masthead(text):
+    """Put a blank line between the date line, the byline and any italic
+    line under it.
+
+    Markdown joins consecutive lines into one paragraph, so a recap whose
+    byline sat directly under the date printed both on one line: "December 11,
+    2026 The masthead declines to state who compiled this account. No
+    signature graces this page."
+    """
+    match = DATE_HEADER_RE.search(text)
+    if not match or not text.startswith("\n", match.end()):
+        return text, []
+    rest = text[match.end() + 1:]
+    heading = re.search(r"^#{1,6} ", rest, re.M)
+    if not heading:
+        return text, []
+    out, previous, added = [], "date", 0
+    for line in rest[:heading.start()].split("\n"):
+        if ITALIC_LINE_RE.match(line):
+            if previous in ("date", "italic"):
+                out.append("")
+                added += 1
+            previous = "italic"
+        elif line.strip():
+            previous = "other"
+        else:
+            previous = None
+        out.append(line)
+    if not added:
+        return text, []
+    return (text[:match.end() + 1] + "\n".join(out) + rest[heading.start():],
+            ["date line and byline given their own lines"])
+
+
+def separate_quotations(text):
+    """Give each quotation in a run of blockquote lines its own paragraph.
+
+    Two quotations on consecutive "> " lines are one paragraph to Markdown
+    and print run together on one line. A bare ">" between them keeps them in
+    the same block as separate paragraphs.
+    """
+    out, added = [], 0
+    for line in text.split("\n"):
+        if out and QUOTE_START_RE.match(line) and out[-1].startswith(">") and out[-1].strip() != ">":
+            out.append(">")
+            added += 1
+        out.append(line)
+    if not added:
+        return text, []
+    return "\n".join(out), [f"{added} quotation(s) given a paragraph of their own"]
+
+
+_SMALL_WORDS = {"of", "the", "and", "a", "an", "in"}
+_DM_RE = re.compile(r"^(?:the\s+|guest\s+)*(?:dm|gm|dungeon master|game master)$", re.I)
+
+
+def _class_text(notes):
+    """The class a roster row gives, in the form the recaps print it.
+
+    The Notes cell begins with it: "Goblin artificer. ALWAYS "Bru", NEVER
+    "Brew"" gives "Goblin Artificer", and "Halfling rogue/sorcerer, band
+    manager" gives "Halfling Rogue/Sorcerer, band manager".
+    """
+    about = re.split(r"\.(?:\s|$)", notes.strip(), maxsplit=1)[0].strip()
+    if not about:
+        return None
+    head, comma, rest = about.partition(",")
+    head = re.sub(r"[A-Za-z']+",
+                  lambda m: m.group(0) if m.group(0) in _SMALL_WORDS
+                  else m.group(0)[:1].upper() + m.group(0)[1:], head)
+    return head + comma + rest
+
+
+def _roster(kb_path, docs_dir):
+    """{lower-case character name: (link or None, class or None)} for the
+    regular player characters and the cast of every side arc."""
+    roster = {}
+    kb_path, docs_dir = Path(kb_path), Path(docs_dir)
+    try:
+        kb_text = kb_path.read_text(encoding="utf-8")
+    except OSError:
+        kb_text = ""
+    for cells in _table_rows(kb_text, "Player Characters (Active)"):
+        if len(cells) < 6 or not cells[0]:
+            continue
+        stem = cells[4].strip().removesuffix(".md")
+        page = docs_dir / "player-characters" / f"{stem}.md"
+        link = f"/player-characters/{stem}" if stem and page.exists() else None
+        about = _class_text(cells[5])
+        # "Bru (Felonias Bru)" answers to "Bru", "Felonias Bru" and "Felonias".
+        for part in re.split(r"[()]", cells[0]):
+            part = part.strip()
+            if part:
+                roster.setdefault(part.lower(), (link, about))
+                roster.setdefault(part.split()[0].lower(), (link, about))
+    try:
+        arcs = json.loads((kb_path.parent / "side-arcs.json").read_text(encoding="utf-8")).get("arcs", [])
+    except (OSError, json.JSONDecodeError):
+        arcs = []
+    for arc in arcs:
+        for member in arc.get("cast", []):
+            name = str(member.get("character") or "").strip()
+            if not name:
+                continue
+            # A side-arc character's page: the one the cast names, or a page
+            # of their own among the player characters once one exists.
+            link = str(member.get("page") or f"/player-characters/{name.lower().replace(' ', '-')}")
+            if not (docs_dir / f"{link.strip('/')}.md").exists():
+                link = None
+            roster.setdefault(name.lower(), (link, member.get("class") or None))
+    return roster
+
+
+def _plain(text):
+    """Drop bold and italic markers; keep links."""
+    return re.sub(r"\*+", "", text).strip()
+
+
+# "Taylor Ramsey (Silas Fairbanks)": one item of an attendance list written
+# as a sentence.
+_PAIR = r"[A-Z][^(),.;:\n]*?\s*\([^()\n]+\)"
+_PAIR_LIST_RE = re.compile(rf"^({_PAIR}(?:(?:,\s*(?:and\s+)?|\s+and\s+){_PAIR})*)\.(?:[ \t]+|$)")
+
+
+def _attendance_line(body, roster):
+    """One "who played whom" line in the standard form, or None when *body*
+    (a bullet's text) is something else."""
+    as_form = re.match(r"^(?P<player>.+?)\s+as\s+(?P<rest>.+)$", body)
+    paren_form = re.match(r"^(?P<player>[^()]+?)\s*\((?P<character>[^()]+)\)\s*$", body)
+    if as_form:
+        player, rest = _plain(as_form.group("player")), as_form.group("rest").strip()
+        # The character's name runs to the first dash, comma or bracket that
+        # is not part of a link.
+        name = re.match(r"^(\*{0,2}\[[^\]]+\]\([^)]*\)\*{0,2}|[^—–(,]+?)(?=\s+[—–-]\s+|\s*\(|,|$)", rest)
+        if not name:
+            return None
+        character, tail = _plain(name.group(1)), rest[name.end():].strip()
+    elif paren_form:
+        player, character, tail = _plain(paren_form.group("player")), _plain(paren_form.group("character")), ""
+    else:
+        return None
+    bare = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", character)
+    # The DM's line, and anything where the "player" is a clause, not a name.
+    if not player or not bare or _DM_RE.match(bare) \
+            or len(player.split()) > 5 or re.search(r"[,.;:]", player):
+        return None
+    link, about = roster.get(bare.lower(), (None, None))
+    shown = f"[{bare}]({link})" if link and "](" not in character else character
+    note = ""
+    aside = re.match(r"^(\([^()]*\))\s*(.*)$", tail)
+    if aside:
+        note, tail = f" {aside.group(1)}", aside.group(2).strip()
+    tail = re.sub(r"^[—–,-]\s*", "", tail).strip() or about or ""
+    return f"- **{player}** as **{shown}**{note}" + (f" — {tail}" if tail else "")
+
+
+def format_players_present(text, kb_path, docs_dir):
+    """Write each "who played whom" line of Players Present one way:
+
+        - **Player** as **Character** — Class
+
+    The model decides who attended; this decides the form, which was written
+    five different ways between Sessions 58 and 71. A character is linked to
+    their page and, when the line says nothing after the name, given the
+    class the Knowledge Base (or the side arc's cast) records. A list written
+    as a sentence ("Taylor Ramsey (Silas Fairbanks), Justin Hale (Bru).") is
+    made into bullets, and whatever followed it stays as a paragraph below.
+    A line that is not "player as character" (the DM's line, an absence, a
+    remark) is left as written.
+    """
+    heading = ATTENDANCE_HEADING_RE.search(text)
+    if not heading:
+        return text, []
+    lines = text[heading.end():].split("\n")
+    stop = next((i for i, line in enumerate(lines)
+                 if i and (line.strip().startswith("#") or line.strip() == "---")), len(lines))
+    roster = _roster(kb_path, docs_dir)
+    changed = 0
+
+    if not any(line.strip().startswith("- ") for line in lines[:stop]):
+        # No bullets: is the first paragraph a list written as a sentence?
+        first = next((i for i in range(1, stop) if lines[i].strip()), None)
+        listed = _PAIR_LIST_RE.match(lines[first].strip()) if first is not None else None
+        if listed:
+            bullets = []
+            for pair in re.findall(_PAIR, listed.group(1)):
+                player, character = re.match(r"^(.*?)\s*\(([^()]+)\)$", pair.strip()).groups()
+                player = re.sub(r"^and\s+", "", _plain(player))
+                bullets.append(f"- **{player}** (DM)" if _DM_RE.match(_plain(character))
+                               else _attendance_line(f"{player} ({character})", roster)
+                               or f"- {pair.strip()}")
+            rest = lines[first].strip()[listed.end():].strip()
+            lines[first:first + 1] = bullets + (["", rest] if rest else [])
+            changed = len(bullets)
+    else:
+        for index in range(stop):
+            stripped = lines[index].strip()
+            if not stripped.startswith("- "):
+                continue
+            rendered = _attendance_line(stripped[2:].strip(), roster)
+            if rendered and rendered != stripped:
+                lines[index] = rendered
+                changed += 1
+    if not changed:
+        return text, []
+    return (text[:heading.end()] + "\n".join(lines),
+            [f"Players Present: {changed} line(s) put in the standard form"])
+
+
+# --------------------------------------------------------------------------- #
 #  Validation                                                                  #
 # --------------------------------------------------------------------------- #
 
@@ -411,7 +633,13 @@ def postprocess_recap(text, transcript_date, podcast_link, kb_path, docs_dir,
     notes.extend(step_notes)
     text, step_notes = apply_name_corrections(text, load_name_corrections(kb_path))
     notes.extend(step_notes)
+    text, step_notes = format_players_present(text, kb_path, docs_dir)
+    notes.extend(step_notes)
     text, step_notes = repair_internal_links(text, docs_dir)
+    notes.extend(step_notes)
+    text, step_notes = space_masthead(text)
+    notes.extend(step_notes)
+    text, step_notes = separate_quotations(text)
     notes.extend(step_notes)
     problems = validate_recap(text, expected_date=transcript_date, is_interlude=is_interlude)
     return text, notes, problems

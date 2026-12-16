@@ -8,10 +8,15 @@ beat: "rising-tension"
 ---
 
 ***August 21, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-Taylor Ramsey (Silas Fairbanks), Justin Hale (Bru), Ali Leonard (Elspeth Cooper). Scarlet and Leliana Goldspring appeared as NPC participants throughout, voiced by the DM.
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Justin Hale** as **[Bru](/player-characters/bru)** — Goblin Artificer
+- **Ali Leonard** as **[Elspeth Cooper](/player-characters/elspeth)** — Dwarf Artificer/Gunslinger
+
+Scarlet and Leliana Goldspring appeared as NPC participants throughout, voiced by the DM.
 
 ## Plot Events
 
@@ -31,6 +36,7 @@ Keys freshly lifted from the overseer's office, the party pressed on up the fact
 Back in planning mode, Silas pitched a two-stage concept — crack the containment from outside, then drop the real payload onto the core — which Bru, not having built that containment himself, doubted could be blown open reliably. Bru settled instead on a **PZO electric crystal oscillator** as the timer for the device he would build, roughly two hours' work (a short rest). Talk of returning that night gave way, once word of the next day's shutdown surfaced, to a plan to come back tomorrow, when the factory floor would be empty of workers.
 
 > "If anyone knows how to ruin something that someone else put a lot of work into, it's you, Bru." — Silas
+>
 > "Anything that's even remotely like what Victor would do makes me think it's a bad idea." — Silas, on timer-based detonators
 
 The stakes were spelled out plainly: all three targets — factory, research facility, barracks — have to go up together, or the empire's response to any single strike will harden security across the board before the others can be hit.
@@ -39,11 +45,13 @@ The stakes were spelled out plainly: all three targets — factory, research fac
 While the ceiling-and-shadows contingent worked the furnace angle, Elspeth did what Elspeth does best and worst simultaneously: she made friends. Cassandra (whose birthday it happened to be), Gracie, and a knot of other floor workers pulled her into their orbit, and by the end of the shift she'd agreed to a lakeside birthday picnic the following morning — the same morning the factory is due for a 24-hour retooling shutdown, during which, the party overheard via an administrator's speaking-stone call, management plans to fire the entire floor crew as unsuited to the new production line.
 
 > "I've never been to Eldoran before. These are my people." — Elspeth Cooper
+>
 > "Why is it so much easier to make friends in Eldoran?" — Elspeth Cooper
 
 Back at the meatloaf distraction cart, Leliana — voice sharp enough to suggest Helisanna had the wheel — closed out service, and the administrator sent the fed workers back to their stations:
 
 > "That's all we got for the evening." — Leliana
+>
 > "Get back to work, you lazy grits." — The administrator
 
 The scene, and the discomfort it stirred among the party about befriending people employed by the regime's war machine, didn't resolve cleanly. It rarely does.

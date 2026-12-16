@@ -8,13 +8,15 @@ beat: "contested-masthead"
 ---
 
 ***December 11, 2026***
+
 *The masthead declines to state who compiled this account.*
+
 *No signature graces this page. Both parties claim it through gritted teeth.*
 
 ## Players Present
-- Christopher "Topher" Hooper as Tex (Texas Instrument 87)
-- Justin Hale as Shade
-- Luke Neverisky as Ward
+- **Christopher "Topher" Hooper** as **Tex** (Texas Instrument 87) — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **Shade** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **Ward** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey continued as Dungeon Master for the H.I.D.E. side arc, picking up directly from Session 70's cliffhanger: a robed figure fleeing into the treeline after the ambush at Willow Branch farm.*
 
@@ -61,6 +63,7 @@ Following Ward's bearing, the party pushed on through the night (a Survival chec
 A trio of Wisdom saves determined the opening move: three of the robed men cast at once, and Tex alone failed his and was paralyzed before the fight even began.
 
 > "I can't believe we didn't let him kill himself, in hindsight. And that's the last NPC we leave alive." — Tex
+>
 > "We really should have killed him. Hide protocol gets an extra step: kill witnesses." — Ward
 
 ### Boss Fight at the Portal
@@ -96,8 +99,11 @@ With the fight won and the portal still glowing behind them, a small crow-like c
 The first attempt split the trio: Shade danced a 26, while Ward burned his last point of inspiration and still rolled an 8, and Tex matched him. But Shade's turn — clean, graceful, and utterly committed — visibly moved the other two, and the DM allowed them a reroll with advantage on the strength of it. Ward (a natural 20) and Tex (22) both came through on the second try, closing with a shared spotlight moment as the portal's ember glow guttered and sealed shut for good.
 
 > "It's our time to shine." — Tex
+>
 > "Maybe something's been awakened in you guys." — the DM
+>
 > "I sure hope this doesn't awaken anything in me." — Shade
+>
 > "Too late. I think it already did. It's been in you the whole time." — Ward
 
 ## Notable Character Moments

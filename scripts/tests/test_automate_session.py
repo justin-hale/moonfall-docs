@@ -586,6 +586,26 @@ def test_a_dry_run_writes_a_draft_and_changes_nothing_else(automation, dry_run_p
     assert "hits for twenty-two." in dry_run_project["user"]
 
 
+def test_a_stamped_byline_is_kept_apart_from_the_line_under_it(automation, dry_run_project, monkeypatch):
+    """The writer left the byline out and put an italic line of its own under
+    the date. The generator stamps the byline in above that line, and Markdown
+    would print the two as one paragraph."""
+    automation.check_recap = False
+    persona = {"author_name": "Vellum", "beat_id": "arrival", "byline": "Compiled by Vellum"}
+    monkeypatch.setattr(automation, "resolve_publication_context", lambda *a, **k: persona)
+    monkeypatch.setattr(automation, "_build_persona_section", lambda ctx: "")
+    answer = automation._call_model
+    monkeypatch.setattr(automation, "_call_model", lambda *a, **k: answer(*a, **k).replace(
+        "***December 11, 2026***\n", "***December 11, 2026***\n*A line the writer added.*\n"))
+
+    written = automation.dry_run(71, label="byline", out_dir=automation.project_root / "dry-runs")
+
+    text = written.read_text(encoding="utf-8")
+    assert ("***December 11, 2026***\n\n*Compiled by Vellum*\n\n*A line the writer added.*\n\n"
+            "## Players Present") in text
+    assert 'author: "Vellum"' in text
+
+
 def test_a_dry_run_can_use_another_model_and_the_published_transcript(automation, dry_run_project):
     import json
     automation.generation_model = "claude-opus-5-5"
