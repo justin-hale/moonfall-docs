@@ -155,6 +155,10 @@ commit (on main for the first two):
 Edit the `note` field so the commit is not empty. None of these files is state:
 the workflows read them only on the push that changed them.
 
+
+### Claude API credentials
+`scripts/claude_client.py` builds the API client for every script. In GitHub Actions it uses workload identity federation when `.github/claude-federation.json` holds the rule's ids (no stored key; billed to the account that owns the rule), and the `ANTHROPIC_API_KEY` secret otherwise. The ids are not secrets and are committed. Setup and troubleshooting: `.github/claude-federation.md`. A workflow that calls Claude needs `permissions: id-token: write`.
+
 ## Commands
 - `/fix-notes <page URL or session number> — <what is wrong>` - Correct a published recap (see above)
 - `python scripts/comic_scene.py <session> [--scene "Heading"]` - Draw a scene as a comic page and embed it under that heading in the recap (or run the **Draw Comic** workflow, which opens a PR). Comic text is lettered in code, never by the image model

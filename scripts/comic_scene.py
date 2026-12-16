@@ -47,6 +47,7 @@ from pydantic import BaseModel, Field
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import recap_postprocess as rp  # noqa: E402
+from claude_client import make_client  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SESSIONS_DIR = ROOT / "docs" / "sessions"
@@ -212,7 +213,7 @@ def write_script(recap_text, transcript_text, sheets, scene=None):
         f"<transcript>\n{transcript_text}\n</transcript>\n\n{ask}"
     )
 
-    client = anthropic.Anthropic()
+    client = make_client()
     response = client.beta.messages.parse(
         model=SCRIPT_MODEL,
         max_tokens=16000,
