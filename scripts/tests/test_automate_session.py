@@ -808,8 +808,11 @@ def test_the_checkers_corrections_are_applied_and_recorded(automation, dry_run_p
     meta = json.loads((out / "session-71.checked.json").read_text(encoding="utf-8"))
     assert meta["check_model"] == auto.CHECK_MODEL and meta["check_effort"] == auto.CHECK_EFFORT
     assert meta["check"] == {"ran": True, "error": "", "applied": 1, "could_not_apply": 0,
-                             "repaired": False, "by_kind": {"number": 1}}
-    assert "check_record" not in meta  # the record is its own file
+                             "repaired": False, "by_kind": {"number": 1},
+                             "quotes_flagged_before": 0, "quotes_flagged_after": 0}
+    # The record and the writer's own draft are files of their own.
+    assert "check_record" not in meta and "unchecked_draft" not in meta
+    assert "It went well." in (out / "session-71.checked.unchecked.md").read_text(encoding="utf-8")
     record = (out / "session-71.checked.check.md").read_text(encoding="utf-8")
     assert "**Was:** It went well." in record and "**Now:** It went badly." in record
     assert "hits for twenty-two." in record
@@ -1037,3 +1040,24 @@ def test_the_local_cli_is_not_given_api_only_settings(automation, monkeypatch):
     assert automation._call_model("claude-opus-5-5", "S", [], effort="high", json_schema={"type": "object"},
                                   timeout=5) == "ok"
     assert seen["args"] == ("claude-opus-5-5", 5)
+
+
+# --------------------------------------------------------------------------- #
+#  A recap wrapped in a code fence                                             #
+# --------------------------------------------------------------------------- #
+
+@pytest.mark.parametrize("wrapped", [
+    "```markdown\n---\ntitle: x\n---\n\nBody.\n```",
+    "```markdown\n---\ntitle: x\n---\n\nBody.\n```\n",
+    "```\n---\ntitle: x\n---\n\nBody.\n```",
+    # Opened and never closed: one draft in eight of the first dry runs.
+    "```markdown\n---\ntitle: x\n---\n\nBody.\n",
+    "\n```markdown\n---\ntitle: x\n---\n\nBody.",
+])
+def test_a_code_fence_around_the_recap_is_removed(wrapped):
+    assert auto.SessionAutomation._strip_code_fence(wrapped) == "---\ntitle: x\n---\n\nBody.\n"
+
+
+def test_a_recap_with_no_fence_is_left_alone():
+    recap = "---\ntitle: x\n---\n\nBody with a block:\n\n```\ncode\n```\n"
+    assert auto.SessionAutomation._strip_code_fence(recap) == recap

@@ -382,7 +382,11 @@ def expected_speaker(who, characters, dm_speakers):
     head = re.sub(r"^(the|a|an)\s+", "", head)
     if not head:
         return set(), "unknown"
-    for candidate in (head, head.split()[0]):
+    # "Prince Ward", "a raging Shade": a title or a description in front of
+    # the name. Cut "Ward to the old man" down to who is speaking first.
+    head = re.split(r"\s+(?:to|at|on|about|after|before|when|while|as)\s+", head)[0]
+    words = head.split()
+    for candidate in (head, words[0], words[-1]):
         if candidate in characters:
             return {characters[candidate]}, "pc"
     if head in ("party", "table", "everyone", "all", "group", "players"):

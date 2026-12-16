@@ -239,8 +239,9 @@ The request file names a set of runs, each a session and a label plus
 optional `model`, `rebuild_speaker_turns`, `tight_writing_rules`, `check`,
 `check_model`, `check_effort` and `context`. Results go to
 `dry-runs/<name>/`: the draft, a `.json` of run details (source, models,
-token counts, estimated cost, the quotation check's counts) and a `.check.md`
-record of the checking pass per run, a `summary.md` table, and `run.log`.
+token counts, estimated cost, the quotation check's counts), a `.check.md`
+record of the checking pass and the writer's draft before the check
+(`.unchecked.md`) per run, a `summary.md` table, and `run.log`.
 A run whose draft is already there is skipped. Every draft gets the quotation
 check, whether or not it had a checking pass, so setups can be compared.
 

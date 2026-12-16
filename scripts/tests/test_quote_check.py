@@ -344,3 +344,17 @@ def test_the_report_lists_problems_with_where_the_words_were_said():
     assert report.count("- line") == 1
     assert "**wrong speaker** at 00:01:08" in report and "said by Christopher Hooper" in report
     assert qc.summarize(findings) == {"wrong_speaker": 1, "ok": 1, "out_of_order": 0}
+
+
+def test_a_title_or_description_before_a_name_still_names_the_character():
+    characters = {"ward": "Luke Neverisky", "shade": "Justin Hale", "tex": "Christopher Hooper"}
+    dm = {"Tyram"}
+    # The first dry runs credited a line to "Prince Ward"; it was read as an
+    # NPC, and the player's own line was flagged as the wrong speaker.
+    assert qc.expected_speaker("Prince Ward, knighting an eight-year-old", characters, dm) == (
+        {"Luke Neverisky"}, "pc")
+    assert qc.expected_speaker("a raging Shade", characters, dm) == ({"Justin Hale"}, "pc")
+    assert qc.expected_speaker("Tex to the old man", characters, dm) == ({"Christopher Hooper"}, "pc")
+    # An NPC is still the DM's, whoever they are talking to.
+    assert qc.expected_speaker("the old man to Tex", characters, dm) == ({"Tyram"}, "dm")
+    assert qc.expected_speaker("Rava", characters, dm) == ({"Tyram"}, "dm")

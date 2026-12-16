@@ -1176,12 +1176,19 @@ Respond in this EXACT format (no other text):
     def _strip_code_fence(text):
         """Unwrap model output enclosed in a markdown code fence.
 
-        The local `claude` CLI backend sometimes wraps the entire recap in
-        ```markdown ... ```, which would ship a broken page and defeats
-        frontmatter detection in _apply_publication_metadata().
+        A model sometimes wraps the entire recap in ```markdown ... ```,
+        which would ship a broken page and defeats frontmatter detection.
+        The fence is not always closed: one draft in eight of the first dry
+        runs opened with ```markdown and never closed it, which failed
+        validation ("no YAML frontmatter block") and would have failed a
+        publishing run. So an opening fence line is dropped whether or not a
+        closing one follows, and a closing fence at the very end goes too.
         """
-        m = re.match(r"^\s*```[\w-]*\n(.*?)\n?```\s*$", text, re.S)
-        return m.group(1) + "\n" if m else text
+        opened = re.match(r"^\s*```[\w-]*[ \t]*\n", text)
+        if not opened:
+            return text
+        body = re.sub(r"\n```[ \t]*\s*$", "", text[opened.end():])
+        return body.rstrip("\n") + "\n"
 
     def _apply_publication_metadata(self, recap_text, persona_ctx):
         """Deterministically stamp persona metadata onto a generated recap.
@@ -1429,6 +1436,7 @@ Respond in this EXACT format (no other text):
         # before the guardrails so the deterministic repairs have the last
         # word over anything the checker wrote.
         check = None
+        unchecked = recap_text
         if self.check_recap:
             check = self.check_draft(recap_text, transcript_path, captions_path, own_filename[:-3],
                                      timeout_minutes=max(timeout_minutes, 15))
@@ -1447,7 +1455,11 @@ Respond in this EXACT format (no other text):
                 "repaired": check.repaired,
                 "by_kind": {kind: sum(1 for e in check.applied if e["category"] == kind)
                             for kind in sorted({e["category"] for e in check.applied})},
+                "quotes_flagged_before": sum(1 for f in check.quotes_before if f.is_problem),
+                "quotes_flagged_after": len(check.quote_problems),
             },
+            # The writer's draft as it stood before the check (dry runs keep it).
+            "unchecked_draft": unchecked if check is not None else None,
             "check_record": None if check is None else recap_check.format_record(
                 own_filename[:-3], check),
             "source": source,
@@ -1582,6 +1594,10 @@ Respond in this EXACT format (no other text):
             record = details.pop("check_record", None)
             if record:
                 (out_dir / f"{stem}.{label}.check.md").write_text(record, encoding="utf-8")
+            # Kept so the writer and the checker can be judged separately.
+            unchecked = details.pop("unchecked_draft", None)
+            if unchecked:
+                (out_dir / f"{stem}.{label}.unchecked.md").write_text(unchecked, encoding="utf-8")
             # The quotation check costs nothing, so every draft gets one,
             # checked or not: it is how one setup is compared with another.
             try:
