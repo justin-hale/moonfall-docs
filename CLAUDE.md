@@ -33,6 +33,7 @@ sessions 58 and 59, fabricated podcast URLs, "Brew" for Bru). Details in
 - **podcastlink** is retired — the campaign no longer publishes a podcast, so the key is stripped from every new recap. Older recaps keep the links they already have, even if regenerated.
 - The name rules below are enforced from the tables in `data/campaign-kb.md`, not just requested in the prompt — so a row added by `/fix-notes` protects every future recap.
 - Links to pages that do not exist are unwrapped to plain text.
+- The layout is fixed in code, not asked of the model: each `Players Present` line is written `- **Player** as **Character** — Class` (linked, with the class from the roster's Notes cell or from `class` in `data/side-arcs.json`), the date line, byline and any italic line under it each get a line of their own, and quotations on adjacent `> ` lines are given a paragraph each.
 - A recap missing its frontmatter, its `Players Present`/`Plot Events` sections, or still holding template placeholders **fails the run** instead of publishing.
 
 ## What the Recap Model Reads

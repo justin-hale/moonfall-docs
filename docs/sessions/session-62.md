@@ -8,10 +8,15 @@ beat: "rising-tension"
 ---
 
 ***September 18, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-Taylor Ramsey (Silas Fairbanks), Ali Leonard (Elspeth Cooper), Luke Neverisky (Leliana Goldspring). Justin Hale (Bru), Ellis Taylor (Olivia Cooper), and Zack (Ohma Kapua) were absent; Bru and Olivia remained off-page, the one building bombs and the other asleep. Scarlet, George, Finnegan, and Fredo Boggins all appeared as DM-voiced NPCs throughout.
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Ali Leonard** as **[Elspeth Cooper](/player-characters/elspeth)** — Dwarf Artificer/Gunslinger
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** — Bard (College of Glamour)
+
+Justin Hale (Bru), Ellis Taylor (Olivia Cooper), and Zack (Ohma Kapua) were absent; Bru and Olivia remained off-page, the one building bombs and the other asleep. Scarlet, George, Finnegan, and Fredo Boggins all appeared as DM-voiced NPCs throughout.
 
 ## Plot Events
 

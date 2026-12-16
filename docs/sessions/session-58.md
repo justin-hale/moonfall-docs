@@ -9,6 +9,7 @@ beat: "introduction"
 ---
 
 ***July 24, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present

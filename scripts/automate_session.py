@@ -58,6 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from recap_postprocess import (  # noqa: E402  (local module)
     get_frontmatter_value,
     postprocess_recap,
+    space_masthead,
 )
 import quote_check  # noqa: E402  (local module)
 import recap_check  # noqa: E402  (local module)
@@ -857,7 +858,7 @@ TRANSCRIPT CHUNK:
             style_caveat = ("\nThese show structure, section order, and factual style ONLY. "
                             "Their narrative voice may belong to a different author — the "
                             "Author Persona section below OVERRIDES the exemplar voice.\n")
-            byline_format_item = "3. Byline line immediately after the date header (exact text given in the Author Persona section)\n"
+            byline_format_item = "3. Byline on a line of its own, with a blank line between it and the date header (exact text given in the Author Persona section)\n"
             format_offset = 1
             editorial_format_item = "\n9. Editorial notes as specified in the Author Persona section"
             persona_section = self._build_persona_section(persona_ctx)
@@ -878,7 +879,7 @@ Write a comprehensive session recap based on a transcript of the session. The re
 Follow this exact structure:
 1. YAML frontmatter with title, date, description, summary (no other keys)
 2. Date header (e.g. ***July 17, 2026***)
-{byline_format_item}{3 + format_offset}. Players Present section
+{byline_format_item}{3 + format_offset}. Players Present section: one bullet for each player who took part, written "- Player Name as Character Name", and one for whoever ran the game, written "- Player Name (DM)". Anything else about attendance (an absence, a guest DM, an NPC riding along) goes in one italic line under the list. Formatting, links and classes are added afterwards
 {4 + format_offset}. Plot Events section with ### subheadings
 {5 + format_offset}. Notable Character Moments section
 {6 + format_offset}. Themes section
@@ -935,7 +936,7 @@ Voice: {ctx['author_voice']}
 {co_author_block}
 STORYLINE BEAT ({ctx['beat_id']}): {ctx['directive']}
 {crush_block}
-BYLINE: the line immediately after the ***Date*** line must be exactly:
+BYLINE: after the ***Date*** line leave a blank line, then a line that is exactly:
 *{ctx['byline']}*
 
 EDITORIAL NOTES CONVENTION: {ctx['editorial_notes'] or 'None this session.'}
@@ -1445,6 +1446,9 @@ Respond in this EXACT format (no other text):
         recap_text, problems = self._apply_generation_guardrails(
             recap_text, transcript_date, podcast_link, is_interlude=is_interlude)
         recap_text = self._apply_publication_metadata(recap_text, persona_ctx)
+        # The byline may only just have been stamped in: Markdown would join
+        # it to an italic line directly under it.
+        recap_text, _ = space_masthead(recap_text)
 
         details = {
             "check": None if check is None else {

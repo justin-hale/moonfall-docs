@@ -8,12 +8,13 @@ beat: "contested-masthead"
 ---
 
 ***November 20, 2026***
+
 *By Peregrine Alderquill, Chronicler-at-Large*
 
 ## Players Present
-- Christopher "Topher" Hooper as Tex
-- Justin Hale as Shade
-- Luke Neverisky as Ward
+- **Christopher "Topher" Hooper** as **Tex** — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **Shade** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **Ward** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey served as Dungeon Master, voicing Princess Valandis and the whole of Moon Reach's supporting cast. Ellis Taylor, Ali Leonard and Zack were absent for this session-zero outing — the table left the door open for Ali to rejoin should the new arc run long, which, this correspondent is assured by two centuries of institutional memory, it always does.*
 

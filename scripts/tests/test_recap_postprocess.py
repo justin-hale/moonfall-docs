@@ -10,6 +10,7 @@ hand-written repair commit afterwards. Every case below is drawn from one of
 those.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -347,7 +348,9 @@ def test_postprocess_recap_repairs_the_session_59_failures(kb_path, docs_dir):
     assert "***August 14, 2026***" in fixed
     assert "Brew" not in fixed and "Tyram" not in fixed
     assert "](/npcs/scarlet" not in fixed and "Scarlet watched." in fixed
-    assert len(notes) == 6
+    assert "- **Taylor Ramsey** as **Silas Fairbanks** — Rogue" in fixed
+    assert "Players Present: 1 line(s) put in the standard form" in notes
+    assert len(notes) == 7
 
 
 def test_postprocess_recap_is_idempotent(kb_path, docs_dir):
@@ -367,3 +370,210 @@ def test_repair_internal_links_leaves_non_docs_pages_alone(docs_dir):
     """/stats is a React page under src/pages, not a doc."""
     text = "[the dashboard](/stats)"
     assert rp.repair_internal_links(text, docs_dir)[0] == text
+
+
+# --------------------------------------------------------------------------- #
+#  Layout                                                                      #
+# --------------------------------------------------------------------------- #
+
+def _page(masthead, attendance="- **Taylor Ramsey** as **Silas Fairbanks** — Rogue"):
+    return ("---\ntitle: \"71: Spine Rip\"\ndate: 2026-12-11\ndescription: \"A fight.\"\nsummary: \"A fight.\"\n---\n\n"
+            f"{masthead}\n\n## Players Present\n{attendance}\n\n## Plot Events\n\n### One\nText.\n")
+
+
+def test_the_byline_gets_a_line_of_its_own():
+    """Markdown joins adjacent lines, so the date and the byline printed as
+    one run-on line on every recap from Session 58 on."""
+    text = _page("***December 11, 2026***\n*Compiled by Vellum, Archival Construct*")
+    fixed, notes = rp.space_masthead(text)
+    assert "***December 11, 2026***\n\n*Compiled by Vellum, Archival Construct*\n\n## Players" in fixed
+    assert notes == ["date line and byline given their own lines"]
+
+
+def test_a_second_italic_line_under_the_byline_is_separated_too():
+    text = _page("***December 11, 2026***\n*The masthead declines to state who compiled this account.*\n"
+                 "*No signature graces this page.*")
+    fixed, _ = rp.space_masthead(text)
+    assert ("***December 11, 2026***\n\n*The masthead declines to state who compiled this account.*\n\n"
+            "*No signature graces this page.*\n\n## Players") in fixed
+
+
+def test_a_byline_stamped_above_an_italic_line_is_separated_from_it():
+    """The generator inserts a missing byline with a blank line above it and
+    nothing below."""
+    text = _page("***December 11, 2026***\n\n*Compiled by Vellum*\n*A line the writer added.*")
+    fixed, _ = rp.space_masthead(text)
+    assert "*Compiled by Vellum*\n\n*A line the writer added.*" in fixed
+
+
+@pytest.mark.parametrize("masthead", [
+    "***December 11, 2026***",
+    "***December 11, 2026***\n\n*Compiled by Vellum*",
+    "***December 11, 2026***\n\n*Compiled by Vellum*\n\n*A second line.*",
+    "***December 11, 2026***\n**A bold line is not a byline.**",
+    "***December 11, 2026***\nPlain text under the date.",
+])
+def test_a_masthead_that_needs_nothing_is_left_alone(masthead):
+    text = _page(masthead)
+    assert rp.space_masthead(text) == (text, [])
+
+
+def test_space_masthead_needs_a_date_line_and_a_heading():
+    assert rp.space_masthead("*Just a line.*\n*And another.*\n") == ("*Just a line.*\n*And another.*\n", [])
+    no_heading = "***December 11, 2026***\n*Byline*\n"
+    assert rp.space_masthead(no_heading) == (no_heading, [])
+
+
+def test_space_masthead_touches_nothing_below_the_first_heading():
+    text = _page("***December 11, 2026***\n\n*Byline*") + "\n*An italic line.*\n*Another.*\n"
+    assert rp.space_masthead(text) == (text, [])
+
+
+def test_quotations_on_adjacent_lines_get_a_paragraph_each():
+    text = ('### A Scene\n\n> "It\'s our time to shine." — Tex\n> "Maybe something\'s been awakened." — the DM\n'
+            '> “Too late.” — Ward\n\nAfterwards.\n')
+    fixed, notes = rp.separate_quotations(text)
+    assert ('> "It\'s our time to shine." — Tex\n>\n> "Maybe something\'s been awakened." — the DM\n>\n'
+            '> “Too late.” — Ward\n\nAfterwards.') in fixed
+    assert notes == ["2 quotation(s) given a paragraph of their own"]
+    assert rp.separate_quotations(fixed) == (fixed, [])
+
+
+def test_a_quotation_that_runs_over_two_lines_is_not_split():
+    text = '> "A long quotation that the writer broke\n> across two lines." — Tex\n'
+    assert rp.separate_quotations(text) == (text, [])
+
+
+def test_an_editorial_note_is_never_split():
+    text = ('> *One notes the fondness for cataloguing.*\n> *It is noted without comment. — V.*\n\n'
+            '> "A quotation." — Tex\n> *A note directly under it. — P.A.*\n')
+    assert rp.separate_quotations(text) == (text, [])
+
+
+@pytest.fixture
+def cast_path(kb_path, docs_dir):
+    """A side arc beside the Knowledge Base, and a page for one of its cast."""
+    (kb_path.parent / "side-arcs.json").write_text(json.dumps({"arcs": [
+        {"id": "hide", "cast": [
+            {"character": "Tex", "player": "Topher", "class": "Peace Forged Monk (Open Hand)"},
+            {"character": "Shade", "player": "Justin Hale"},
+        ]},
+        {"id": "toyota-works", "sessions": ["session-67"], "cast": [
+            {"character": "Scarlet", "player": "Topher", "page": "/npcs/scarlet"},
+            {"character": "Ghost", "player": "Nobody", "page": "/npcs/no-such-page"},
+        ]},
+    ]}), encoding="utf-8")
+    (docs_dir / "npcs" / "scarlet.md").write_text("# Scarlet\n", encoding="utf-8")
+    return kb_path
+
+
+def _present(text):
+    return text.split("## Players Present\n", 1)[1].split("\n\n## Plot Events", 1)[0].split("\n")
+
+
+@pytest.mark.parametrize("written,expected", [
+    # The five ways the list was written between Sessions 58 and 71.
+    ("- **Justin Hale** as Bru (Felonias Bru)", "- **Justin Hale** as **[Bru](/player-characters/bru)** (Felonias Bru) — Artificer"),
+    ("- Justin Hale as Bru", "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer"),
+    ("- Justin Hale (Bru)", "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer"),
+    ("- **Justin Hale** as [Bru](/player-characters/bru) (undercover as \"Kid Sour Patch\")",
+     "- **Justin Hale** as **[Bru](/player-characters/bru)** (undercover as \"Kid Sour Patch\") — Artificer"),
+    ("- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer, bomb maker",
+     "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer, bomb maker"),
+    # What the line says after the name is kept, not replaced by the class.
+    ("- Justin Hale as Bru — walking his own trials", "- **Justin Hale** as **[Bru](/player-characters/bru)** — walking his own trials"),
+    ("- Justin Hale as Bru, the bomb maker", "- **Justin Hale** as **[Bru](/player-characters/bru)** — the bomb maker"),
+    # A character with no page is not linked; one with no class gets none.
+    ("- Taylor Ramsey as Silas Fairbanks", "- **Taylor Ramsey** as **Silas Fairbanks** — Rogue"),
+    ("- Taylor Ramsey as Silas", "- **Taylor Ramsey** as **Silas** — Rogue"),
+    ("- Somebody New as Zed", "- **Somebody New** as **Zed**"),
+    # The cast of a side arc.
+    ("- Christopher \"Topher\" Hooper as Tex (Texas Instrument 87)",
+     "- **Christopher \"Topher\" Hooper** as **Tex** (Texas Instrument 87) — Peace Forged Monk (Open Hand)"),
+    ("- Justin Hale as Shade", "- **Justin Hale** as **Shade**"),
+    ("- Christopher Hooper as Scarlet", "- **Christopher Hooper** as **[Scarlet](/npcs/scarlet)**"),
+    ("- Nobody as Ghost", "- **Nobody** as **Ghost**"),
+])
+def test_an_attendance_line_is_written_one_way(cast_path, docs_dir, written, expected):
+    fixed, notes = rp.format_players_present(_page("***December 11, 2026***", written), cast_path, docs_dir)
+    assert _present(fixed) == [expected]
+    assert notes == ([] if written == expected else ["Players Present: 1 line(s) put in the standard form"])
+    assert rp.format_players_present(fixed, cast_path, docs_dir) == (fixed, [])
+
+
+@pytest.mark.parametrize("line", [
+    "- **Christopher Hooper** (DM)",
+    "- Christopher \"Topher\" Hooper as Dungeon Master (voicing Scarlet and additional NPCs)",
+    "- Taylor Ramsey as the DM",
+    "- **Ohma Kapua** absent this session",
+    "- **Ellis Taylor** (Olivia Cooper) absent this session — Olivia rides along in the background",
+    "- Scarlet and Finnegan travelled with the party, each as an extra pair of hands.",
+    "*(Justin and Ali are away.)*",
+])
+def test_a_line_that_is_not_player_as_character_is_left_as_written(cast_path, docs_dir, line):
+    text = _page("***December 11, 2026***", "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer\n" + line)
+    assert rp.format_players_present(text, cast_path, docs_dir) == (text, [])
+
+
+def test_a_list_written_as_a_sentence_becomes_bullets(cast_path, docs_dir):
+    """Sessions 60 and 62 gave attendance as prose, which the stats page
+    cannot read."""
+    text = _page("***December 11, 2026***",
+                 "Taylor Ramsey (Silas Fairbanks), Justin Hale (Bru), and Topher (DM). "
+                 "Ellis Taylor (Olivia Cooper) was absent; Scarlet rode along.")
+    fixed, notes = rp.format_players_present(text, cast_path, docs_dir)
+    assert _present(fixed) == [
+        "- **Taylor Ramsey** as **Silas Fairbanks** — Rogue",
+        "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer",
+        "- **Topher** (DM)",
+        "",
+        "Ellis Taylor (Olivia Cooper) was absent; Scarlet rode along.",
+    ]
+    assert notes == ["Players Present: 3 line(s) put in the standard form"]
+    assert rp.format_players_present(fixed, cast_path, docs_dir) == (fixed, [])
+
+
+@pytest.mark.parametrize("prose", [
+    "The whole table was present, and Scarlet rode along.",
+    "Taylor Ramsey (Silas Fairbanks) and Justin Hale (Bru) were present.",
+    "Taylor Ramsey (Silas Fairbanks), Justin Hale as Bru.",
+])
+def test_prose_that_is_not_a_plain_list_is_left_alone(cast_path, docs_dir, prose):
+    text = _page("***December 11, 2026***", prose)
+    assert rp.format_players_present(text, cast_path, docs_dir) == (text, [])
+
+
+def test_format_players_present_needs_the_section_and_stops_at_its_end(cast_path, docs_dir):
+    assert rp.format_players_present("No such section.\n", cast_path, docs_dir) == ("No such section.\n", [])
+    text = _page("***December 11, 2026***") + "\n- Justin Hale as Bru\n"
+    assert rp.format_players_present(text, cast_path, docs_dir) == (text, [])
+
+
+def test_format_players_present_works_without_a_knowledge_base_or_a_cast(tmp_path, docs_dir):
+    text = _page("***December 11, 2026***", "- Justin Hale as Bru")
+    fixed, _ = rp.format_players_present(text, tmp_path / "missing.md", docs_dir)
+    assert _present(fixed) == ["- **Justin Hale** as **Bru**"]
+
+
+@pytest.mark.parametrize("notes,expected", [
+    ('Goblin artificer. ALWAYS "Bru", NEVER "Brew"', "Goblin Artificer"),
+    ("Halfling rogue/sorcerer, band manager", "Halfling Rogue/Sorcerer, band manager"),
+    ("Bard (College of Glamour). ALWAYS \"Leliana\"", "Bard (College of Glamour)"),
+    ("Tortle monk. Joined Session 26", "Tortle Monk"),
+    ("", None),
+])
+def test_the_class_comes_from_the_start_of_the_roster_note(notes, expected):
+    assert rp._class_text(notes) == expected
+
+
+def test_the_guardrails_fix_the_layout_and_are_idempotent(cast_path, docs_dir):
+    raw = _page("***December 11, 2026***\n*Compiled by Vellum*", "- Justin Hale (Bru)").replace(
+        "Text.", '> "One." — Bru\n> "Two." — Bru\n\n' + "Narrative filler. " * 40)
+    args = dict(transcript_date="2026-12-11", podcast_link="", kb_path=cast_path, docs_dir=docs_dir)
+    fixed, notes, problems = rp.postprocess_recap(raw, **args)
+    assert problems == []
+    assert "***December 11, 2026***\n\n*Compiled by Vellum*" in fixed
+    assert "- **Justin Hale** as **[Bru](/player-characters/bru)** — Artificer" in fixed
+    assert '> "One." — Bru\n>\n> "Two." — Bru' in fixed
+    assert len(notes) == 3
+    assert rp.postprocess_recap(fixed, **args) == (fixed, [], [])

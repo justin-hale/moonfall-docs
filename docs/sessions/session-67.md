@@ -8,14 +8,15 @@ beat: "contested-masthead"
 ---
 
 ***November 6, 2026***
+
 *By Peregrine Alderquill, Chronicler-at-Large*
 
 ## Players Present
 
-- **Taylor Ramsey** as [Silas](/player-characters/silas) (undercover as "Kid Sour Patch")
+- **Taylor Ramsey** as **[Silas](/player-characters/silas)** (undercover as "Kid Sour Patch") — Halfling Rogue/Sorcerer, band manager
 - **Justin Hale**, in the chronicler's chair for the evening as guest Dungeon Master, voicing [Bru](/player-characters/bru) as the episode's beating, panicked heart
 - **Christopher Hooper**, setting down the DM's quill to play [Scarlet](/npcs/scarlet) (undercover as "Dr. Sour Straw")
-- **Luke Neverisky** as [Leliana](/player-characters/leliana) (undercover as "Dr. Warhead")
+- **Luke Neverisky** as **[Leliana](/player-characters/leliana)** (undercover as "Dr. Warhead") — Bard (College of Glamour)
 
 *Absent this week: Ellis Taylor ([Olivia](/player-characters/olivia)), Ali Leonard ([Elspeth](/player-characters/elspeth)), and Zack ([Ohma](/player-characters/ohma)) did not appear.*
 

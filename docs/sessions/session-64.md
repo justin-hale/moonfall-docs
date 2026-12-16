@@ -8,13 +8,14 @@ beat: "the-vanishing"
 ---
 
 ***October 2, 2026***
+
 *Compiled by Vellum, Archival Construct of the Moonfall Chronicle*
 
 ## Players Present
-- Taylor Ramsey (Silas Fairbanks)
-- Ali Leonard (Elspeth Cooper)
-- Luke Neverisky (Leliana Goldspring)
-- Ellis Taylor (Olivia Cooper)
+- **Taylor Ramsey** as **[Silas Fairbanks](/player-characters/silas)** — Halfling Rogue/Sorcerer, band manager
+- **Ali Leonard** as **[Elspeth Cooper](/player-characters/elspeth)** — Dwarf Artificer/Gunslinger
+- **Luke Neverisky** as **[Leliana Goldspring](/player-characters/leliana)** — Bard (College of Glamour)
+- **Ellis Taylor** as **[Olivia Cooper](/player-characters/olivia)** — Dwarf Paladin, retired detective
 
 *Bru appeared throughout as an NPC voiced by the DM; Justin Hale did not join this session. Zack (Ohma Kapua) remained absent, as he has since Session 43.*
 
