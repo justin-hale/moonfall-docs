@@ -9581,9 +9581,17 @@
       "attendance_source": "transcript",
       "mentions": {
         "npcs": {
-          "Astro": 1
+          "Sila": 18,
+          "Ketus": 17,
+          "Thyra": 15,
+          "Elar": 9,
+          "Rava": 8,
+          "Astro": 1,
+          "Rem": 1,
+          "Win Highsong": 1
         },
         "locations": {
+          "Willow Branch": 2,
           "Moon Tear": 1
         },
         "pcs": {
@@ -9756,11 +9764,19 @@
       "attendance_source": "transcript",
       "mentions": {
         "npcs": {
+          "Eagle Boy": 6,
+          "Rava": 4,
+          "Sila": 3,
           "Iro": 2,
-          "Gary": 1
+          "Ketus": 2,
+          "Thyra": 2,
+          "Elar": 1,
+          "Gary": 1,
+          "Win Highsong": 1
         },
         "locations": {
-          "Moon Tear": 1
+          "Moon Tear": 1,
+          "Willow Branch": 1
         },
         "pcs": {
           "Ward": 30,
@@ -10102,12 +10118,18 @@
       "Chalk Rock": 35,
       "Captain Steel": 33,
       "Crowley": 21,
+      "Sila": 21,
+      "Ketus": 19,
       "Belspeth Booper": 17,
+      "Thyra": 17,
       "Bafael": 16,
       "Cassandra": 16,
       "Toothy": 15,
       "Dylan": 13,
+      "Rava": 12,
+      "Elar": 10,
       "Bon Bonnery": 9,
+      "Eagle Boy": 6,
       "April Bonal": 4,
       "Lady Corwin": 4,
       "Lark": 4,
@@ -10119,9 +10141,11 @@
       "Lord Bradicus": 2,
       "Private Jeffers Walaby": 2,
       "Tapper": 2,
+      "Win Highsong": 2,
       "Fredo Boggins": 1,
       "King Alvar": 1,
       "Madison Ali": 1,
+      "Rem": 1,
       "Steven Goldspring": 1
     },
     "top_locations": {
@@ -10132,6 +10156,7 @@
       "Eldoran": 5,
       "Milstrom": 3,
       "Moon Tear": 3,
+      "Willow Branch": 3,
       "Gold Road": 2,
       "Grimvar's Spine": 1
     },
