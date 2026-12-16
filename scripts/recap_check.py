@@ -104,6 +104,8 @@ Then check the Players Present list against who actually speaks in the transcrip
 
 Before you conclude that something was not said or did not happen, search the whole transcript for it, not only the scene where the draft puts it: the draft may have the right event in the wrong place.
 
+The draft was written with the campaign's running memory, which you do not have. A reference to an earlier session (who someone is, what happened before, where a symbol or a name was last seen) is not an invention just because this transcript does not contain it. Leave it, unless this transcript contradicts it. What you are checking is the account of this session.
+
 You are also given the result of an automatic check of the draft's quotations. Every quotation it flags must be dealt with: fix the words, fix the credit, move it, or remove it.
 
 ## What to return
