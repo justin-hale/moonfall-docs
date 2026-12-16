@@ -114,6 +114,78 @@ The chunk summaries survive only as a fallback:
 The log line `Source: full transcript` (or `Haiku chunk summaries`) says which
 one a recap was written from.
 
+### Whole Speaker Turns (`speaker_turns.py`)
+
+Meet's caption track is cut into fixed 4-second cues, and each cue names
+everyone heard in that window. One sentence is spread over several cues, and
+when two people talk at once their halves alternate. The cleaner emits cue by
+cue, so the published transcript of a caption session reads:
+
+```
+**Tyram:** He swings the halberd and
+**Luke Neverisky:** Wait, do I
+**Tyram:** hits for twenty-two.
+**Luke Neverisky:** get advantage?
+```
+
+In Sessions 70 and 71, 48% and 46% of the published blocks were three words or
+fewer, against 27% for the last session transcribed from Meet's Transcript
+document. The recaps written from them had numbers attached to the wrong blow
+and quotations assembled from two speakers, and each needed about two dozen
+corrections.
+
+`scripts/speaker_turns.py` puts each speaker's sentences back together: a
+turn runs on while the speaker is heard in consecutive cues (or one cue later,
+if they were mid-sentence), and a long turn closes at a sentence end after ten
+cues. Session 71 goes from 4,810 caption fragments to 1,240 turns and is 22%
+shorter. Nothing is added, dropped or reordered within a speaker: the rebuild
+is checked word for word against the captions on every run, and a mismatch
+falls back to the published transcript.
+
+Only what the recap model reads changes. The published transcript and the
+stats inputs (`docs/transcripts/*.md` and `*.json`) are still written by the
+cleaner, unchanged. An SRT converted from Meet's Transcript document already
+has one whole utterance per cue, so it is detected (no cue names two
+speakers) and left alone. The log line `Reading from:` says which the model
+was given.
+
+To make this possible the generator **keeps** each caption file as
+`data/captions/YYYY-MM-DD.srt` instead of deleting it. The published
+transcript cannot be turned back into turns, because it does not record which
+cue a fragment came from.
+
+### Dry Runs (`recap_dry_run.py`)
+
+A dry run regenerates a published session into `dry-runs/` and changes
+nothing else: not the recap, the campaign memory, the wiki, the stats or the
+queue, and nothing is posted. It is how a change to the generator, a prompt or
+a model is tried on a session whose mistakes are already known.
+
+```bash
+# One session, locally
+python scripts/automate_session.py --dry-run --session-number 71 --label turns
+
+# Everything listed in data/dry-run-request.json
+python scripts/recap_dry_run.py
+```
+
+The request file names a set of runs, each a session and a label plus
+optional `model`, `rebuild_speaker_turns` and `context`. Results go to
+`dry-runs/<name>/`: the draft and a `.json` of run details (source, models,
+token counts, estimated cost) per run, a `summary.md` table, and `run.log`.
+A run whose draft is already there is skipped.
+
+By default a session is regenerated from the campaign context **as it stood
+before that session was first written**, read from the parent of the commit
+that added its recap. Today's knowledge base and running memory would hand the
+model the answers: the correction log lists exactly what the first attempt got
+wrong.
+
+In GitHub Actions the **Recap Dry Run** workflow runs the request whenever
+`data/dry-run-request.json` changes on a branch other than `main`, and commits
+the results back to that branch. It never runs on `main`, so keep `runs` empty
+there. Every run is a billed model call.
+
 ### Generation Guardrails
 
 The model writes the whole recap file, frontmatter included — so it used to
@@ -201,6 +273,11 @@ The script generates:
 | `--no-clean` | Skip transcript cleaning (use existing transcript) |
 | `--no-generate` | Don't call the API (just save the prompt) |
 | `--timeout MIN` | API timeout in minutes (default: 10) |
+| `--dry-run` | Regenerate `--session-number` into `--out-dir` and change nothing else |
+| `--label NAME`, `--out-dir DIR`, `--transcript-date D` | (dry run) name of the attempt, where it goes, and the session date if the recap has none |
+| `--model ID` | Recap model to use instead of the default |
+| `--turns` / `--no-turns` | Give the recap model rebuilt speaker turns, or the published transcript |
+| `--context-root DIR` | Read the campaign context for the prompt from another checkout |
 | `--local` | Route model calls through the local `claude` CLI |
 | `-h, --help` | Show help message |
 

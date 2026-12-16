@@ -14,6 +14,8 @@ This script automates the workflow of creating session notes from transcript fil
 
 Usage:
     python automate_session.py [--session-number N] [--interlude] [--no-clean] [--no-generate] [--timeout MIN] [--local]
+    python automate_session.py --dry-run --session-number N [--label NAME] [--out-dir DIR]
+                               [--model ID] [--turns | --no-turns] [--context-root DIR]
 
 Arguments:
     --session-number N : Specify session number (default: auto-detect next number)
@@ -21,6 +23,16 @@ Arguments:
     --no-clean         : Skip transcript cleaning (use existing transcript)
     --no-generate      : Don't call the API (just save the prompt)
     --timeout MIN      : Timeout in minutes for API calls (default: 10)
+    --dry-run          : Regenerate --session-number into --out-dir (default
+                          dry-runs/) and change nothing else. See
+                          scripts/recap_dry_run.py for running several at once
+                          from a request file, which is what CI does.
+    --model ID         : Recap model to use instead of the default
+    --turns/--no-turns : Give the recap model speaker turns rebuilt from the
+                          captions (scripts/speaker_turns.py), or the published
+                          transcript as it is
+    --context-root DIR : Read the campaign context for the prompt from another
+                          checkout of this repository
     --local            : Route model calls through the local `claude` CLI, billed
                           against your Claude subscription (Pro/Max/Team), instead
                           of the metered Anthropic API. Intended for local runs;
@@ -33,6 +45,7 @@ import sys
 import subprocess
 import argparse
 import json
+import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -46,6 +59,7 @@ from recap_postprocess import (  # noqa: E402  (local module)
     get_frontmatter_value,
     postprocess_recap,
 )
+import speaker_turns  # noqa: E402  (local module)
 import wiki_update  # noqa: E402  (local module)
 
 try:
@@ -82,11 +96,29 @@ CHUNK_SIZE = 55_000        # Each chunk sent for summarisation (fallback path on
 MAX_DIRECT_CHARS = 450_000
 
 # Returned by run_automation() when no new .srt is waiting to be processed.
-# This is a no-op, not a failure: the generator consumes (deletes) each SRT it
-# processes, so an empty transcripts_raw/ is the normal resting state. A re-run
+# This is a no-op, not a failure: the generator takes each SRT it processes out
+# of the queue (it is kept under data/captions/), so an empty transcripts_raw/
+# is the normal resting state. A re-run
 # in that state has nothing to generate but must still exit 0, so the workflow
 # goes on to build and deploy whatever is already committed.
 NOTHING_TO_DO = "nothing-to-do"
+
+# Give the recap model whole speaker turns rebuilt from the caption cues
+# (scripts/speaker_turns.py) instead of the published transcript, which Meet's
+# caption track leaves as alternating half-sentences. Only what the model
+# reads changes: the published transcript and the stats inputs do not.
+REBUILD_SPEAKER_TURNS = True
+
+# List price in dollars per million tokens, (input, output). Used only to put
+# an estimated cost on a dry run; update it when a model here changes.
+MODEL_PRICES = {
+    "claude-haiku-4-5-20251001": (1.00, 5.00),
+    "claude-haiku-4-5": (1.00, 5.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5": (2.00, 10.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
 
 # The transcript cleaner's label for Google Meet cues with no speaker name.
 UNIDENTIFIED_SPEAKER_LABEL = "**Unidentified Speaker:**"
@@ -107,11 +139,23 @@ def unidentified_speaker_note(transcript_text):
 
 
 class SessionAutomation:
-    def __init__(self, project_root, use_local_cli=False):
+    def __init__(self, project_root, use_local_cli=False, context_root=None):
         self.project_root = Path(project_root)
+        # Where the campaign context that goes into the prompt is read from:
+        # the knowledge base, the running memory, the recent recaps, the wiki
+        # listing and the publication arc. It is the project itself except in
+        # a dry run that regenerates an old session, which points this at a
+        # checkout of the repository as it stood before that session was
+        # written, so the model is not handed the answers.
+        self.context_root = Path(context_root) if context_root else self.project_root
         self.raw_dir = self.project_root / "transcripts_raw"
+        self.captions_dir = self.project_root / "data" / "captions"
         self.transcripts_dir = self.project_root / "docs" / "transcripts"
         self.sessions_dir = self.project_root / "docs" / "sessions"
+        self.generation_model = GENERATION_MODEL
+        self.rebuild_speaker_turns = REBUILD_SPEAKER_TURNS
+        # One entry per API call made, for the dry run's cost report.
+        self.usage = []
         self.plugins_dir = self.project_root / "plugins"
         self.cleaner_script = self.plugins_dir / "transcript_cleaner_ai_optimized.py"
         self.use_local_cli = use_local_cli
@@ -126,8 +170,8 @@ class SessionAutomation:
 
         Returns None when nothing is waiting — either because the directory is
         absent or because it holds no .srt files. Neither is an error: the
-        generator deletes each SRT once processed, so both states just mean
-        there is no new transcript to turn into a recap.
+        generator moves each SRT to data/captions/ once processed, so both
+        states just mean there is no new transcript to turn into a recap.
         """
         if not self.raw_dir.exists():
             print(f"  No transcripts_raw directory at {self.raw_dir}")
@@ -155,6 +199,60 @@ class SessionAutomation:
             print(f"Error running transcript cleaner: {e}")
             print(e.stderr)
             return False
+
+    def find_captions(self, transcript_date):
+        """The kept caption file for a session date, or None."""
+        path = self.captions_dir / f"{transcript_date}.srt"
+        return path if path.exists() else None
+
+    def archive_captions(self, srt_file, transcript_date):
+        """Keep a processed caption file as data/captions/<date>.srt.
+
+        It used to be deleted, which left the published transcript as the
+        only record of a session, and that cannot be turned back into speaker
+        turns: it does not say which caption cue each fragment came from. So
+        a recap could never be regenerated or checked from the same input the
+        first run had.
+
+        The file must leave transcripts_raw/ whatever happens here, or the
+        next run would write the same session up again.
+        """
+        target = self.captions_dir / f"{transcript_date}.srt"
+        try:
+            self.captions_dir.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(srt_file), str(target))
+            print(f"\n  Kept the captions as {target.relative_to(self.project_root)}")
+            return target
+        except OSError as e:
+            print(f"  Could not keep {srt_file.name} ({e}); removing it from the queue instead")
+            try:
+                Path(srt_file).unlink()
+            except OSError as e2:
+                print(f"  Could not delete {srt_file.name}: {e2}")
+            return None
+
+    def load_recap_source(self, transcript_path, captions_path=None):
+        """The transcript text the recap model reads, and where it came from.
+
+        Whole speaker turns rebuilt from the caption cues when there is a
+        caption track to rebuild them from; otherwise the published
+        transcript, exactly as before. Returns (text, description).
+        """
+        published = self._load_file(transcript_path)
+        if not self.rebuild_speaker_turns:
+            return published, "published transcript (speaker-turn rebuild is off)"
+        if not captions_path or not Path(captions_path).exists():
+            return published, "published transcript (no caption file to rebuild turns from)"
+        try:
+            srt_text = Path(captions_path).read_text(encoding="utf-8")
+            turns_text, info = speaker_turns.turns_from_srt(srt_text)
+        except Exception as e:  # an optional step must never cost a recap
+            print(f"  Warning: could not rebuild speaker turns ({e}); using the published transcript")
+            return published, "published transcript (speaker-turn rebuild failed)"
+        if turns_text is None:
+            return published, f"published transcript ({info['reason']})"
+        return turns_text, (f"speaker turns rebuilt from captions "
+                            f"({info['cue_parts']:,} caption fragments -> {info['turns']:,} turns)")
 
     def run_stats_extractor(self, transcript_date, include_llm=True):
         """Update the session-stats dataset for this session (non-fatal).
@@ -240,15 +338,40 @@ class SessionAutomation:
         it before generation runs, which makes it the newest file by mtime —
         without excluding it here, it would displace a real prior session as
         a "recent session" style reference with its own empty scaffold.
+
+        "Most recent" means the latest by session date. It used to mean the
+        newest file by modification time, which says nothing on a fresh clone
+        such as a GitHub Actions run: a checkout writes nearly every recap in
+        the same instant (85 files shared 3 distinct times in one check), so
+        which two reached the model as its structure reference came down to
+        directory order rather than to which sessions were last week's.
         """
-        if not self.sessions_dir.exists():
+        sessions_dir = self.context_root / "docs" / "sessions"
+        if not sessions_dir.exists():
             return []
-        session_files = list(self.sessions_dir.glob("session-*.md"))
-        session_files.extend(list(self.sessions_dir.glob("interlude-*.md")))
+        session_files = list(sessions_dir.glob("session-*.md"))
+        session_files.extend(list(sessions_dir.glob("interlude-*.md")))
         if exclude_filename:
             session_files = [f for f in session_files if f.name != exclude_filename]
-        session_files.sort(key=lambda x: x.stat().st_mtime, reverse=True)
+        session_files.sort(key=self._session_recency, reverse=True)
         return session_files[:count]
+
+    @staticmethod
+    def _session_recency(path):
+        """Sort key that orders recap files oldest to newest.
+
+        The frontmatter date decides; the number in the filename breaks a tie
+        and stands in for a recap that has no readable date.
+        """
+        try:
+            text = Path(path).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            text = ""
+        date = (get_frontmatter_value(text, "date") or "").strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            date = ""
+        match = re.search(r"-(\d+)\.md$", Path(path).name)
+        return (date, int(match.group(1)) if match else 0)
 
     def read_existing_podcast_link(self, filename):
         """Return the podcastlink already on this session's page, if any.
@@ -326,7 +449,33 @@ summary: "[Summary to be generated]"{podcast_line}
             **kwargs,
         ) as stream:
             response = stream.get_final_message()
+        self._record_usage(model, response)
         return self._extract_text(response, model)
+
+    def _record_usage(self, model, response):
+        """Note what a call used. Never lets bookkeeping fail a run."""
+        usage = getattr(response, "usage", None)
+        entry = {"model": model, "stop_reason": getattr(response, "stop_reason", None)}
+        for key in ("input_tokens", "output_tokens",
+                    "cache_creation_input_tokens", "cache_read_input_tokens"):
+            value = getattr(usage, key, None)
+            entry[key] = value if isinstance(value, int) else 0
+        self.usage.append(entry)
+
+    def usage_cost(self, entries=None):
+        """Estimated dollars for the calls recorded so far, at list price.
+
+        Returns None when a call used a model MODEL_PRICES does not list.
+        """
+        total = 0.0
+        for entry in (self.usage if entries is None else entries):
+            price = MODEL_PRICES.get(entry["model"])
+            if price is None:
+                return None
+            total += (entry["input_tokens"] + entry["cache_creation_input_tokens"]
+                      + entry["cache_read_input_tokens"]) * price[0] / 1_000_000
+            total += entry["output_tokens"] * price[1] / 1_000_000
+        return round(total, 4)
 
     @staticmethod
     def _extract_text(response, model):
@@ -482,7 +631,7 @@ TRANSCRIPT CHUNK:
         beat of the campaign's latest real session and always use the
         beat's primary author (they never advance a rotation).
         """
-        arc_path = self.project_root / "data" / "publication-arc.json"
+        arc_path = self.context_root / "data" / "publication-arc.json"
         try:
             arc = json.loads(arc_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as e:
@@ -569,8 +718,8 @@ TRANSCRIPT CHUNK:
 
     def build_system_prompt(self, exclude_filename=None, persona_ctx=None):
         """Build the system prompt."""
-        kb_content = self._load_file(self.project_root / "data" / "campaign-kb.md")
-        state_content = self._load_file(self.project_root / "data" / "campaign-state.md")
+        kb_content = self._load_file(self.context_root / "data" / "campaign-kb.md")
+        state_content = self._load_file(self.context_root / "data" / "campaign-state.md")
 
         # Load 1-2 recent sessions as style reference (full text).
         recent = self.get_recent_sessions(2, exclude_filename=exclude_filename)
@@ -585,7 +734,7 @@ TRANSCRIPT CHUNK:
         # The wiki pages that exist, so the recap links them instead of
         # guessing slugs (a link to a missing page is unwrapped by the
         # guardrails, and a missing link leaves the page undiscoverable).
-        wiki_pages = wiki_update.load_wiki_entities(self.project_root / "docs")
+        wiki_pages = wiki_update.load_wiki_entities(self.context_root / "docs")
         wiki_listing = "\n".join(f"- [{e.title}]({e.url})" for e in wiki_pages) or "(none)"
 
         # Persona layer (publication meta-narrative). When active, the recap
@@ -989,8 +1138,8 @@ Respond in this EXACT format (no other text):
             recap_text,
             transcript_date=transcript_date,
             podcast_link=podcast_link,
-            kb_path=self.project_root / "data" / "campaign-kb.md",
-            docs_dir=self.project_root / "docs",
+            kb_path=self.context_root / "data" / "campaign-kb.md",
+            docs_dir=self.context_root / "docs",
             is_interlude=is_interlude,
         )
         if notes:
@@ -1004,7 +1153,7 @@ Respond in this EXACT format (no other text):
     def _generate(self, system_prompt, user_prompt, timeout_minutes):
         """The recap call itself."""
         return self._call_model(
-            model=GENERATION_MODEL,
+            model=self.generation_model,
             system=system_prompt,
             messages=[{"role": "user", "content": user_prompt}],
             # Headroom: max_tokens caps thinking + response text together,
@@ -1028,13 +1177,15 @@ Respond in this EXACT format (no other text):
         text = str(error).lower()
         return any(k in text for k in ("too long", "context window", "too many tokens", "maximum context"))
 
-    def generate_recap(self, transcript_path, session_number, is_interlude, timeout_minutes=10,
-                       transcript_date=None, podcast_link=""):
-        """Generate the session recap using the Anthropic API."""
-        print("\n" + "=" * 60)
-        print("GENERATING SESSION RECAP")
-        print("=" * 60)
+    def draft_recap(self, transcript_path, session_number, is_interlude, timeout_minutes=10,
+                    transcript_date=None, podcast_link="", captions_path=None, save_prompt=True):
+        """Write a session's recap text, without saving or publishing it.
 
+        Everything up to and including the guardrails and the persona stamp.
+        Returns (recap_text, problems, details), or None when the transcript
+        could not be read or the model call failed; *problems* is what
+        validation found, and *details* describes the run for the log.
+        """
         # The transcript filename is the authoritative session date; fall back
         # to it when the caller did not pass one through.
         if transcript_date is None:
@@ -1042,11 +1193,12 @@ Respond in this EXACT format (no other text):
 
         # Load transcript.
         print(f"Reading transcript from {transcript_path}...")
-        transcript_content = self._load_file(transcript_path)
+        transcript_content, source = self.load_recap_source(transcript_path, captions_path)
         if not transcript_content:
             print("Error: could not read transcript")
-            return False
+            return None
         print(f"  Transcript loaded ({len(transcript_content):,} chars)")
+        print(f"  Reading from: {source}")
 
         # Build prompts. Exclude this session's own (still-placeholder) file
         # from the style-reference lookup — see get_recent_sessions().
@@ -1062,10 +1214,11 @@ Respond in this EXACT format (no other text):
 
         # Save prompt for debugging.
         prompt_file = self.project_root / "scripts" / "last_claude_prompt.txt"
-        prompt_file.write_text(f"SYSTEM:\n{system_prompt}\n\nUSER:\n{user_prompt}", encoding="utf-8")
-        print(f"  Prompt saved to {prompt_file}")
+        if save_prompt:
+            prompt_file.write_text(f"SYSTEM:\n{system_prompt}\n\nUSER:\n{user_prompt}", encoding="utf-8")
+            print(f"  Prompt saved to {prompt_file}")
 
-        backend = "local claude CLI" if self.use_local_cli else GENERATION_MODEL
+        backend = "local claude CLI" if self.use_local_cli else self.generation_model
         summarised = len(transcript_content) > MAX_DIRECT_CHARS
         print(f"  Source: {'Haiku chunk summaries' if summarised else 'full transcript'}")
         print(f"\n  Calling {backend} (timeout {timeout_minutes} min)...")
@@ -1082,18 +1235,20 @@ Respond in this EXACT format (no other text):
                     raise
                 print(f"  The full-transcript request was refused ({e}).")
                 print("  Falling back to Haiku chunk summaries and retrying once...")
+                summarised = True
                 user_prompt = self.build_generation_prompt(
                     transcript_content, session_number, is_interlude, force_summary=True)
-                prompt_file.write_text(f"SYSTEM:\n{system_prompt}\n\nUSER:\n{user_prompt}", encoding="utf-8")
+                if save_prompt:
+                    prompt_file.write_text(f"SYSTEM:\n{system_prompt}\n\nUSER:\n{user_prompt}", encoding="utf-8")
                 recap_text = self._generate(system_prompt, user_prompt, timeout_minutes)
             elapsed = time.time() - start_time
             print(f"  Generation complete ({elapsed:.1f}s, {len(recap_text):,} chars)")
         except anthropic.APITimeoutError:
             print(f"  Error: API call timed out after {timeout_minutes} minutes")
-            return False
+            return None
         except (anthropic.APIError, CLIError, EmptyResponseError) as e:
             print(f"  Error: generation call failed: {e}")
-            return False
+            return None
 
         # Unwrap any code fence, repair the fields the model cannot know, then
         # stamp persona metadata (author/beat frontmatter, byline fallback).
@@ -1104,8 +1259,34 @@ Respond in this EXACT format (no other text):
             recap_text, transcript_date, podcast_link, is_interlude=is_interlude)
         recap_text = self._apply_publication_metadata(recap_text, persona_ctx)
 
+        details = {
+            "source": source,
+            "source_chars": len(transcript_content),
+            "summarised": summarised,
+            "system_prompt_chars": len(system_prompt),
+            "user_prompt_chars": len(user_prompt),
+            "seconds": round(elapsed, 1),
+            "author": persona_ctx["author_name"] if persona_ctx else None,
+            "beat": persona_ctx["beat_id"] if persona_ctx else None,
+        }
+        return recap_text, problems, details
+
+    def generate_recap(self, transcript_path, session_number, is_interlude, timeout_minutes=10,
+                       transcript_date=None, podcast_link="", captions_path=None):
+        """Generate the session recap using the Anthropic API."""
+        print("\n" + "=" * 60)
+        print("GENERATING SESSION RECAP")
+        print("=" * 60)
+
+        draft = self.draft_recap(transcript_path, session_number, is_interlude, timeout_minutes,
+                                 transcript_date=transcript_date, podcast_link=podcast_link,
+                                 captions_path=captions_path)
+        if draft is None:
+            return False
+        recap_text, problems, _ = draft
+
         # Write the recap file (even when invalid, so the output can be read).
-        filename = own_filename
+        filename = f"{'interlude' if is_interlude else 'session'}-{session_number}.md"
         session_path = self.sessions_dir / filename
         session_path.write_text(recap_text, encoding="utf-8")
         print(f"  Recap written to {session_path}")
@@ -1127,6 +1308,67 @@ Respond in this EXACT format (no other text):
         self.update_wiki_pages(session_number, recap_text, is_interlude)
 
         return True
+
+    def dry_run(self, session_number, is_interlude=False, transcript_date=None,
+                out_dir=None, label="dry-run", timeout_minutes=10):
+        """Regenerate one session into *out_dir* and change nothing else.
+
+        For trying a change to the generator on a session whose mistakes are
+        already known. It reads the published transcript (and the kept
+        captions) for the session's date, writes the recap it would have
+        published to `<out_dir>/<session>.<label>.md` with a `.json` beside
+        it describing the run, and stops. The published recap, the campaign
+        memory, the wiki, the stats and the queue are not touched, and
+        nothing is posted anywhere.
+
+        Returns the path of the recap written, or None on failure.
+        """
+        print("\n" + "=" * 60)
+        print(f"DRY RUN: {'interlude' if is_interlude else 'session'} {session_number} ({label})")
+        print("=" * 60)
+
+        stem = f"{'interlude' if is_interlude else 'session'}-{session_number}"
+        if transcript_date is None:
+            published = self._load_file(self.sessions_dir / f"{stem}.md")
+            transcript_date = (get_frontmatter_value(published, "date") or "").strip()
+        transcript_path = self.transcripts_dir / f"{transcript_date}.md"
+        if not transcript_date or not transcript_path.exists():
+            print(f"  Error: no transcript for {stem} (looked for {transcript_path})")
+            return None
+
+        out_dir = Path(out_dir) if out_dir else self.project_root / "dry-runs"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        recap_path = out_dir / f"{stem}.{label}.md"
+        meta_path = out_dir / f"{stem}.{label}.json"
+
+        meta = {
+            "session": stem,
+            "label": label,
+            "transcript_date": transcript_date,
+            "generation_model": self.generation_model,
+            "rebuild_speaker_turns": self.rebuild_speaker_turns,
+            "context_root": ("the project as it is now" if self.context_root == self.project_root
+                             else str(self.context_root)),
+            "ok": False,
+        }
+        calls_before = len(self.usage)
+        draft = self.draft_recap(transcript_path, session_number, is_interlude, timeout_minutes,
+                                 transcript_date=transcript_date,
+                                 captions_path=self.find_captions(transcript_date),
+                                 save_prompt=False)
+        if draft is not None:
+            recap_text, problems, details = draft
+            recap_path.write_text(recap_text, encoding="utf-8")
+            meta.update(details)
+            meta.update({"ok": not problems, "problems": problems, "recap_chars": len(recap_text)})
+            print(f"  Draft written to {recap_path}")
+            for problem in problems:
+                print(f"    - failed validation: {problem}")
+        meta["usage"] = self.usage[calls_before:]
+        meta["estimated_cost_usd"] = self.usage_cost(meta["usage"])
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        print(f"  Run details written to {meta_path}")
+        return recap_path if draft is not None else None
 
     # ------------------------------------------------------------------ #
     #  Orchestration                                                       #
@@ -1177,15 +1419,14 @@ Respond in this EXACT format (no other text):
         session_path.write_text(template, encoding="utf-8")
 
         if invoke_api:
+            # The captions just cleaned, or the ones kept from this session's
+            # first run when regenerating with --no-clean.
+            captions = srt_file if srt_file and srt_file.exists() else self.find_captions(transcript_date)
             success = self.generate_recap(latest_transcript, session_number, is_interlude,
                                           timeout_minutes, transcript_date=transcript_date,
-                                          podcast_link=podcast_link)
+                                          podcast_link=podcast_link, captions_path=captions)
             if success and srt_file and srt_file.exists():
-                try:
-                    srt_file.unlink()
-                    print(f"\n  Deleted original SRT: {srt_file.name}")
-                except Exception as e:
-                    print(f"  Could not delete {srt_file.name}: {e}")
+                self.archive_captions(srt_file, transcript_date)
             if success:
                 self.run_stats_extractor(transcript_date)
             return success
@@ -1215,6 +1456,28 @@ def main():
     parser.add_argument("--no-generate", action="store_true", help="Don't call API (just save prompt)")
     parser.add_argument("--timeout", type=int, default=10, help="API timeout in minutes (default: 10)")
     parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Regenerate --session-number into --out-dir and change nothing else: the "
+             "published recap, campaign memory, wiki, stats and queue are left alone."
+    )
+    parser.add_argument("--transcript-date", metavar="YYYY-MM-DD",
+                        help="(dry run) session date; default: the published recap's date")
+    parser.add_argument("--out-dir", help="(dry run) where the draft goes (default: dry-runs/)")
+    parser.add_argument("--label", default="dry-run",
+                        help="(dry run) name for this attempt, used in the output filenames")
+    parser.add_argument(
+        "--context-root", metavar="DIR",
+        help="Read the campaign context for the prompt (knowledge base, running memory, "
+             "recent recaps, wiki, publication arc) from another checkout of this "
+             "repository, e.g. one from before the session was first written."
+    )
+    parser.add_argument("--model", help=f"Recap model (default: {GENERATION_MODEL})")
+    turns = parser.add_mutually_exclusive_group()
+    turns.add_argument("--turns", dest="turns", action="store_true", default=None,
+                       help="Rebuild speaker turns from the captions for the recap model")
+    turns.add_argument("--no-turns", dest="turns", action="store_false",
+                       help="Give the recap model the published transcript as it is")
+    parser.add_argument(
         "--local", action="store_true",
         help="Route model calls through the local `claude` CLI (billed against your "
              "Claude subscription) instead of the metered Anthropic API. For local runs "
@@ -1225,7 +1488,22 @@ def main():
     script_dir = Path(__file__).parent
     project_root = script_dir.parent
 
-    automation = SessionAutomation(project_root, use_local_cli=args.local)
+    automation = SessionAutomation(project_root, use_local_cli=args.local,
+                                   context_root=args.context_root)
+    if args.model:
+        automation.generation_model = args.model
+    if args.turns is not None:
+        automation.rebuild_speaker_turns = args.turns
+
+    if args.dry_run:
+        if args.session_number is None:
+            parser.error("--dry-run needs --session-number")
+        written = automation.dry_run(
+            args.session_number, is_interlude=args.interlude,
+            transcript_date=args.transcript_date, out_dir=args.out_dir,
+            label=args.label, timeout_minutes=args.timeout)
+        sys.exit(0 if written else 1)
+
     result = automation.run_automation(
         session_number=args.session_number,
         is_interlude=args.interlude,

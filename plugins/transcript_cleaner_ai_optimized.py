@@ -186,6 +186,83 @@ def apply_replacements(text: str, replacements: dict):
     return out
 
 
+def parse_srt_cues(input_text):
+    """Parse an SRT into its caption cues, in file order.
+
+    Returns ``[(start_seconds, [(speaker, text), ...]), ...]``: one tuple per
+    cue, holding every speaker heard in that cue's window. A cue with no
+    dialogue has an empty list. Meet's caption track writes a fixed 4-second
+    cue that names everyone speaking in it, so one sentence is spread across
+    several cues and interleaved with other people's; this keeps that
+    structure, which ``scripts/speaker_turns.py`` needs to put each
+    speaker's sentences back together.
+    """
+    # Callers that read the file in text mode have already had their newlines
+    # normalised; do it here too so raw bytes decoded by hand parse the same.
+    lines = input_text.replace('\r\n', '\n').replace('\r', '\n').split('\n')
+
+    cues = []
+    i = 0
+
+    while i < len(lines):
+        line = lines[i].strip()
+
+        # Check if this is a subtitle number
+        if re.match(r'^\d+$', line) and i + 1 < len(lines):
+            # Next line should be timestamp
+            timestamp_line = lines[i + 1].strip()
+            if '-->' in timestamp_line:
+                start_time = timestamp_line.split('-->')[0].strip()
+                timestamp = parse_timestamp(start_time)
+
+                # Collect all dialogue lines until we hit the next subtitle number or end
+                dialogue_lines = []
+                j = i + 2
+                while j < len(lines):
+                    next_line = lines[j].strip()
+                    # Stop if we hit the next subtitle number
+                    if re.match(r'^\d+$', next_line) and j + 1 < len(lines) and '-->' in lines[j + 1]:
+                        break
+                    dialogue_lines.append(lines[j])
+                    j += 1
+
+                # Join dialogue lines and process
+                full_dialogue = '\n'.join(dialogue_lines)
+
+                # Remove HTML tags
+                full_dialogue = re.sub(r'<[^>]*>', '', full_dialogue)
+
+                # Split by the speaker separator pattern (newline followed by dash and newline)
+                speaker_parts = re.split(r'\n-\n', full_dialogue)
+
+                parts = []
+                for part in speaker_parts:
+                    part = part.strip()
+                    if not part:
+                        continue
+
+                    # Extract speaker name in parentheses at the start
+                    speaker_match = re.match(r'\(([^)]*)\)\s*(.*)', part, re.DOTALL)
+                    if speaker_match:
+                        speaker_name = speaker_match.group(1).strip() or UNIDENTIFIED_SPEAKER
+                        dialogue = speaker_match.group(2).strip()
+                        # Clean up extra whitespace
+                        dialogue = ' '.join(dialogue.split())
+
+                        if dialogue:  # Only add if there's actual dialogue
+                            parts.append((speaker_name, dialogue))
+
+                cues.append((timestamp, parts))
+
+                # Move to next subtitle
+                i = j
+                continue
+
+        i += 1
+
+    return cues
+
+
 def clean_transcript_ai_optimized(input_text, return_blocks: bool = False):
     """
     Processes SRT transcript and returns AI-friendly markdown format
@@ -197,67 +274,11 @@ def clean_transcript_ai_optimized(input_text, return_blocks: bool = False):
     - Bold speaker names in markdown
     - Optional timestamp markers every ~10 minutes
     """
-    lines = input_text.split('\n')
-    
-    entries = []
-    i = 0
-    
-    while i < len(lines):
-        line = lines[i].strip()
-        
-        # Check if this is a subtitle number
-        if re.match(r'^\d+$', line) and i + 1 < len(lines):
-            # Next line should be timestamp
-            timestamp_line = lines[i + 1].strip()
-            if '-->' in timestamp_line:
-                start_time = timestamp_line.split('-->')[0].strip()
-                timestamp = parse_timestamp(start_time)
-                
-                # Collect all dialogue lines until we hit the next subtitle number or end
-                dialogue_lines = []
-                j = i + 2
-                while j < len(lines):
-                    next_line = lines[j].strip()
-                    # Stop if we hit the next subtitle number
-                    if re.match(r'^\d+$', next_line) and j + 1 < len(lines) and '-->' in lines[j + 1]:
-                        break
-                    dialogue_lines.append(lines[j])
-                    j += 1
-                
-                # Join dialogue lines and process
-                full_dialogue = '\n'.join(dialogue_lines)
-                
-                # Remove HTML tags
-                full_dialogue = re.sub(r'<[^>]*>', '', full_dialogue)
-                
-                # Split by the speaker separator pattern (newline followed by dash and newline)
-                speaker_parts = re.split(r'\n-\n', full_dialogue)
-                
-                for part in speaker_parts:
-                    part = part.strip()
-                    if not part:
-                        continue
-                    
-                    # Extract speaker name in parentheses at the start
-                    speaker_match = re.match(r'\(([^)]*)\)\s*(.*)', part, re.DOTALL)
-                    if speaker_match:
-                        speaker_name = speaker_match.group(1).strip() or UNIDENTIFIED_SPEAKER
-                        dialogue = speaker_match.group(2).strip()
-                        # Clean up extra whitespace
-                        dialogue = ' '.join(dialogue.split())
-                        
-                        if dialogue:  # Only add if there's actual dialogue
-                            entries.append({
-                                'timestamp': timestamp,
-                                'name': speaker_name,
-                                'dialogue': dialogue
-                            })
-                
-                # Move to next subtitle
-                i = j
-                continue
-        
-        i += 1
+    entries = [
+        {'timestamp': timestamp, 'name': speaker_name, 'dialogue': dialogue}
+        for timestamp, parts in parse_srt_cues(input_text)
+        for speaker_name, dialogue in parts
+    ]
     
     if not entries:
         if return_blocks:
