@@ -922,7 +922,7 @@ def test_the_campaign_memory_is_updated_from_the_checked_recap(automation, monke
 
     monkeypatch.setattr(automation, "_call_model", call_model)
     monkeypatch.setattr(automation, "update_campaign_state",
-                        lambda number, recap: seen.setdefault("state", recap))
+                        lambda number, recap, interlude: seen.setdefault("state", recap))
     monkeypatch.setattr(automation, "update_wiki_pages",
                         lambda number, recap, interlude: seen.setdefault("wiki", recap) and [])
 
@@ -1081,3 +1081,179 @@ def test_a_code_fence_around_the_recap_is_removed(wrapped):
 def test_a_recap_with_no_fence_is_left_alone():
     recap = "---\ntitle: x\n---\n\nBody with a block:\n\n```\ncode\n```\n"
     assert auto.SessionAutomation._strip_code_fence(recap) == recap
+
+
+# --------------------------------------------------------------------------- #
+#  The campaign memory update                                                  #
+# --------------------------------------------------------------------------- #
+
+MEMORY_STATE = """# Campaign State
+
+## Session Event Index
+
+**Session 70** – Whammed in Moon Tear
+H.I.D.E. arrives in Moon Tear.
+
+## Active Plot Threads
+
+### 1. The Stolen Sun
+**Status:** Held in Scarlet's Secret Chest (Session 63)
+
+## Character Status
+
+## Key Callbacks & Unresolved Hooks
+"""
+MEMORY_KB = """# KB
+
+## NPCs
+| Name | Notes |
+|------|-------|
+| Ketus | healer |
+
+## Session Correction Log
+
+### Session 70
+- Fixed: the bolt did 22, not 8.
+
+**Pattern:** A number in the recap must be the number said at the table.
+"""
+MEMORY_RECAP = ("## Plot Events\nRava and Ketus met the party. " + "The party pressed on. " * 900
+                + "At the very end, the Elder waved goodbye.\n")
+
+
+def _memory_answer(**changes):
+    import json
+    return json.dumps({
+        "title": "Spine Rip", "summary": "They closed the portal.",
+        "plot_threads": ["**Portal** – Closed."], "characters": [], "hooks": [],
+        "status_changes": [{"thread": "1. The Stolen Sun", "status": "Traded away (Session 71)"}],
+        "new_names": [{"name": "Rava", "kind": "npc", "what": "elven woman of Moon Tear"},
+                      {"name": "Ketus", "kind": "npc", "what": "healer"},
+                      {"name": "Thyra", "kind": "npc", "what": "not in this recap"}],
+        **changes})
+
+
+@pytest.fixture
+def memory_project(automation, monkeypatch, tmp_path):
+    data = automation.project_root / "data"
+    data.mkdir()
+    (data / "campaign-state.md").write_text(MEMORY_STATE, encoding="utf-8")
+    (data / "campaign-kb.md").write_text(MEMORY_KB, encoding="utf-8")
+    class Calls(list):
+        """The calls made, and the answer the stand-in model gives."""
+        answer = _memory_answer()
+
+    calls = Calls()
+
+    def call_model(**kwargs):
+        calls.append(kwargs)
+        return calls.answer
+
+    monkeypatch.setattr(automation, "_call_model", call_model)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
+    return calls
+
+
+def test_the_memory_model_reads_the_whole_recap_and_the_whole_memory(automation, memory_project):
+    assert len(MEMORY_RECAP) > 12_000  # the old updater stopped reading here
+
+    automation.update_campaign_state(71, MEMORY_RECAP)
+
+    call, = memory_project
+    assert call["model"] == auto.MEMORY_MODEL and call["effort"] == auto.MEMORY_EFFORT
+    assert call["json_schema"] == auto.campaign_memory.UPDATE_SCHEMA
+    assert call["system"] == auto.campaign_memory.SYSTEM
+    # Thinking counts against the cap, so it has to be far above the answer's size.
+    assert call["max_tokens"] >= 8000
+    prompt = call["messages"][0]["content"]
+    assert "At the very end, the Elder waved goodbye." in prompt
+    assert "## Session Event Index" in prompt and "## Key Callbacks & Unresolved Hooks" in prompt
+    # Names come from the Knowledge Base without the correction log's entries.
+    assert "| Ketus | healer |" in prompt and "the bolt did 22, not 8" not in prompt
+
+
+def test_the_update_is_filed_and_new_names_reach_the_knowledge_base(automation, memory_project, tmp_path):
+    names = automation.update_campaign_state(71, MEMORY_RECAP)
+
+    state = (automation.project_root / "data" / "campaign-state.md").read_text(encoding="utf-8")
+    assert "**Session 71** – Spine Rip\nThey closed the portal." in state
+    assert "#### Session 71 Updates\n- **Portal** – Closed." in state
+    assert "**Status:** Traded away (Session 71)" in state
+    # Rava is new. Ketus is already known, and Thyra is not in the recap.
+    assert [n["name"] for n in names] == ["Rava"]
+    kb = (automation.project_root / "data" / "campaign-kb.md").read_text(encoding="utf-8")
+    assert "## Names Awaiting Confirmation" in kb
+    assert "| Rava | NPC | Session 71 | elven woman of Moon Tear |" in kb
+    assert "Thyra" not in kb
+    assert "**Rava** (npc)" in (tmp_path / "summary.md").read_text(encoding="utf-8")
+
+
+def test_an_interlude_is_filed_under_its_own_name(automation, memory_project):
+    automation.update_campaign_state(17, MEMORY_RECAP, is_interlude=True)
+    state = (automation.project_root / "data" / "campaign-state.md").read_text(encoding="utf-8")
+    assert "**Interlude 17** – Spine Rip" in state and "**Session 17**" not in state
+    assert "Interlude 17" in memory_project[0]["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("answer", ["not json", '{"summary": ""}', "RAISE"])
+def test_a_failed_memory_update_leaves_both_files_alone(automation, memory_project, monkeypatch, answer):
+    if answer == "RAISE":
+        def boom(**kwargs):
+            raise auto.EmptyResponseError("declined")
+        monkeypatch.setattr(automation, "_call_model", boom)
+    else:
+        memory_project.answer = answer
+
+    assert automation.update_campaign_state(71, MEMORY_RECAP) is None
+
+    data = automation.project_root / "data"
+    assert (data / "campaign-state.md").read_text(encoding="utf-8") == MEMORY_STATE
+    assert (data / "campaign-kb.md").read_text(encoding="utf-8") == MEMORY_KB
+
+
+def test_no_new_names_leaves_the_knowledge_base_untouched(automation, memory_project):
+    memory_project.answer = _memory_answer(new_names=[])
+    assert automation.update_campaign_state(71, MEMORY_RECAP) == []
+    assert (automation.project_root / "data" / "campaign-kb.md").read_text(encoding="utf-8") == MEMORY_KB
+
+
+def test_a_memory_dry_run_writes_its_update_and_changes_nothing(automation, memory_project):
+    automation.sessions_dir.mkdir(parents=True)
+    (automation.sessions_dir / "session-71.md").write_text(MEMORY_RECAP, encoding="utf-8")
+    before = _snapshot(automation.project_root)
+
+    info = automation.dry_run_memory(71, out_dir=automation.project_root / "out", label="memory")
+
+    assert info["recap"] == "the published recap" and info["new_names"] == ["Rava"]
+    assert info["entries"] == 1 and info["status_changes"] == 1
+    after = _snapshot(automation.project_root)
+    assert sorted(set(after) - set(before)) == ["out/session-71.memory.memory.md"]
+    assert {k: after[k] for k in before} == before
+    written = after["out/session-71.memory.memory.md"].decode("utf-8")
+    assert "# Memory update: Session 71" in written and "- **Rava** (npc)" in written
+    assert "1. The Stolen Sun: Traded away (Session 71)" in written
+
+
+def test_a_memory_dry_run_with_no_recap_says_so(automation, memory_project):
+    info = automation.dry_run_memory(99, out_dir=automation.project_root / "out")
+    assert "no recap" in info["error"] and memory_project == []
+
+
+def test_the_wiki_update_reads_the_whole_recap(automation, monkeypatch, tmp_path):
+    npcs = automation.project_root / "docs" / "npcs"
+    npcs.mkdir(parents=True)
+    (npcs / "iro.md").write_text("---\ntitle: Iro\n---\n\n# Iro\n\n## Session History\n", encoding="utf-8")
+    seen = {}
+
+    def call_model(**kwargs):
+        seen.update(kwargs)
+        return '{"updates": {}, "new_entities": []}'
+
+    monkeypatch.setattr(automation, "_call_model", call_model)
+    recap = "## Plot Events\nIro fixed things. " + "The party pressed on. " * 900 + "Iro said goodbye at the very end.\n"
+
+    automation.update_wiki_pages(64, recap)
+
+    assert len(recap) > 14_000  # the old prompt stopped reading here
+    assert "Iro said goodbye at the very end." in seen["messages"][0]["content"]
+    assert seen["model"] == auto.MEMORY_MODEL and seen["max_tokens"] >= 8000

@@ -123,12 +123,17 @@ models, or the DM — in-world, the publication simply misprinted something.
 - `data/campaign-kb.md`:
   - Add any newly confirmed NPC to the recurring-NPC table with their transcript
     aliases.
+  - If the name is in the "Names Awaiting Confirmation" table (the generator puts every
+    new name there with an unconfirmed spelling), delete its row there when you add it to
+    the NPC or Locations table. Never leave a name in both.
   - Add each new mis-hearing to the known-transcription-errors table so the
     generator stops repeating it.
   - Append an entry to the **Session Correction Log** — session number and date,
     one bullet per fix with its source (`[user-reported]` / `[known
     transcription error]` / `[confirmed against transcript]`), and, when the
-    error has a shape that will recur, a short **Pattern:** note naming it.
+    error has a shape that will recur, a short **Pattern:** note naming it. Write it as a general rule
+    ("credit a quotation to the person who said it"): the recap model is shown every
+    Pattern line and none of the entries themselves.
 - If the correction establishes a recurring NPC worth a page of their own, say so
   and offer — don't create `docs/npcs/*.md` unprompted.
 
