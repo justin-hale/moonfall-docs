@@ -29,7 +29,7 @@ Three stages, each of which can be re-run on its own:
    in the recap under the heading of the scene it shows.
 
 Nothing here publishes on its own: the result is a working-tree change to
-review, and the "Draw Comic" workflow opens it as a PR.
+review. (The "Draw Comic" workflow that ran this in CI was removed in December 2026.)
 """
 
 import argparse

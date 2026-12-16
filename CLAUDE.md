@@ -161,7 +161,7 @@ the workflows read them only on the push that changed them.
 
 ## Commands
 - `/fix-notes <page URL or session number> — <what is wrong>` - Correct a published recap (see above)
-- `python scripts/comic_scene.py <session> [--scene "Heading"]` - Draw a scene as a comic page and embed it under that heading in the recap (or run the **Draw Comic** workflow, which opens a PR). Comic text is lettered in code, never by the image model
+- `python scripts/comic_scene.py <session> [--scene "Heading"]` - Draw a scene as a comic page and embed it under that heading in the recap (local only, with your own `ANTHROPIC_API_KEY` and `GEMINI_API_KEY`: the **Draw Comic** workflow was removed in December 2026 to stop the spend, and can be restored from git history). Comic text is lettered in code, never by the image model
 - `npm run build` - Build the Docusaurus site
 - `npm run start` - Start dev server
 - `python scripts/automate_session.py` - Generate session notes from transcript (also updates session stats)

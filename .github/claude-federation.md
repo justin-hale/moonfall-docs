@@ -1,7 +1,7 @@
 # Claude API auth by workload identity federation
 
 The workflows that call the Claude API (**Generate Session Notes**, **Recap Dry
-Run**, **Draw Comic**) can authenticate without a stored API key. GitHub gives
+Run**) can authenticate without a stored API key. GitHub gives
 each job a short-lived identity token; Anthropic exchanges it for a short-lived
 access token if it matches a rule you created. The Anthropic account that owns
 the rule is the one that is billed.
@@ -35,7 +35,7 @@ this repository. Nothing has to be stored in the repository's settings.
 ## Runs started by hand
 
 The rule was created with "Allowed events: Only push". A run started with the
-Run workflow button (Draw Comic, or Generate Session Notes dispatched by hand)
+Run workflow button (Generate Session Notes dispatched by hand)
 would be refused, so `"events": ["push"]` in the config makes those runs use the
 `ANTHROPIC_API_KEY` secret instead. If the rule is widened to other events, add
 them to that list, or empty it to mean any event.
