@@ -1,0 +1,10 @@
+
+===== Request '03-federation': 1 run(s) =====
+
+Campaign context: as of commit 887b7295e6c0, before session-71 was written
+  Claude auth: workload identity federation (rule fdrl_019B6pKiDNi4DThxtM7jr7cS)
+  Backend: direct Anthropic API — billed per-token to the API account (federation rule or ANTHROPIC_API_KEY)
+  Memory update: claude-sonnet-5-5 reads the whole recap (16,646 chars) and the whole memory file (69,682 chars)
+  Memory update written to /home/runner/work/moonfall-docs/moonfall-docs/dry-runs/03-federation/session-71.federation.memory.md
+
+Done: 1 run(s) requested, 0 without a usable recap.

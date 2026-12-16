@@ -1,0 +1,31 @@
+{
+  "session": "session-71",
+  "label": "federation",
+  "memory_only": true,
+  "memory": {
+    "model": "claude-sonnet-5-5",
+    "recap": "the published recap",
+    "entries": 13,
+    "status_changes": 0,
+    "new_names": [
+      "Willow Branch",
+      "Ketus",
+      "Sylvanas",
+      "Eagle Boy"
+    ],
+    "notes": []
+  },
+  "ok": true,
+  "usage": [
+    {
+      "model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 42865,
+      "output_tokens": 2641,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  ],
+  "estimated_cost_usd": 0.1121,
+  "context_root": "as of commit 887b7295e6c0, before session-71 was written"
+}
