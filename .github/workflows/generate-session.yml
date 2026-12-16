@@ -98,10 +98,11 @@ jobs:
           # data/captions/ is where the generator keeps each processed .srt
           # (it used to delete it); the add of transcripts_raw/ records its
           # leaving the queue. data/recap-checks/ holds the record of what the
-          # checking pass changed in the draft.
+          # checking pass changed in the draft. data/campaign-kb.md gains the
+          # recap's new names, marked as unconfirmed spellings.
           git add docs/sessions/ docs/transcripts/ transcripts_raw/ \
                   docs/npcs/ docs/locations/ docs/organizations/ docs/items/ \
-                  data/campaign-state.md data/personality-cache/ \
+                  data/campaign-state.md data/campaign-kb.md data/personality-cache/ \
                   data/captions/ data/recap-checks/ \
                   data/session-stats.json data/session-stat-blocks.json \
                   static/data/session-stats.csv src/data/sessions.json

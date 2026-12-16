@@ -59,6 +59,7 @@ from recap_postprocess import (  # noqa: E402  (local module)
     get_frontmatter_value,
     postprocess_recap,
 )
+import campaign_memory
 import quote_check  # noqa: E402  (local module)
 import recap_check  # noqa: E402  (local module)
 import speaker_turns  # noqa: E402  (local module)
@@ -122,6 +123,12 @@ CHECK_EFFORT = "high"
 # Give the writer the tighter accuracy rules (recap_check.WRITING_RULES) and
 # the lessons of past corrections in place of the correction log's prose.
 TIGHT_WRITING_RULES = True
+
+# The campaign memory and the wiki's Session History lines are written from
+# the published recap by this model. Every later recap reads the memory, so a
+# mistake here is repeated: it is not the place for the cheapest model.
+MEMORY_MODEL = "claude-sonnet-5-5"
+MEMORY_EFFORT = "medium"
 
 # Models that can decline a request outright (stop_reason "refusal"). For
 # these the API is asked to retry a declined request on its default fallback
@@ -189,6 +196,7 @@ class SessionAutomation:
         self.check_recap = CHECK_RECAP
         self.check_model = CHECK_MODEL
         self.check_effort = CHECK_EFFORT
+        self.memory_model = MEMORY_MODEL
         self.tight_writing_rules = TIGHT_WRITING_RULES
         # One entry per API call made, for the dry run's cost report.
         self.usage = []
@@ -992,135 +1000,76 @@ Write the file to: docs/sessions/{prefix}-{session_number}.md
     #  Campaign state updater                                              #
     # ------------------------------------------------------------------ #
 
-    # Maps each labeled part of the Haiku response to the top-level
-    # "## " section of campaign-state.md it actually belongs in.
-    _STATE_UPDATE_SECTIONS = {
-        "SESSION SUMMARY ENTRY": ("Session Event Index", None),
-        "PLOT THREAD UPDATES": ("Active Plot Threads", "no changes"),
-        "CHARACTER UPDATES": ("Character Status", "no changes"),
-        "NEW CALLBACKS/HOOKS": ("Key Callbacks & Unresolved Hooks", "no new hooks"),
-    }
+    def draft_memory_update(self, label, recap_text, state_text, kb_text):
+        """Ask the memory model what *recap_text* adds to the running memory.
 
-    # Cap on how much of the existing state doc gets fed back into the
-    # update prompt. The Session Event Index only grows a few lines per
-    # session, but this keeps a runaway document from silently inflating
-    # every future call's input cost.
-    MAX_STATE_CONTEXT_CHARS = 20_000
-
-    def _parse_state_update(self, result_text):
-        """Split Haiku's four labeled sections out of its response."""
-        pattern = re.compile(
-            r"^### (" + "|".join(re.escape(k) for k in self._STATE_UPDATE_SECTIONS) + r")\s*$",
-            re.MULTILINE,
-        )
-        matches = list(pattern.finditer(result_text))
-        parts = {}
-        for i, m in enumerate(matches):
-            start = m.end()
-            end = matches[i + 1].start() if i + 1 < len(matches) else len(result_text)
-            parts[m.group(1)] = result_text[start:end].strip()
-        return parts
-
-    def _insert_into_section(self, content, heading, text):
-        """Insert *text* at the end of the top-level "## {heading}" section.
-
-        Falls back to creating the section at the end of the document if
-        it doesn't exist (defensive; every section should already exist
-        in a well-formed campaign-state.md).
+        Returns (update, names), or None when the call fails or its answer
+        cannot be used. *update* is campaign_memory.parse_update's dict;
+        *names* are the names in the recap that the Knowledge Base does not
+        hold yet. Writes nothing.
         """
-        heading_line = f"## {heading}"
-        lines = content.split("\n")
-        start_idx = next((i for i, l in enumerate(lines) if l.strip() == heading_line), None)
-
-        if start_idx is None:
-            return content.rstrip("\n") + f"\n\n{heading_line}\n\n{text}\n"
-
-        end_idx = len(lines)
-        for i in range(start_idx + 1, len(lines)):
-            if lines[i].startswith("## "):
-                end_idx = i
-                break
-        lines[end_idx:end_idx] = ["", text, ""]
-        return "\n".join(lines)
-
-    def update_campaign_state(self, session_number, recap_text):
-        """Merge a new session's updates into data/campaign-state.md.
-
-        Each part of the model's response is inserted into the section of
-        the document it actually describes, rather than dumped as one
-        undifferentiated blob — otherwise Active Plot Threads and
-        Character Status silently go stale while every update piles up
-        in one place, defeating the point of a curated running memory.
-        """
-        state_path = self.project_root / "data" / "campaign-state.md"
-        current = self._load_file(state_path)
-        state_for_prompt = current[-self.MAX_STATE_CONTEXT_CHARS:]
-
-        prompt = f"""You are updating a running campaign state document for a D&D campaign called "Moonfall Sessions."
-
-Given the following session recap, extract:
-1. A 2-4 line summary for the Session Event Index
-2. Any updates to Active Plot Threads (add new ones, update status of existing ones)
-3. Any changes to Character Status
-4. Any new callback opportunities or unresolved hooks
-
-Ignore any byline, editor's note, or publication-meta content in the recap (the notes
-are framed as an in-world publication with fictional staff writers) — record only
-in-world campaign events.
-
-SESSION {session_number} RECAP:
-{recap_text[:12000]}
-
-CURRENT CAMPAIGN STATE (may be truncated to the most recent portion):
-{state_for_prompt}
-
-Respond in this EXACT format (no other text):
-
-### SESSION SUMMARY ENTRY
-**Session {session_number}** – [Title]
-[2-4 sentence summary]
-
-### PLOT THREAD UPDATES
-[bullet list of changes, or "No changes" if none]
-
-### CHARACTER UPDATES
-[bullet list of changes, or "No changes" if none]
-
-### NEW CALLBACKS/HOOKS
-[bullet list, or "No new hooks" if none]"""
-
+        prompt = campaign_memory.build_prompt(label, recap_text, state_text, self.kb_for_prompt(kb_text))
+        print(f"  Memory update: {self.memory_model} reads the whole recap "
+              f"({len(recap_text):,} chars) and the whole memory file ({len(state_text):,} chars)")
         try:
             result = self._call_model(
-                model=SUMMARIZATION_MODEL,
-                system="You are a precise campaign historian. Output only the requested sections.",
+                model=self.memory_model,
+                system=campaign_memory.SYSTEM,
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=2048,
-                timeout=180,
+                # Room for the model's thinking as well as its answer.
+                max_tokens=16000,
+                timeout=300,
+                effort=MEMORY_EFFORT,
+                json_schema=campaign_memory.UPDATE_SCHEMA,
             )
-        except (anthropic.APIError, CLIError, EmptyResponseError) as e:
-            print(f"  Warning: campaign state update call failed ({e}); state left unchanged")
-            return
+            update = campaign_memory.parse_update(result)
+        except (anthropic.APIError, CLIError, EmptyResponseError, ValueError) as e:
+            print(f"  Warning: campaign state update failed ({e}); state left unchanged")
+            return None
+        wiki_titles = [e.title for e in wiki_update.load_wiki_entities(self.context_root / "docs")]
+        names = campaign_memory.unknown_names(update, recap_text, kb_text, also_known=wiki_titles)
+        return update, names
 
-        parts = self._parse_state_update(result)
-        if not parts:
-            print("  Warning: could not parse state update response; appending raw output at end of file")
-            with open(state_path, "a", encoding="utf-8") as f:
-                f.write(f"\n\n{result}\n")
-            return
+    def update_campaign_state(self, session_number, recap_text, is_interlude=False):
+        """Merge a new session's updates into data/campaign-state.md.
 
-        updated = current
-        for label, (heading, skip_phrase) in self._STATE_UPDATE_SECTIONS.items():
-            text = parts.get(label)
-            if not text:
-                continue
-            if skip_phrase and skip_phrase in text.lower():
-                continue
-            if label != "SESSION SUMMARY ENTRY":
-                text = f"#### Session {session_number} Updates\n{text}"
-            updated = self._insert_into_section(updated, heading, text)
+        The model is given the whole recap and the whole memory file and
+        answers in JSON; scripts/campaign_memory.py puts each part into the
+        section it belongs to and can bring a thread's Status line up to date.
+        Names the recap uses that the Knowledge Base does not hold are added
+        to the Knowledge Base as unconfirmed spellings and listed for the DM.
+        A failure leaves both files as they were: a published recap never
+        waits on the memory.
 
+        Returns the list of new names (possibly empty), or None on failure.
+        """
+        label = f"{'Interlude' if is_interlude else 'Session'} {session_number}"
+        state_path = self.project_root / "data" / "campaign-state.md"
+        kb_path = self.project_root / "data" / "campaign-kb.md"
+        current = self._load_file(state_path)
+        kb_text = self._load_file(kb_path)
+
+        drafted = self.draft_memory_update(label, recap_text, current, kb_text)
+        if drafted is None:
+            return None
+        update, names = drafted
+
+        updated, notes = campaign_memory.apply_update(current, label, update)
+        state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(updated, encoding="utf-8")
-        print(f"  Campaign state updated with session {session_number}")
+        print(f"  Campaign state updated with {label.lower()}")
+        for note in notes:
+            print(f"    Note: {note}")
+
+        if names:
+            kb_path.write_text(campaign_memory.add_names_to_kb(kb_text, label, names), encoding="utf-8")
+            print(f"  {len(names)} new name(s) added to the Knowledge Base as unconfirmed spellings: "
+                  + ", ".join(n["name"] for n in names))
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary_path:
+                with open(summary_path, "a", encoding="utf-8") as f:
+                    f.write(campaign_memory.format_names(names, label) + "\n")
+        return names
 
     def update_wiki_pages(self, session_number, recap_text, is_interlude=False):
         """Add this session to the Session History of each page it involves.
@@ -1141,11 +1090,13 @@ Respond in this EXACT format (no other text):
                                           [e.title for e in entities])
         try:
             result = self._call_model(
-                model=SUMMARIZATION_MODEL,
+                model=self.memory_model,
                 system="You are a precise campaign wiki editor. Output only the requested JSON.",
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=4096,
-                timeout=180,
+                # Room for the model's thinking as well as its answer.
+                max_tokens=16000,
+                timeout=300,
+                effort=MEMORY_EFFORT,
             )
         except (anthropic.APIError, CLIError, EmptyResponseError) as e:
             print(f"  Warning: wiki update call failed ({e}); pages left unchanged")
@@ -1505,7 +1456,7 @@ Respond in this EXACT format (no other text):
 
         # Update campaign state.
         print("\n  Updating campaign state...")
-        self.update_campaign_state(session_number, recap_text)
+        self.update_campaign_state(session_number, recap_text, is_interlude)
 
         print("\n  Updating wiki pages...")
         self.update_wiki_pages(session_number, recap_text, is_interlude)
@@ -1537,8 +1488,43 @@ Respond in this EXACT format (no other text):
             print(f"  Warning: could not save the checking record ({e})")
             return None
 
+    def dry_run_memory(self, session_number, is_interlude=False, out_dir=None, label="memory",
+                       recap_path=None):
+        """Draft the memory update for a recap and write it out; change nothing.
+
+        Reads *recap_path* (default: the published recap) and the memory file
+        and Knowledge Base of the context root, and writes
+        `<out_dir>/<session>.<label>.memory.md`. Returns a dict for the run's
+        details, with "error" set when the update could not be drafted.
+        """
+        stem = f"{'interlude' if is_interlude else 'session'}-{session_number}"
+        name = f"{'Interlude' if is_interlude else 'Session'} {session_number}"
+        recap_text = self._load_file(Path(recap_path) if recap_path else self.sessions_dir / f"{stem}.md")
+        info = {"model": self.memory_model,
+                "recap": "the draft" if recap_path else "the published recap"}
+        if not recap_text.strip():
+            info["error"] = f"no recap to read for {stem}"
+            return info
+        state_text = self._load_file(self.context_root / "data" / "campaign-state.md")
+        kb_text = self._load_file(self.context_root / "data" / "campaign-kb.md")
+        drafted = self.draft_memory_update(name, recap_text, state_text, kb_text)
+        if drafted is None:
+            info["error"] = "the memory update could not be drafted"
+            return info
+        update, names = drafted
+        _, notes = campaign_memory.apply_update(state_text, name, update)
+        out_dir = Path(out_dir) if out_dir else self.project_root / "dry-runs"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        path = out_dir / f"{stem}.{label}.memory.md"
+        path.write_text(campaign_memory.format_update(name, update, names, notes), encoding="utf-8")
+        print(f"  Memory update written to {path}")
+        info.update({"entries": sum(len(update[key]) for key, _ in campaign_memory.SECTIONS),
+                     "status_changes": len(update["status_changes"]),
+                     "new_names": [n["name"] for n in names], "notes": notes})
+        return info
+
     def dry_run(self, session_number, is_interlude=False, transcript_date=None,
-                out_dir=None, label="dry-run", timeout_minutes=10):
+                out_dir=None, label="dry-run", timeout_minutes=10, memory=False):
         """Regenerate one session into *out_dir* and change nothing else.
 
         For trying a change to the generator on a session whose mistakes are
@@ -1548,6 +1534,9 @@ Respond in this EXACT format (no other text):
         it describing the run, and stops. The published recap, the campaign
         memory, the wiki, the stats and the queue are not touched, and
         nothing is posted anywhere.
+
+        With *memory*, also drafts the update the run would have made to
+        the campaign memory, from the draft, into `.memory.md` beside it.
 
         Returns the path of the recap written, or None on failure.
         """
@@ -1611,6 +1600,9 @@ Respond in this EXACT format (no other text):
             print(f"  Draft written to {recap_path}")
             for problem in problems:
                 print(f"    - failed validation: {problem}")
+            if memory:
+                meta["memory"] = self.dry_run_memory(session_number, is_interlude, out_dir, label,
+                                                     recap_path=recap_path)
         meta["usage"] = self.usage[calls_before:]
         meta["estimated_cost_usd"] = self.usage_cost(meta["usage"])
         meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")

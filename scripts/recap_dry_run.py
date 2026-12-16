@@ -66,7 +66,8 @@ import automate_session as auto  # noqa: E402  (local module)
 MAX_RUNS = 12
 SAFE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,60}$")
 RUN_OPTIONS = {"session", "label", "interlude", "context", "model", "rebuild_speaker_turns",
-               "tight_writing_rules", "check", "check_model", "check_effort"}
+               "tight_writing_rules", "check", "check_model", "check_effort",
+               "memory", "memory_only", "memory_model"}
 TIMEOUT_MINUTES = 15
 
 
@@ -180,10 +181,27 @@ def execute_run(project_root, run, out_dir, workdir):
         automation.check_model = run["check_model"]
     if run.get("check_effort"):
         automation.check_effort = run["check_effort"]
-    automation.dry_run(run["session"], is_interlude=bool(run.get("interlude")),
-                       out_dir=out_dir, label=run["label"], timeout_minutes=TIMEOUT_MINUTES)
-
+    if run.get("memory_model"):
+        automation.memory_model = run["memory_model"]
     meta_path = out_dir / f"{stem}.{run['label']}.json"
+    if run.get("memory_only"):
+        # No recap is written: only what the published recap would add to
+        # the memory as it stood before the session.
+        calls_before = len(automation.usage)
+        info = automation.dry_run_memory(run["session"], is_interlude=bool(run.get("interlude")),
+                                         out_dir=out_dir, label=run["label"])
+        usage = automation.usage[calls_before:]
+        meta = {"session": stem, "label": run["label"], "memory_only": True, "memory": info,
+                "ok": "error" not in info, "usage": usage,
+                "estimated_cost_usd": automation.usage_cost(usage)}
+        if "error" in info:
+            meta["error"] = info["error"]
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    else:
+        automation.dry_run(run["session"], is_interlude=bool(run.get("interlude")),
+                           out_dir=out_dir, label=run["label"], timeout_minutes=TIMEOUT_MINUTES,
+                           memory=bool(run.get("memory")))
+
     if not meta_path.exists():
         return {"session": stem, "label": run["label"], "ok": False, "error": "no output written"}
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -229,11 +247,26 @@ def write_summary(out_dir, request):
                       if kind in ("wrong_speaker", "stitched", "paraphrased", "not_found", "out_of_order"))
         quote_cell = f"{flagged} of {sum(v for k, v in quotes.items() if k != 'out_of_order')}" \
             if "error" not in quotes else "n/a"
+        memory = meta.get("memory")
+        if not memory:
+            memory_cell = "no"
+        elif memory.get("error"):
+            memory_cell = f"{memory.get('model')}: failed"
+        else:
+            memory_cell = (f"{memory.get('model')}: {memory.get('entries', 0)} entries, "
+                           f"{len(memory.get('new_names') or [])} new names")
+        if meta.get("memory_only"):
+            # Nothing was written: the published recap was read as it is.
+            rows.append(
+                f"| {meta.get('session', '?')} | {meta['label']} | (published recap) | | | | "
+                f"| {memory_cell} | {tokens_in:,} | {tokens_out:,} "
+                f"| {'$%.2f' % cost if cost is not None else 'n/a'} | | {result} |")
+            continue
         rows.append(
             f"| {meta.get('session', '?')} | {meta['label']} | {meta.get('generation_model', '')} "
             f"| {'yes' if meta.get('rebuild_speaker_turns') else 'no'} "
             f"| {'yes' if meta.get('tight_writing_rules') else 'no'} | {checked} | {quote_cell} "
-            f"| {tokens_in:,} | {tokens_out:,} "
+            f"| {memory_cell} | {tokens_in:,} | {tokens_out:,} "
             f"| {'$%.2f' % cost if cost is not None else 'n/a'} "
             f"| {meta.get('seconds', '')} | {result} |")
     lines = [
@@ -242,8 +275,8 @@ def write_summary(out_dir, request):
         (request.get("note") or "").strip(),
         "",
         "| Session | Label | Recap model | Rebuilt turns | Tight rules | Checking pass "
-        "| Quotations flagged | Tokens in | Tokens out | Est. cost | Writer seconds | Result |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Quotations flagged | Memory update | Tokens in | Tokens out | Est. cost | Writer seconds | Result |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         *rows,
         "",
         "Costs are estimates at list price from the token counts each call reported.",
@@ -278,7 +311,8 @@ def main(argv=None, project_root=None):
             print(f"\n===== Request '{name}': {len(runs)} run(s) =====")
             for run in runs:
                 stem = stem_of(run)
-                if (out_dir / f"{stem}.{run['label']}.md").exists():
+                done = f"{stem}.{run['label']}" + (".memory.md" if run.get("memory_only") else ".md")
+                if (out_dir / done).exists():
                     print(f"\nSkipping {stem} / {run['label']}: already in {out_dir.name}/")
                     continue
                 try:

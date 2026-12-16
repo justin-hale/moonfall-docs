@@ -165,7 +165,7 @@ PAGES:
 {listing}
 
 RECAP:
-{recap_text[:14000]}
+{recap_text}
 
 Respond with ONLY a JSON object, no other text:
 {{"updates": {{"<page key>": "<sentence>" or null, ...}},
