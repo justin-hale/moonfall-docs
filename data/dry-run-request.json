@@ -1,12 +1,7 @@
 {
-  "name": "02-check",
-  "note": "Does the checking pass catch what the writer gets wrong, and does a newer writer need less correcting? Sessions 70 and 71 written from rebuilt turns with the tighter writing rules, then checked by Claude Opus 5.5 at high effort. Writers: Claude Sonnet 5 (s5), Claude Sonnet 5.5 (s55) and Claude Opus 5.5 (opus). Each run keeps the writer's draft from before the check (.unchecked.md) and the record of what the checker changed (.check.md). From the campaign context as it stood before each session. The first run (session-71 s5-check) was made before the checker was told to leave callbacks to earlier sessions alone.",
+  "name": "03-federation",
+  "note": "One small run to confirm that the workflows can reach the Claude API by workload identity federation. Drafts the campaign-memory update for the published Session 71 recap and writes no recap.",
   "runs": [
-    {"session": 71, "label": "s5-check"},
-    {"session": 70, "label": "s5-check"},
-    {"session": 71, "label": "s55-check", "model": "claude-sonnet-5-5"},
-    {"session": 70, "label": "s55-check", "model": "claude-sonnet-5-5"},
-    {"session": 71, "label": "opus-check", "model": "claude-opus-5-5"},
-    {"session": 70, "label": "opus-check", "model": "claude-opus-5-5"}
+    {"session": 71, "label": "federation", "memory_only": true}
   ]
 }
