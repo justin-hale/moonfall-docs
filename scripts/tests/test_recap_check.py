@@ -368,3 +368,15 @@ def test_the_writers_rules_are_the_checkers_rules():
     for rule in ("NUMBERS.", "QUOTATIONS.", "WHO DID WHAT.", "ORDER.", "TABLE TALK IS NOT STORY.",
                  "NAMES.", "NOTHING THAT IS NOT IN THE TRANSCRIPT.", "CLOSING SECTIONS."):
         assert rule in rc.WRITING_RULES
+
+
+def test_feedback_on_earlier_notes_gets_a_heading_of_its_own():
+    result = rc.CheckResult("text")
+    result.ran = True
+    result.notes = [rc.FEEDBACK_PREFIX + " Tyram at 00:02:10 said the Elder was the girl, not the boy.",
+                    "A spelling could not be settled."]
+    record = rc.format_record("Session 72", result)
+    assert "## Feedback on earlier notes" in record
+    assert "- Tyram at 00:02:10 said the Elder was the girl, not the boy." in record
+    assert "FEEDBACK ON EARLIER NOTES" not in record
+    assert "- A spelling could not be settled." in record

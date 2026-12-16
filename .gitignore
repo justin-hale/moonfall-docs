@@ -23,3 +23,6 @@ yarn-error.log*
 # Python
 __pycache__/
 *.py[cod]
+
+# Stub wiki pages the generator leaves for the workflow's draft pull request
+wiki-stubs/

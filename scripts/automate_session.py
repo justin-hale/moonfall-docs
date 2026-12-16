@@ -1109,6 +1109,11 @@ Write the file to: docs/sessions/{prefix}-{session_number}.md
 
         new_lines = wiki_update.format_new_entities(parsed["new_entities"])
         if new_lines:
+            # Left untracked in wiki-stubs/; the workflow offers them as a
+            # draft pull request.
+            stubs = wiki_update.write_stub_pages(parsed["new_entities"], docs_dir,
+                                                 self.project_root / "wiki-stubs", session_number, is_interlude)
+            print(f"  Stub pages written for a draft pull request: {len(stubs)}")
             print("  Recurring entities with no wiki page yet (not created automatically):")
             for line in new_lines:
                 print(f"    {line}")

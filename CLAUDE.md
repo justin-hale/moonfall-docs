@@ -6,7 +6,7 @@ This is a Docusaurus site (v3.9.2) serving as the documentation site for a D&D c
 ## Key Directories
 - `docs/sessions/` - Session recaps (session-N.md, interlude-N.md)
 - `docs/transcripts/` - Cleaned transcripts (.md and .json)
-- `docs/npcs/`, `docs/locations/`, `docs/organizations/`, `docs/items/` - Wiki pages. Each ends in a `## Session History` section that the generator appends to after every recap (`scripts/wiki_update.py`); give a page `aliases:` in its frontmatter so recaps that use another name still reach it
+- `docs/npcs/`, `docs/locations/`, `docs/organizations/`, `docs/items/` - Wiki pages. Each ends in a `## Session History` section that the generator appends to after every recap (`scripts/wiki_update.py`); give a page `aliases:` in its frontmatter so recaps that use another name still reach it. A page in `docs/player-characters/` is kept current the same way only if it has a `## Session History` section (the side-arc characters Tex, Shade and Ward do). When a recap gives a real part to someone or something with no page, the generator writes a stub and the workflow opens a draft "Stub wiki pages" PR: fill in or delete each stub before merging
 - `data/campaign-kb.md` - Campaign knowledge base (canonical names, errors, plot threads)
 - `data/campaign-state.md` - Auto-updating running memory of all sessions (written after each recap by `scripts/campaign_memory.py` from the whole checked recap and the whole file)
 - `data/publication-arc.json` - Publication meta-narrative config (writer personas, storyline beats)
@@ -48,6 +48,7 @@ Every draft is read a second time against the transcript before it is published.
 - The writer's accuracy rules are `WRITING_RULES` in `scripts/recap_check.py` (the checker enforces the same list). Change them there, and try the change with a dry run.
 - The recap model is not shown the entries of the Session Correction Log in `data/campaign-kb.md`, only each entry's `**Pattern:**` line. So every `/fix-notes` entry needs a Pattern line written as a general rule ("credit a quotation to the person who said it"), not as an account of one session.
 - `python scripts/quote_check.py docs/sessions/session-N.md` runs the quotation check on any recap that has a transcript.
+- The checker also listens to the first ten minutes of each recording for remarks about mistakes in earlier notes. They are listed at the top of the record under "Feedback on earlier notes"; nothing is changed automatically, so run `/fix-notes` for each.
 
 ## New Names
 After each recap the generator lists the names in it that `data/campaign-kb.md` does not hold and adds them to that file under "Names Awaiting Confirmation", marked as unconfirmed spellings (the captions guess at names), and onto the workflow run's summary page. Recaps keep to the spelling in that table. When the DM confirms or corrects one, move its row to the NPC or Locations table with the wrong spellings as aliases, delete it from that section, and rerun `python scripts/extract_session_stats.py --all` (rows in those two tables feed the stats). Do not add a common word or a common first name as an alias: every alias is replaced in every later recap.

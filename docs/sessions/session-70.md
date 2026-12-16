@@ -14,19 +14,19 @@ beat: "contested-masthead"
 *Peregrine has, this week, confined his vandalism to the footnotes. The Archive considers this an improvement in scope, if not in manners.*
 
 ## Players Present
-- **Christopher "Topher" Hooper** as **Tex** — Peace Forged Monk (Open Hand)
-- **Justin Hale** as **Shade** — Peace Forged Barbarian (Path of the World Tree)
-- **Luke Neverisky** as **Ward** — Peace Forged Ranger (Horizon Walker)
+- **Christopher "Topher" Hooper** as **[Tex](/player-characters/tex)** — Peace Forged Monk (Open Hand)
+- **Justin Hale** as **[Shade](/player-characters/shade)** — Peace Forged Barbarian (Path of the World Tree)
+- **Luke Neverisky** as **[Ward](/player-characters/ward)** — Peace Forged Ranger (Horizon Walker)
 
 *Taylor Ramsey continued as Dungeon Master for the H.I.D.E. side arc begun in Session 69. Taylor Ramsey, Justin Hale and Luke Neverisky's player characters remain Taco Cat's Silas Fairbanks, Bru and Leliana/Helisanna respectively in the main campaign — none of them appear this week. This unit records, for the avoidance of doubt, that Tex is an Open Hand monk, Shade a Path of the World Tree barbarian, and Ward a Horizon Walker ranger.*
 
 ## Plot Events
 
 ### Last-Minute Provisions
-Before the train departed, the three spent down their contract advance. Tex bought a climber's kit, a grappling hook and chain, four healing potions, two smoke-bomb-adjacent explosives, and three smoke grenades — reasoning, in his own words, that "Bru taught me how useful a bomb is, even though I don't know if Bru's ever used one." Ward went the simple route, loading up on healing potions of varying tiers. Shade, last to decide, bought a round of potions of his own and left the discussion of ability scores for "some other time" — he would rather dump fifteen wisdom and seventeen constitution into the field than spend the evening rebalancing a character sheet.
+Before the train departed, the three spent down their contract advance. [Tex](/player-characters/tex) bought a climber's kit, a grappling hook and chain, four healing potions, two smoke-bomb-adjacent explosives, and three smoke grenades — reasoning, in his own words, that "Bru taught me how useful a bomb is, even though I don't know if Bru's ever used one." [Ward](/player-characters/ward) went the simple route, loading up on healing potions of varying tiers. [Shade](/player-characters/shade), last to decide, bought a round of potions of his own and left the discussion of ability scores for "some other time" — he would rather dump fifteen wisdom and seventeen constitution into the field than spend the evening rebalancing a character sheet.
 
 ### Tears on the Horizon
-The train carried the three south out of Moon Reach's suburbs and into open farmland, arriving at the edge of Moon Tear at the glooming hour — sunset catching the many tear-shaped lakes that give the town its name, fields of livestock and silk-ranching spiders stretching out on either side. Ward, newly and unaccountably Australian, pronounced the view "just lovely, isn't it, out here," while the party's cover story assembled itself in real time: a group of friends on a road trip, with absolutely no fixed idea of what they were investigating or why.
+The train carried the three south out of [Moon Reach](/locations/moon-reach)'s suburbs and into open farmland, arriving at the edge of [Moon Tear](/locations/moon-tear) at the glooming hour — sunset catching the many tear-shaped lakes that give the town its name, fields of livestock and silk-ranching spiders stretching out on either side. Ward, newly and unaccountably Australian, pronounced the view "just lovely, isn't it, out here," while the party's cover story assembled itself in real time: a group of friends on a road trip, with absolutely no fixed idea of what they were investigating or why.
 
 A shared train car with two elven passengers produced the session's first exercise in subtlety — which is to say, none at all. Tex's opening gambit toward the woman, Rava, was to ask whether there had been any murders, and when that failed to land, whether she'd seen "any signs of demonic presence" — and, on learning that her grandmother had died centuries ago, whether she supposed the woman was now in hell. Rava said she would like to be finished talking. Ward tried to smooth it over, and Tex's own clean-up only compounded things:
 
@@ -87,7 +87,7 @@ Inside, an elderly couple sat over their soup, apparently oblivious to three arm
 Rattled and increasingly certain they were upsetting a confused old couple for no good reason, the party withdrew to regroup — and to try something closer to their actual training.
 
 ### Protocol 3B
-What followed, by the party's own running joke, was the "H.I.D.E. protocol" in full: don't get accosted, pass without a trace, then ambush. Rolls of 36, 32 and 28 — Shade's own effort dragging down an otherwise flawless average — let all three prowl the farmyard unseen, and Ward spent the quiet productively, casting *detect portal* and confirming a tear in reality roughly a mile north into the woods — right at the edge of his range, and the first hard location this early investigation had produced.
+What followed, by the party's own running joke, was the "[H.I.D.E.](/organizations/hide) protocol" in full: don't get accosted, pass without a trace, then ambush. Rolls of 36, 32 and 28 — Shade's own effort dragging down an otherwise flawless average — let all three prowl the farmyard unseen, and Ward spent the quiet productively, casting *detect portal* and confirming a tear in reality roughly a mile north into the woods — right at the edge of his range, and the first hard location this early investigation had produced.
 
 > "About a mile north. We got ourselves a portal. I just happen to know these things because I'm awesome." — Ward
 
