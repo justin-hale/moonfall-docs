@@ -27,3 +27,4 @@ She knew [Shade](/player-characters/shade) on sight as Shield's boy and called h
 ## Session History
 
 - **[Session 69](/sessions/session-69)** — Hires Tex, Shade and Ward out of her own purse to investigate the portals, starting in Moon Tear, and gives Tex a sending stone.
+- **[Session 72](/sessions/session-72)** — Tex reported the party's success at Moon Tear to Princess Valandis by sending stone, and she was pleased, said discretion should remain the priority, and proposed meeting at the Memorial Gardens in Moon Reach.

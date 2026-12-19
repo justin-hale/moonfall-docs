@@ -46,3 +46,4 @@ The spellings of Win Highsong, Rem and Sylvanas have not been confirmed by the D
 - **[Session 69](/sessions/session-69)** — Princess Valandis names Moon Tear, with its missing livestock and demon sightings, as the place for H.I.D.E. to start.
 - **[Session 70](/sessions/session-70)** — H.I.D.E. arrives by train, helps cure Elar, Sila and Rem of a curse, saves Ketus from graveroot poison, and kills two chasme at Willow Branch farm.
 - **[Session 71](/sessions/session-71)** — In the woods north of town H.I.D.E. kills two Barlgura and four robed cultists and closes the portal at the stone archway.
+- **[Session 72](/sessions/session-72)** — The party finished the ritual dance at the Ember Arch, closing the fiery portal and saving the farming town of Moon Tear, where Rava thanked them the next morning before they left by train.

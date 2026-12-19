@@ -201,6 +201,18 @@ These are systematic speech-to-text mistakes that appear in generated notes:
 - **Goblin Enclave**: Next destination after Greyport. Introduced via Lady Viper.
 - **Luna connection**: Leliana's song forged a connection to Luna.
 
+## Names Awaiting Confirmation
+
+Names that recaps have used and this file did not yet list, spelled as the recap spelled them. Every spelling here is **unconfirmed**: the captions guess at names. Recaps keep to the spelling in this table so that it at least stays the same from week to week. When the DM confirms or corrects one, move it to the table above that fits it (with the wrong spellings as aliases) and delete its row here.
+
+| Name | Kind | First seen | What the recap says |
+|------|------|------------|---------------------|
+| Order of Sylvanas | Organization | Session 72 | Oldest, most prestigious religious institution in Liberia, split into sects |
+| Whisper on the Wind | Location | Session 72 | Moon Tear inn the table named; owner is second biggest gossip |
+| Sylvia | NPC | Session 72 | Trolley attendant on the train who gave H.I.D.E. a newspaper |
+| Northshire | Location | Session 72 | Train stop where three assassins boarded |
+| Memorial Gardens | Location | Session 72 | Moon Reach meeting place Princess Valandis proposed |
+
 ## Session Correction Log
 
 Corrections applied via `/fix-notes` are logged here for pattern detection.

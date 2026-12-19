@@ -28,3 +28,4 @@ Ward is young for a Peace Forged, an up-and-comer who takes his purpose from his
 - **[Session 69](/sessions/session-69)** — Ward is created as a young Horizon Walker ranger, and his pass without a trace carries the cell unseen into its meeting with Princess Valandis.
 - **[Session 70](/sessions/session-70)** — Ward cures Elar of the curse on the second attempt, finds the portal with detect portal, and strikes one of the chasme in the ambush.
 - **[Session 71](/sessions/session-71)** — Ward shoots the eagle-shaped cultist out of the sky, saves him from his own poison, later kills him at the stone archway, and frees Tex from paralysis.
+- **[Session 72](/sessions/session-72)** — Ward questioned the conductor about the bandaged stranger, used Misty Step and a critical check to free the hostage conductor, stopped his captive's poison capsule, and lit the blacked-out train car with Elemental Weapon.

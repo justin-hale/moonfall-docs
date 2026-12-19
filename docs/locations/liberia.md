@@ -38,3 +38,4 @@ The three [H.I.D.E.](/organizations/hide) operatives of the side arc, [Tex](/pla
 ## Session History
 
 - **[Session 69](/sessions/session-69)** — The side arc opens in Liberia, where portals are tearing open faster than anywhere else and Princess Valandis hires H.I.D.E. to investigate them without her brother King Alvar's knowledge.
+- **[Session 72](/sessions/session-72)** — The DM revealed that Liberia is an elven kingdom where the Order of Sylvanas is the oldest and most prestigious religious institution, and a newspaper reported that portal sightings are disproportionately concentrated there.

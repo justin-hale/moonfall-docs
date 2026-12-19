@@ -51,3 +51,4 @@ The table's running joke is the "H.I.D.E. protocol": don't get accosted, pass wi
 - **[Session 69](/sessions/session-69)** — The cell of Tex, Shade and Ward slips unseen into a private room above The Tavern in Moon Reach and is hired by Princess Valandis to investigate the portals, starting in Moon Tear.
 - **[Session 70](/sessions/session-70)** — In Moon Tear the cell helps cure three cursed townsfolk, saves the healer Ketus from poison, and kills two chasme in an ambush at Willow Branch farm.
 - **[Session 71](/sessions/session-71)** — The cell captures and loses a shapeshifting cultist, kills two Barlgura in the woods and four robed cultists at a stone archway, and closes the portal there with a dance.
+- **[Session 72](/sessions/session-72)** — The recap describes the session as the H.I.D.E. side arc, in which Tex, Shade and Ward closed the Moon Tear portal and then survived an assassin ambush on the train.

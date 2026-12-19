@@ -2782,6 +2782,74 @@
           "quote": "I'm going to yell to him. Good luck with your revitalization plan. And then I'm gonna start um attacking."
         }
       }
+    },
+    "session-72": {
+      "timing_quality": "exact",
+      "duration_seconds": 299,
+      "word_count": 23928,
+      "players_present": [
+        "Tex",
+        "Ward",
+        "Shade"
+      ],
+      "attendance_source": "transcript",
+      "speakers": [
+        {
+          "name": "Taylor",
+          "role": "dm",
+          "word_share": 0.4197
+        },
+        {
+          "name": "Tex",
+          "role": "pc",
+          "word_share": 0.3015
+        },
+        {
+          "name": "Ward",
+          "role": "pc",
+          "word_share": 0.1818
+        },
+        {
+          "name": "Shade",
+          "role": "pc",
+          "word_share": 0.0953
+        },
+        {
+          "name": "01",
+          "role": "guest",
+          "word_share": 0.0005
+        },
+        {
+          "name": "02",
+          "role": "guest",
+          "word_share": 0.0005
+        },
+        {
+          "name": "00",
+          "role": "guest",
+          "word_share": 0.0005
+        },
+        {
+          "name": "﻿DnD - 2026/12/18 19",
+          "role": "guest",
+          "word_share": 0.0002
+        },
+        {
+          "name": "Meeting ended after 02",
+          "role": "guest",
+          "word_share": 0.0001
+        }
+      ],
+      "top_npcs": {
+        "Eagle Boy": 5,
+        "Gary": 2,
+        "Rava": 1
+      },
+      "fun": {
+        "nat20_mentions": 0,
+        "nat1_mentions": 0
+      },
+      "superlatives": null
     }
   }
 }

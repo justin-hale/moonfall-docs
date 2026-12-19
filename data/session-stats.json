@@ -9883,14 +9883,160 @@
           "Topher": "Tex"
         }
       }
+    },
+    {
+      "id": "session-72",
+      "type": "session",
+      "number": 72,
+      "title": "72: The Three Who Boarded",
+      "date": "2026-12-18",
+      "href": "/sessions/session-72/",
+      "has_transcript": true,
+      "transcript_format": "json",
+      "timing_quality": "exact",
+      "duration_seconds": 299,
+      "block_count": 1963,
+      "word_count": 23928,
+      "speakers": [
+        {
+          "name": "Taylor",
+          "canonical": "Taylor Ramsey",
+          "role": "dm",
+          "player": "Taylor Ramsey",
+          "blocks": 620,
+          "words": 10042,
+          "talk_seconds_est": 97,
+          "word_share": 0.4197
+        },
+        {
+          "name": "Tex",
+          "canonical": "Tex",
+          "role": "pc",
+          "player": "Topher",
+          "blocks": 621,
+          "words": 7214,
+          "talk_seconds_est": 91,
+          "word_share": 0.3015
+        },
+        {
+          "name": "Ward",
+          "canonical": "Ward",
+          "role": "pc",
+          "player": "Luke Neverisky",
+          "blocks": 433,
+          "words": 4351,
+          "talk_seconds_est": 69,
+          "word_share": 0.1818
+        },
+        {
+          "name": "Shade",
+          "canonical": "Shade",
+          "role": "pc",
+          "player": "Justin Hale",
+          "blocks": 252,
+          "words": 2280,
+          "talk_seconds_est": 37,
+          "word_share": 0.0953
+        },
+        {
+          "name": "01",
+          "canonical": "01",
+          "role": "guest",
+          "player": null,
+          "blocks": 12,
+          "words": 12,
+          "talk_seconds_est": 0,
+          "word_share": 0.0005
+        },
+        {
+          "name": "02",
+          "canonical": "02",
+          "role": "guest",
+          "player": null,
+          "blocks": 12,
+          "words": 12,
+          "talk_seconds_est": 2,
+          "word_share": 0.0005
+        },
+        {
+          "name": "00",
+          "canonical": "00",
+          "role": "guest",
+          "player": null,
+          "blocks": 11,
+          "words": 11,
+          "talk_seconds_est": 3,
+          "word_share": 0.0005
+        },
+        {
+          "name": "﻿DnD - 2026/12/18 19",
+          "canonical": "﻿DnD - 2026/12/18 19",
+          "role": "guest",
+          "player": null,
+          "blocks": 1,
+          "words": 4,
+          "talk_seconds_est": 0,
+          "word_share": 0.0002
+        },
+        {
+          "name": "Meeting ended after 02",
+          "canonical": "Meeting ended after 02",
+          "role": "guest",
+          "player": null,
+          "blocks": 1,
+          "words": 2,
+          "talk_seconds_est": 15,
+          "word_share": 0.0001
+        }
+      ],
+      "players_present": [
+        "Tex",
+        "Ward",
+        "Shade"
+      ],
+      "attendance_source": "transcript",
+      "mentions": {
+        "npcs": {
+          "Eagle Boy": 5,
+          "Gary": 2,
+          "Rava": 1,
+          "Sila": 1,
+          "Tapper": 1
+        },
+        "locations": {
+          "Moon Tear": 1
+        },
+        "pcs": {
+          "Shade": 17,
+          "Ward": 13,
+          "Bru": 2,
+          "Red": 1,
+          "Tex": 1
+        }
+      },
+      "fun": {
+        "nat20_mentions": 0,
+        "nat1_mentions": 0
+      },
+      "personality": null,
+      "side_arc": {
+        "id": "hide",
+        "name": "H.I.D.E.",
+        "labels": {
+          "Bru": "Shade",
+          "Leliana": "Ward",
+          "Silas": "Taylor",
+          "Topher": "Tex"
+        }
+      }
     }
   ],
   "aggregate": {
-    "total_sessions": 86,
-    "sessions_with_transcripts": 43,
-    "total_words": 1078762,
-    "total_blocks": 152940,
-    "total_duration_seconds": 433316,
+    "total_sessions": 87,
+    "sessions_with_transcripts": 44,
+    "total_words": 1102690,
+    "total_blocks": 154903,
+    "total_duration_seconds": 433615,
     "speaker_totals": [
       {
         "name": "Topher",
@@ -9953,6 +10099,16 @@
         "talk_seconds_est": 17413
       },
       {
+        "name": "Taylor",
+        "canonical": "Taylor Ramsey",
+        "role": "dm",
+        "player": "Taylor Ramsey",
+        "sessions": 4,
+        "blocks": 3850,
+        "words": 44139,
+        "talk_seconds_est": 12433
+      },
+      {
         "name": "Ohma",
         "canonical": "Ohma Kapua",
         "role": "pc",
@@ -9963,14 +10119,14 @@
         "talk_seconds_est": 0
       },
       {
-        "name": "Taylor",
-        "canonical": "Taylor Ramsey",
-        "role": "dm",
-        "player": "Taylor Ramsey",
-        "sessions": 3,
-        "blocks": 3230,
-        "words": 34097,
-        "talk_seconds_est": 12336
+        "name": "Tex",
+        "canonical": "Tex",
+        "role": "pc",
+        "player": "Topher",
+        "sessions": 4,
+        "blocks": 2970,
+        "words": 20893,
+        "talk_seconds_est": 4903
       },
       {
         "name": "Justin",
@@ -9983,16 +10139,6 @@
         "talk_seconds_est": 9188
       },
       {
-        "name": "Tex",
-        "canonical": "Tex",
-        "role": "pc",
-        "player": "Topher",
-        "sessions": 3,
-        "blocks": 2349,
-        "words": 13679,
-        "talk_seconds_est": 4812
-      },
-      {
         "name": "Scarlet",
         "canonical": "Scarlet",
         "role": "pc",
@@ -10003,24 +10149,24 @@
         "talk_seconds_est": 3011
       },
       {
-        "name": "Shade",
-        "canonical": "Shade",
-        "role": "pc",
-        "player": "Justin Hale",
-        "sessions": 3,
-        "blocks": 1672,
-        "words": 8745,
-        "talk_seconds_est": 6058
-      },
-      {
         "name": "Ward",
         "canonical": "Ward",
         "role": "pc",
         "player": "Luke Neverisky",
-        "sessions": 3,
-        "blocks": 1621,
-        "words": 7450,
-        "talk_seconds_est": 5407
+        "sessions": 4,
+        "blocks": 2054,
+        "words": 11801,
+        "talk_seconds_est": 5476
+      },
+      {
+        "name": "Shade",
+        "canonical": "Shade",
+        "role": "pc",
+        "player": "Justin Hale",
+        "sessions": 4,
+        "blocks": 1924,
+        "words": 11025,
+        "talk_seconds_est": 6095
       },
       {
         "name": "Unidentified Speaker",
@@ -10047,9 +10193,9 @@
         "canonical": "01",
         "role": "guest",
         "player": null,
-        "sessions": 1,
-        "blocks": 12,
-        "words": 12,
+        "sessions": 2,
+        "blocks": 24,
+        "words": 24,
         "talk_seconds_est": 1
       },
       {
@@ -10057,24 +10203,34 @@
         "canonical": "02",
         "role": "guest",
         "player": null,
-        "sessions": 1,
-        "blocks": 12,
-        "words": 12,
-        "talk_seconds_est": 2
+        "sessions": 2,
+        "blocks": 24,
+        "words": 24,
+        "talk_seconds_est": 4
       },
       {
         "name": "00",
         "canonical": "00",
         "role": "guest",
         "player": null,
-        "sessions": 1,
-        "blocks": 11,
-        "words": 11,
-        "talk_seconds_est": 1
+        "sessions": 2,
+        "blocks": 22,
+        "words": 22,
+        "talk_seconds_est": 4
       },
       {
         "name": "﻿DnD - 2026/09/25 19",
         "canonical": "﻿DnD - 2026/09/25 19",
+        "role": "guest",
+        "player": null,
+        "sessions": 1,
+        "blocks": 1,
+        "words": 4,
+        "talk_seconds_est": 0
+      },
+      {
+        "name": "﻿DnD - 2026/12/18 19",
+        "canonical": "﻿DnD - 2026/12/18 19",
         "role": "guest",
         "player": null,
         "sessions": 1,
@@ -10101,6 +10257,16 @@
         "blocks": 1,
         "words": 2,
         "talk_seconds_est": 15
+      },
+      {
+        "name": "Meeting ended after 02",
+        "canonical": "Meeting ended after 02",
+        "role": "guest",
+        "player": null,
+        "sessions": 1,
+        "blocks": 1,
+        "words": 2,
+        "talk_seconds_est": 15
       }
     ],
     "top_npcs": {
@@ -10109,7 +10275,7 @@
       "Victor": 249,
       "Luna": 227,
       "Iro": 172,
-      "Gary": 129,
+      "Gary": 131,
       "Lady Viper": 68,
       "Rivet": 66,
       "Astro": 64,
@@ -10117,8 +10283,8 @@
       "Finnegan": 48,
       "Chalk Rock": 35,
       "Captain Steel": 33,
+      "Sila": 22,
       "Crowley": 21,
-      "Sila": 21,
       "Ketus": 19,
       "Belspeth Booper": 17,
       "Thyra": 17,
@@ -10126,10 +10292,10 @@
       "Cassandra": 16,
       "Toothy": 15,
       "Dylan": 13,
-      "Rava": 12,
+      "Rava": 13,
+      "Eagle Boy": 11,
       "Elar": 10,
       "Bon Bonnery": 9,
-      "Eagle Boy": 6,
       "April Bonal": 4,
       "Lady Corwin": 4,
       "Lark": 4,
@@ -10137,10 +10303,10 @@
       "Ben Boulage": 3,
       "Mr. Toyota": 3,
       "Pel Firestone": 3,
+      "Tapper": 3,
       "Henrietta Oll": 2,
       "Lord Bradicus": 2,
       "Private Jeffers Walaby": 2,
-      "Tapper": 2,
       "Win Highsong": 2,
       "Fredo Boggins": 1,
       "King Alvar": 1,
@@ -10154,20 +10320,20 @@
       "Sexy Peacock": 24,
       "Little Cradle": 7,
       "Eldoran": 5,
+      "Moon Tear": 4,
       "Milstrom": 3,
-      "Moon Tear": 3,
       "Willow Branch": 3,
       "Gold Road": 2,
       "Grimvar's Spine": 1
     },
     "top_pcs_mentioned": {
-      "Bru": 1369,
+      "Bru": 1371,
       "Scarlet": 102,
-      "Ward": 59,
-      "Shade": 49,
-      "Red": 24,
+      "Ward": 72,
+      "Shade": 66,
+      "Red": 25,
       "Olivia": 21,
-      "Tex": 16,
+      "Tex": 17,
       "Elspeth": 5,
       "Leliana": 1
     },

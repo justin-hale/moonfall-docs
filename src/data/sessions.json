@@ -1,6 +1,12 @@
 {
   "sessions": [
     {
+      "number": 72,
+      "title": "Session 72",
+      "href": "/sessions/session-72",
+      "id": "session-72"
+    },
+    {
       "number": 71,
       "title": "Session 71",
       "href": "/sessions/session-71",

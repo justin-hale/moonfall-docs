@@ -29,3 +29,4 @@ Tex carries the sending stone that reaches [Princess Valandis](/npcs/princess-va
 - **[Session 69](/sessions/session-69)** — Tex is created as an old Peace Forged monk, urges the cell to reach its meeting unseen, and receives Princess Valandis's sending stone.
 - **[Session 70](/sessions/session-70)** — Tex diagnoses Ketus's graveroot poisoning and the townsfolk's curse, bluffs as "Billy" at the Willow Branch farmhouse, and stuns a chasme in the ambush.
 - **[Session 71](/sessions/session-71)** — Tex helps launch Shade at the fleeing eagle, kills a Barlgura, is paralyzed and burned at the stone archway, and kills the cult's leader once freed.
+- **[Session 72](/sessions/session-72)** — Tex researched the Order of Sylvanas, reported to Princess Valandis by sending stone, and fought the train assassins with Stunning Strike, then pulled a poison capsule from the surviving captive's mouth and let him use it after he refused to talk.

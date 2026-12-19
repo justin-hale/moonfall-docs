@@ -280,6 +280,10 @@ H.I.D.E.'s first investigation arrives in the lakeside farming town of Moon Tear
 **Session 71** – Spine Rip and Soft Shoe
 H.I.D.E. runs down a shapeshifting cultist from Willow Branch farm in the woods, stops him from poisoning himself, and loses him again when two Barlgura demons ambush the party on the way to the portal. At the Ember Arch, an ancient stone gateway, the three kill all four robed cultists, the escaped prisoner among them, and close the portal by performing the dance that a crow-borne message demands. The DM left open whether the dance awakened something in them.
 
+
+**Session 72** – The Three Who Boarded
+H.I.D.E. (Tex, Shade, Ward) finished the Ember Arch dance, searched the dead cultists, and learned the Order of Sylvanas is Liberia's oldest religious institution. Tex reported to Princess Valandis by sending stone, the party rested at an inn in Moon Tear, and Rava thanked them at the station. On the train toward the capital, three assassins boarded at Northshire and attacked; after a blackout and a hostage standoff all three died, one by Shade's halberd and two by their own poison, and the train rolled on toward a Memorial Gardens meeting with Valandis.
+
 ## Active Plot Threads
 
 ### 1. The Three-Target Strike on the Eldoran Capital
@@ -424,6 +428,14 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Cultist shapeshifter ("Eagle Boy")**: DEAD. The robed elf who fled Willow Branch farm as an eagle; brought down and captured in the woods; answered in riddles about "the restoration of the elves" and a high elven civilization ruined by dwarves; swallowed poison and was saved by Ward's Lesser Restoration. A search found only a spellcasting focus, an amulet of Sylvanas, the forest god whose sigil marks Ketus's clinic (connection unexplained). He escaped when a Barlgura's psychic attack broke Shade's concentration on the branch cage, rejoined the cultists at the Ember Arch, and was killed there by Ward's crossbow.
 - **Barlgura demons**: Two ambushed the party from the canopy in the woods between Willow Branch farm and the portal; both killed (the first by Tex, the second by Shade). The demons killed at the farm in Session 70 were chasme, not Barlgura.
 - **H.I.D.E.'s portal investigation**: Completed; all four robed cultists at the Ember Arch killed, their leader included, and the portal closed. Who the cult is, how far it reaches, and why the closing ritual is a dance remain unexplained.
+
+
+#### Session 72 Updates
+- **Moon Tear investigation / H.I.D.E.'s portal investigation** – Follows on from Session 71's closure of the portal. Session 72 (H.I.D.E. side arc, Taylor Ramsey as DM): the party searched the robed cultists' bodies (skipped in Session 71), finding more Sylvanas druid marks and a sending stone. The cultists' leader had small horn-nubs and garish red skin, an elf mutated beyond normal. Tex reported to Princess Valandis, who wants to meet at the Memorial Gardens in Moon Reach and says discretion remains the priority. Who the cult is remains unexplained.
+- **Amulet of Sylvanas / Order of Sylvanas** – Moves on the Session 71 amulet: Tex's Religion check established that the Order of Sylvanas is the oldest, most prestigious religious institution in Liberia ("like their equivalent of a Catholic church"), split into several sects, none known to Tex to have anything to do with demons. A nature-and-restoration faith should oppose what the cultists did, so the link is unexplained. The DM added that the old capital was lost to the Blight roughly 250 years ago, and Liberia is split on whether to roll the Blight back or accept it.
+- **Portal Eruptions Across Liberia** – Session 72: a newspaper aboard the train says portal activity is worldwide but reported sightings are disproportionately concentrated in Liberia, more common further from population centres, though Liberia's cities also see more than anywhere else. Nothing in it about cultists.
+- **Bandaged stranger (new thread)** – Session 72: the train's elderly conductor said a figure wrapped head to toe in bandages boarded a train toward Moon Tear a few months back, travelling with three ordinary-looking elves. He supposed the figure came from somewhere in the capital. Eagle Boy had a scar across his cheek, so he does not match.
+- **Assassins on the train (new thread)** – Session 72: three passengers who boarded at Northshire attacked H.I.D.E. with poisoned daggers; all three died. Their bodies held no amulets or identification, only a little coin and crossbows, so who sent them is unknown.
 
 ## Character Status
 
@@ -571,6 +583,15 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Shade** (Peace Forged, Barbarian, Path of the World Tree) – Kicked off a tree (Athletics 16) and hit the eagle twice with the halberd for 22 each, ending its wildshape; caged the prisoner in living branches; Intimidation 9, then 11. Critical hit for 39 knocked a Barlgura flat; took 29 psychic damage from its vision of his father's city burning and failed the concentration check (23 against DC 29), losing the cage and the prisoner; beheaded the second Barlgura. At the Ember Arch: Fog Cloud over himself and the paralyzed Tex; raged and hit the wolf-form cultists for 21, 17 and 24; killed the last of them; Branches of the Tree pulled the leader into range; took 18 slashing and 59 fire damage from the leader's axe of fire. Danced a 26 on the first attempt, which earned the other two a reroll with advantage.
 - **Ward** (Peace Forged, Ranger, Horizon Walker) – Snaring Strike crossbow bolt (22 to hit; DC 14 Strength save failed) grounded the eagle and earned heroic inspiration. Persuasion natural 20 (19 after his penalty) on the prisoner; a third-level slot on Lesser Restoration stopped the prisoner's poison. Bitten by a Barlgura for 30 (15 of it psychic); hit the second Barlgura twice (27 to hit) for 20 and 19 plus 14 force. At the Ember Arch: Hunter's Mark on Eagle Boy and two bolts (a critical hit for 24, then 9 = 33) that left him standing; hit by Eagle Boy's thrown dagger for 14; killed him the next round with a bolt for 11; a rapier hit for 18 broke a wolf-form cultist's concentration and freed Tex from paralysis; stabbed the last wolf out of its shape (21, then 17). Dance: 8 after spending his last inspiration, then a natural 20 on the reroll.
 
+
+#### Session 72 Updates
+- **Tex** – (H.I.D.E. side arc, Session 72) Tried a stolen cultist sending stone, taunted whoever answered, and the call was cut. Reported to Princess Valandis on the right stone. Used the alias "Prince Tex the 84th" with Rava and the train attendant. When the surviving assassin refused to talk, he put the poison capsule back in the man's mouth and let him use it.
+- **Shade** – (H.I.D.E. side arc, Session 72) Killed one assassin with a halberd strike; failed to stop his own captive's poison capsule, so that prisoner died.
+- **Ward** – (H.I.D.E. side arc, Session 72) Used Misty Step to get behind the hostage-taker and free the conductor; stopped his captive's poison capsule from being swallowed; lit the blacked-out car with Elemental Weapon on his rapier.
+- **Rava** – (Moon Tear, Session 72) Thanked the party at the station platform for curing Elar and closing the portal, and gave scrap metal and mineral water with fertilizer. Tex told her to call Princess Val if she ever needed them; she is awestruck at the connection.
+- **Princess Valandis** – (Session 72) Received Tex's sending-stone report, was pleased with the results, and asked to meet at the Memorial Gardens once H.I.D.E. is back in Moon Reach.
+- **The train conductor** – (Session 72) Elderly conductor taken hostage by an assassin, nicked at the throat, and freed. Shaken, he asked the party to get off at the stop and keep their troubles off his line.
+
 ## Key Callbacks & Unresolved Hooks
 
 ### Unresolved Plot Threads
@@ -703,3 +724,13 @@ The moon exploded in Session 16. At Luna's underwater crash site the party resea
 - **Cultist ideology and elf restoration movement**: Self-identified martyr for "restoration of the elves"; predecessor civilization ruined by dwarves per his account; suggests organized cult with historical grievance; shapeshifting capability confirmed.
 - **Crow with tiger courier**: Delivered portal-sealing instructions; nature, origin, and ongoing role unexplained.
 - **Mercy as tactical liability**: The party's decision to save the self-poisoning prisoner ended with his escape and his return among the enemy at the portal, where he put a dagger into Ward before Ward killed him; Tex and Ward both said afterwards they should have let him die.
+
+
+#### Session 72 Updates
+- Who sent the three train assassins? They carried no Sylvanas medallions, unlike the cultists.
+- Who or what is the bandaged figure who rode toward Moon Tear with three elves months ago, apparently from the capital?
+- Why does the cult wear Order of Sylvanas marks when the faith should oppose demons? The cult leader's horns and red skin are unexplained.
+- Meeting with Princess Valandis at the Memorial Gardens in Moon Reach is pending; discretion remains the priority.
+- Running joke: Tex's "Prince Tex the 84th" alias, and the table's idea of new identities for each town (Ward the son of Shield). Bluff/bit by the players, not true in the world.
+- Bluff: Ward and Shade's claims to be train security, which the assassin saw through. Not true in the world.
+- Tex's prank-call line to the cultist's sending stone, and the call cut off by the other end, may be called back: whoever was on the other end knows a massacre was implied.

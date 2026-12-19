@@ -41,3 +41,4 @@ The Session 52 recap says Luna sent the same message to everyone she gave a ston
 - **[Session 65](/sessions/session-65)** — The party took inventory of five sending stones belonging to Luna, Naomi, one taken from Denlin, Lark, and George while en route to the coast.
 - **[Session 66](/sessions/session-66)** — George used a sending stone to warn the party of chaos at the harbor and the feeling of being watched as they approached the coast.
 - **[Session 69](/sessions/session-69)** — Princess Valandis handed Tex a sending stone at the end of their meeting, so H.I.D.E. could contact her whenever they found anything.
+- **[Session 72](/sessions/session-72)** — The party found a sending stone on a dead cultist, and Tex's taunting call on it was cut off by the other end; Tex then used the stone tuned to Princess Valandis to report the party's success and arrange a meeting.

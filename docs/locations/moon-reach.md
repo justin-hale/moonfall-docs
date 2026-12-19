@@ -23,3 +23,4 @@ It is still mostly a rustic town. King Alvar is building an ostentatious palace 
 
 - **[Session 69](/sessions/session-69)** — The H.I.D.E. cell steals into the private room above The Tavern and is hired there by Princess Valandis.
 - **[Session 70](/sessions/session-70)** — Tex, Shade and Ward spend their advance on supplies and take the train south from Moon Reach to Moon Tear.
+- **[Session 72](/sessions/session-72)** — The DM described Moon Reach as Liberia's current capital, a relatively humble stand-in for an older capital lost to the Blight about 250 years ago, and Princess Valandis proposed meeting the party at its Memorial Gardens.
